@@ -23,6 +23,10 @@ Phasen: 1 Analyse → 2 Rekonstruktion → 3 Abgleich → 4 Template → 5 „Ne
 * 17 Bild-Assets + Stimme sind Referenz-Platzhalter (aus dem Original geschnitten),
   nicht veröffentlichen – siehe `projects/bundeswehr-kennzeichen/assets/manifest.json`.
 
+## Nebenprojekt: Spiel „Letzte Bastion“
+* Ordner `bastion/`: 3D-Belagerungsspiel (Three.js, PC + Touch), Doku in `bastion/README.md`.
+* Logik testen ohne Grafik: im Browser `window.__bastion.step(0.05)` in einer Schleife aufrufen.
+
 ## Offene Entscheidungen (beim Nutzer nachfragen)
 * Nächster Schritt: Template herauslösen (Phase 4) und Themen-Workflow (Phase 5).
 * Stimme für neue Themen: eigene Aufnahme des Nutzers oder TTS-Dienst (hier keiner eingerichtet).

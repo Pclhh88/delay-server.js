@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1b1610">
+<title>Letzte Bastion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="hud">
+  <div id="topbar">
+    <div class="panel" id="status"><div id="wave-label">Tag 1</div><div id="phase-label">Vorbereitung</div></div>
+    <div class="panel" id="gold"><span class="coin"></span><span id="gold-val">0</span></div>
+    <div class="panel" id="keep-hp"><div class="label">Bergfried</div><div class="bar"><div id="keep-bar"></div></div></div>
+    <div id="sys">
+      <button id="btn-pause" title="Pause (P)" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+      <button id="btn-speed" title="Geschwindigkeit">1×</button>
+      <button id="btn-sound" title="Ton an/aus" aria-label="Ton"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="wave" d="M15 8a5 5 0 010 8M17.5 5.5a8.5 8.5 0 010 13" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+      <button id="btn-help" title="Hilfe">?</button>
+    </div>
+  </div>
+  <div id="enemy-count"></div>
+  <div id="paused-tag">Pausiert</div>
+  <div id="toast"></div>
+  <div id="bottom">
+    <div id="day-actions">
+      <button id="btn-repair-all">Alles reparieren · <span class="rc">0</span></button>
+      <button id="btn-night"><span>Nacht beginnen</span></button>
+    </div>
+    <div id="info"></div>
+    <div id="toolbar"></div>
+  </div>
+</div>
+
+<div id="screen-start" class="overlay">
+  <div class="card">
+    <div class="eyebrow">Ein Belagerungsspiel</div>
+    <h1>Letzte Bastion</h1>
+    <p class="lead">Tagsüber baust du deine Festung Stein für Stein. Nachts kommt der Feind mit Rammböcken und Katapulten. Wie viele Nächte hält dein Bergfried stand?</p>
+    <ul class="rules">
+      <li><b>Statik zählt:</b> Stein darf 2 Felder frei überstehen, Holz nur 1. Fällt eine Stütze, stürzt alles darüber ein.</li>
+      <li><b>Höhe ist Reichweite:</b> Schützen auf hohen Mauern sehen und treffen weiter.</li>
+      <li><b>Der Feind ist schlau:</b> Er sucht die schwächste Stelle und bricht notfalls durch.</li>
+    </ul>
+    <div class="actions">
+      <button id="btn-play" class="primary">Spielen</button>
+      <button id="btn-help-start" class="secondary">Steuerung</button>
+    </div>
+    <div id="best-label" class="best"></div>
+  </div>
+</div>
+
+<div id="screen-help" class="overlay hidden">
+  <div class="card help">
+    <h2>Steuerung</h2>
+    <div class="cols">
+      <div>
+        <h3>Maus &amp; Tastatur</h3>
+        <dl>
+          <dt>Linksklick</dt><dd>Bauen / Werkzeug benutzen</dd>
+          <dt>Linke Taste ziehen</dt><dd>Mauerreihe bauen (Stein/Holz), sonst Karte verschieben</dd>
+          <dt>Rechte Taste ziehen</dt><dd>Kamera drehen und neigen</dd>
+          <dt>Mausrad</dt><dd>Zoomen</dd>
+          <dt>WASD / Pfeile</dt><dd>Kamera bewegen · Q/E drehen</dd>
+          <dt>1 – 8</dt><dd>Werkzeug wählen</dd>
+          <dt>Leertaste</dt><dd>Nacht beginnen · P Pause</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>Touch</h3>
+        <dl>
+          <dt>Tippen</dt><dd>Bauen / Werkzeug benutzen</dd>
+          <dt>Ein Finger ziehen</dt><dd>Mauerreihe bauen (Stein/Holz), sonst Karte verschieben</dd>
+          <dt>Zwei Finger</dt><dd>Verschieben, mit Spreizen zoomen, mit Drehen die Kamera drehen</dd>
+        </dl>
+        <h3>Tipps</h3>
+        <p>Klickst du auf die Seite eines Blocks, wird daneben gebaut, auf die Oberseite darauf. Brücken und Torbögen sind möglich: Feinde laufen unten durch.</p>
+      </div>
+    </div>
+    <div class="actions"><button id="btn-help-close" class="primary">Weiter</button></div>
+  </div>
+</div>
+
+<div id="screen-over" class="overlay hidden">
+  <div class="card">
+    <div class="eyebrow">Die Bastion ist gefallen</div>
+    <h1>Niederlage</h1>
+    <div class="stats">
+      <div><b id="over-nights">0</b><span>Nächte überstanden</span></div>
+      <div><b id="over-kills">0</b><span>Angreifer besiegt</span></div>
+      <div><b id="over-best">0</b><span>Rekord</span></div>
+    </div>
+    <div class="actions"><button id="btn-restart" class="primary">Neue Belagerung</button></div>
+  </div>
+</div>
+
+<noscript>Dieses Spiel braucht JavaScript.</noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
