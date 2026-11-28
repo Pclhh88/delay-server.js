@@ -1,0 +1,1419 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Genesis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: Vollbild-3D-Welt, darüber schwebende Glas-Bedienelemente an den Bildschirmrändern (Daumen-Reichweite unten) */
+:root{
+  --ink:#0f2629;
+  --panel:rgba(15,38,42,.88);
+  --panel-2:rgba(255,255,255,.07);
+  --line:rgba(255,255,255,.13);
+  --fg:#f1f4e6;
+  --muted:#a5bab1;
+  --pollen:#ffcf5a;
+  --pollen-ink:#2b2205;
+  --coral:#ff7d61;
+  --leaf:#8ad893;
+  --sea:#6fc3d4;
+  --display:'Fredoka','Nunito',system-ui,sans-serif;
+  --body:'Nunito',system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:dark;
+}
+[hidden]{display:none!important;}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--ink);color:var(--fg);font-family:var(--body);-webkit-tap-highlight-color:transparent;}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;}
+button:focus-visible{outline:2px solid var(--pollen);outline-offset:2px;}
+.glass{background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;}
+
+/* HUD */
+#hud{position:fixed;z-index:5;top:calc(env(safe-area-inset-top,0px) + 10px);left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));display:flex;gap:8px;align-items:center;pointer-events:none;}
+#stats{display:flex;gap:2px;border-radius:16px;padding:4px;pointer-events:auto;min-width:0;}
+.stat{display:flex;flex-direction:column;align-items:flex-start;padding:3px 9px;border-radius:12px;min-width:0;}
+.stat b{font-family:var(--display);font-weight:600;font-size:17px;line-height:1.1;font-variant-numeric:tabular-nums;}
+.stat span{font-size:10.5px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:700;}
+.stat.ep b{color:var(--pollen);}
+#speed{margin-left:auto;display:flex;border-radius:16px;padding:4px;gap:2px;pointer-events:auto;}
+#speed button{min-width:38px;height:38px;border-radius:12px;font-family:var(--display);font-weight:600;font-size:15px;display:grid;place-items:center;}
+#speed button[aria-pressed="true"]{background:var(--pollen);color:var(--pollen-ink);}
+#speed svg.i{width:16px;height:16px;}
+
+/* Seitenknöpfe */
+#side{position:fixed;z-index:5;right:max(10px,env(safe-area-inset-right,0px));top:calc(env(safe-area-inset-top,0px) + 70px);display:flex;flex-direction:column;gap:8px;}
+#side button{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;position:relative;}
+#side button[aria-pressed="true"]{background:var(--pollen);color:var(--pollen-ink);border-color:transparent;}
+#side .badge{position:absolute;top:-4px;right:-4px;background:var(--coral);color:#fff;font-size:11px;font-weight:800;border-radius:9px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 4px;}
+
+/* Werkzeugleiste */
+#tools{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);display:flex;gap:2px;border-radius:22px;padding:5px;max-width:calc(100% - 20px);}
+#tools button{width:56px;height:58px;border-radius:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:700;color:var(--muted);}
+#tools button svg{color:var(--fg);}
+#tools button[aria-pressed="true"]{background:var(--fg);color:var(--ink);}
+#tools button[aria-pressed="true"] svg{color:var(--ink);}
+
+/* Sheet */
+#sheet{position:fixed;z-index:7;left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 82px);max-height:min(56vh,560px);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;max-width:560px;margin:0 auto;animation:up .28s var(--ease);}
+@keyframes up{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.sheet-head{display:flex;align-items:center;gap:10px;padding:14px 14px 8px 18px;}
+.sheet-head h2{margin:0;font-family:var(--display);font-weight:600;font-size:21px;flex:1;min-width:0;text-wrap:balance;}
+#sheetClose{width:36px;height:36px;border-radius:12px;background:var(--panel-2);display:grid;place-items:center;}
+#sheetBody{overflow-y:auto;padding:4px 18px 18px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+.muted{color:var(--muted);}
+.small{font-size:13px;}
+p{margin:.3em 0 .8em;line-height:1.45;}
+.row{display:flex;align-items:center;gap:10px;}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0;}
+.chip{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--panel-2);color:var(--fg);}
+.chip.meat{background:rgba(255,125,97,.2);color:#ffb8a6;}
+.chip.plant{background:rgba(138,216,147,.18);color:#bdeec2;}
+.chip.sea{background:rgba(111,195,212,.2);color:#b6e7f0;}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.15);}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 16px;border-radius:14px;background:var(--panel-2);font-weight:800;font-size:14px;}
+.btn.primary{background:var(--pollen);color:var(--pollen-ink);}
+.btn.danger{background:rgba(255,125,97,.18);color:#ffc0b0;}
+.btn:disabled{opacity:.4;cursor:default;}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+h3{font-family:var(--display);font-weight:600;font-size:16px;margin:16px 0 6px;}
+.label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--muted);}
+
+/* Gene */
+.gene{display:grid;grid-template-columns:88px 1fr auto;align-items:center;gap:10px;padding:5px 0;}
+.gene .name{font-weight:700;font-size:13.5px;}
+.bar{height:9px;border-radius:5px;background:rgba(255,255,255,.1);position:relative;overflow:hidden;}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--leaf);}
+.bar.diet i{background:linear-gradient(90deg,var(--leaf),var(--pollen),var(--coral));}
+.bar.swim i{background:var(--sea);}
+.bar.fur i{background:#e8e2d4;}
+.gene .val{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:40px;text-align:right;}
+.gene .steer{display:flex;gap:4px;}
+.gene .steer button{width:34px;height:34px;border-radius:11px;background:var(--panel-2);font-weight:800;font-size:18px;line-height:1;}
+.gene .steer button:disabled{opacity:.35;}
+.energy{height:10px;border-radius:5px;background:rgba(255,255,255,.1);overflow:hidden;margin:4px 0 10px;}
+.energy i{display:block;height:100%;background:var(--pollen);border-radius:5px;transition:width .3s;}
+
+/* Stammbaum */
+.tree{list-style:none;margin:0;padding:0;}
+.tree ul{list-style:none;margin:0;padding:0 0 0 16px;border-left:1px dashed rgba(255,255,255,.18);margin-left:6px;}
+.sp{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:8px 8px;border-radius:12px;}
+.sp:hover,.sp:focus-visible{background:var(--panel-2);}
+.sp .nm{font-weight:800;font-size:14.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.sp .ct{font-family:var(--display);font-weight:600;font-variant-numeric:tabular-nums;}
+.sp.ext{opacity:.45;}
+.sp.ext .nm{text-decoration:line-through;font-weight:600;}
+.sp.mine .nm::after{content:" ★";color:var(--pollen);}
+canvas.graph{width:100%;height:170px;display:block;border-radius:12px;background:rgba(0,0,0,.18);}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px;font-size:12.5px;}
+.legend span{display:flex;align-items:center;gap:5px;}
+.ms{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;}
+.ms:last-child{border-bottom:0;}
+.ms .ck{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--panel-2);font-size:12px;flex:none;}
+.ms.done .ck{background:var(--pollen);color:var(--pollen-ink);font-weight:800;}
+.ms:not(.done){color:var(--muted);}
+.power{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);}
+.power:last-child{border-bottom:0;}
+.power .txt{flex:1;min-width:0;}
+.power b{display:block;font-size:15px;}
+
+/* Toasts */
+#toasts{position:fixed;z-index:9;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 74px);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;width:min(88vw,380px);}
+.toast{padding:10px 14px;border-radius:14px;font-size:14px;font-weight:700;text-align:center;animation:tin .35s var(--ease);box-shadow:0 8px 24px rgba(0,0,0,.25);}
+.toast.big{background:var(--pollen);color:var(--pollen-ink);border:0;}
+.toast small{display:block;font-weight:600;opacity:.8;font-size:12.5px;margin-top:2px;}
+.toast.out{opacity:0;transform:translateY(-8px);transition:all .4s;}
+@keyframes tin{from{opacity:0;transform:translateY(-10px) scale(.96)}to{opacity:1;transform:none}}
+
+/* Overlays */
+.overlay{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px max(20px,env(safe-area-inset-left,0px));background:radial-gradient(ellipse at 50% 30%,rgba(15,38,42,.55),rgba(10,26,29,.92));}
+.card{max-width:420px;width:100%;border-radius:26px;padding:28px 24px 22px;text-align:left;}
+.card h1{font-family:var(--display);font-weight:700;font-size:46px;letter-spacing:.01em;margin:0 0 2px;line-height:1;}
+.card h1 em{font-style:normal;color:var(--pollen);}
+.card .lead{font-size:16px;line-height:1.5;margin:12px 0 16px;}
+.how{display:grid;gap:8px;margin:0 0 20px;padding:0;list-style:none;font-size:14px;color:var(--muted);}
+.how li{display:block;}
+.how li b{color:var(--fg);}
+.card .btns .btn{height:50px;font-size:16px;flex:1;}
+#hint{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 82px);font-size:13px;font-weight:700;padding:8px 14px;border-radius:12px;white-space:nowrap;pointer-events:none;transition:opacity .3s;max-width:92vw;overflow:hidden;text-overflow:ellipsis;}
+#loading{position:fixed;inset:0;display:grid;place-items:center;font-family:var(--display);font-size:20px;color:var(--muted);z-index:30;background:var(--ink);}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+@media (min-width:700px){#tools button{width:64px;}}
+</style>
+
+<div id="loading">Welt entsteht …</div>
+<canvas id="c" tabindex="-1"></canvas>
+
+<header id="hud">
+  <div id="stats" class="glass">
+    <div class="stat"><b id="sYear">1</b><span>Jahr</span></div>
+    <div class="stat"><b id="sPop">1</b><span>Tiere</span></div>
+    <div class="stat"><b id="sSpec">1</b><span>Arten</span></div>
+    <div class="stat ep"><b id="sEp">3</b><span>EP</span></div>
+  </div>
+  <div id="speed" class="glass" role="group" aria-label="Tempo">
+    <button data-speed="0" aria-label="Pause"><svg class="i" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+    <button data-speed="1" aria-pressed="true">1×</button>
+    <button data-speed="3">3×</button>
+    <button data-speed="8">8×</button>
+  </div>
+</header>
+
+<div id="side">
+  <button class="glass" data-sheet="species" aria-label="Arten und Stammbaum"><svg class="i" viewBox="0 0 24 24"><path d="M7 3c0 7 10 5 10 12 0 3-2 5-3 6M17 3c0 7-10 5-10 12 0 3 2 5 3 6M8.5 7h7M8.5 17h7"/></svg><span class="badge" id="specBadge" hidden>1</span></button>
+  <button class="glass" data-sheet="stats" aria-label="Statistik und Meilensteine"><svg class="i" viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5M11 16V6M16 16v-8M21 16v-3"/></svg></button>
+  <button class="glass" data-sheet="powers" aria-label="Naturgewalten"><svg class="i" viewBox="0 0 24 24"><path d="M7 16a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 7.5 3.5 3.5 0 1 1 17.5 16"/><path d="M12.5 11l-2.5 5h3.5l-2.5 5"/></svg></button>
+  <button class="glass" data-sheet="menu" aria-label="Menü"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+
+<nav id="tools" class="glass" aria-label="Werkzeuge">
+  <button data-tool="view" aria-pressed="true"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Ansehen</button>
+  <button data-tool="raise"><svg class="i" viewBox="0 0 24 24"><path d="M2 20l6.5-9 4 5 3-3.5L22 20z"/><path d="M16 9V3M13.5 5.5 16 3l2.5 2.5"/></svg>Heben</button>
+  <button data-tool="lower"><svg class="i" viewBox="0 0 24 24"><path d="M2 9c3 0 4 5 10 5s7-5 10-5"/><path d="M12 15v6M9.5 18.5 12 21l2.5-2.5"/></svg>Senken</button>
+  <button data-tool="tree"><svg class="i" viewBox="0 0 24 24"><path d="M12 2.5 18 11h-3.5l4 6h-13l4-6H6z"/><path d="M12 17v4.5"/></svg>Baum</button>
+  <button data-tool="grass"><svg class="i" viewBox="0 0 24 24"><path d="M4 21c.6-5 2-8.5 4.5-11M9.5 21c0-6 .8-10.5 3-15M15 21c0-5 1.2-8.5 4-11.5M20 21c-.3-2.6.2-4.7 1.3-6.5"/></svg>Wiese</button>
+  <button data-tool="meteor"><svg class="i" viewBox="0 0 24 24"><circle cx="15.5" cy="15.5" r="5"/><path d="M2.5 2.5l8 8M7 2l5 5M2 7l5 5"/></svg>Meteor</button>
+</nav>
+
+<section id="sheet" class="glass" hidden aria-live="polite">
+  <div class="sheet-head"><h2 id="sheetTitle">Arten</h2><button id="sheetClose" aria-label="Schließen"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div id="sheetBody"></div>
+</section>
+
+<div id="hint" class="glass" hidden></div>
+<div id="toasts"></div>
+
+<div id="start" class="overlay" hidden>
+  <div class="card glass">
+    <div class="label">Evolutions-Modus</div>
+    <h1>Gene<em>sis</em></h1>
+    <p class="lead">Am Anfang lebt auf deiner Insel ein einziges Urtier. Jedes Junge erbt seine Gene mit kleinen Zufallsfehlern. Wer gut frisst, überlebt. So entstehen neue Arten, Raubtiere und vielleicht sogar Meeresbewohner.</p>
+    <ul class="how">
+      <li><b>1 Finger</b> drehen · <b>2 Finger</b> zoomen und schieben</li>
+      <li><b>Tippen</b> auf ein Tier zeigt seine Gene</li>
+      <li><b>EP</b> sammelst du durch Geburten und Meilensteine. Damit lenkst du die Evolution einer Art.</li>
+    </ul>
+    <div class="btns" id="startBtns"></div>
+  </div>
+</div>
+
+<div id="dead" class="overlay" hidden>
+  <div class="card glass">
+    <div class="label" id="deadYear">Jahr 1</div>
+    <h1 style="font-size:34px">Alles Leben ist erloschen</h1>
+    <p class="lead" id="deadText">Deine Insel ist still geworden.</p>
+    <div class="btns">
+      <button class="btn primary" id="deadRespawn">Neues Urtier aussetzen</button>
+      <button class="btn" id="deadNew">Neue Welt</button>
+    </div>
+  </div>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+// ---------- Grundlagen ----------
+const HALF = 50, N = 100, NV = N + 1;
+const MAXC = 900, MAXTREES = 1100;
+const PLANT_E = 19, HUNT_DIET = 0.4, SPEC_T = 0.42, YEAR = 20;
+const SAVE_KEY = 'genesis-save-v1';
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const lerp = (a, b, t) => a + (b - a) * t;
+const $ = s => document.querySelector(s);
+const rnd = Math.random;
+const de = (v, d) => v.toFixed(d).replace('.', ',');
+const gauss = () => { let u = 0, v = 0; while (!u) u = rnd(); while (!v) v = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+
+function hash2(ix, iz, seed) {
+  let h = Math.imul(ix, 374761393) ^ Math.imul(iz, 668265263) ^ Math.imul(seed, 982451653);
+  h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967296;
+}
+function vnoise(x, z, seed) {
+  const ix = Math.floor(x), iz = Math.floor(z), fx = x - ix, fz = z - iz;
+  const u = fx * fx * (3 - 2 * fx), v = fz * fz * (3 - 2 * fz);
+  const a = hash2(ix, iz, seed), b = hash2(ix + 1, iz, seed), c = hash2(ix, iz + 1, seed), d = hash2(ix + 1, iz + 1, seed);
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+}
+function fbm(x, z, seed, oct = 5) {
+  let s = 0, amp = .5, f = 1, n = 0;
+  for (let o = 0; o < oct; o++) { s += amp * vnoise(x * f, z * f, seed + o * 17); n += amp; amp *= .5; f *= 2.03; }
+  return s / n;
+}
+
+// ---------- Welt-Zustand ----------
+const H = new Float32Array(NV * NV);     // Höhen an Gitterpunkten
+const P = new Float32Array(N * N);       // Pflanzen je Zelle (0..1)
+const B = new Float32Array(N * N);       // Fruchtbarkeits-Bonus (Wiese)
+const TB = new Float32Array(N * N);      // Bonus durch Bäume
+const F = new Float32Array(N * N);       // Fruchtbarkeit gesamt
+let trees = [];
+let creatures = [];
+let species = {};
+let S = null; // Spielzustand (Zeit, EP, ...)
+
+function freshState(seed) {
+  return { seed, time: 0, ep: 3, births: 0, nextId: 1, nextSp: 1, maxGen: 0, milestones: {}, history: [], cold: 0, mine: 1, rainCd: 0, iceCd: 0 };
+}
+
+function heightAt(x, z) {
+  let gx = clamp(x + HALF, 0, N - .0001), gz = clamp(z + HALF, 0, N - .0001);
+  const ix = gx | 0, iz = gz | 0, fx = gx - ix, fz = gz - iz, k = ix + iz * NV;
+  return H[k] * (1 - fx) * (1 - fz) + H[k + 1] * fx * (1 - fz) + H[k + NV] * (1 - fx) * fz + H[k + NV + 1] * fx * fz;
+}
+const cellIndex = (x, z) => clamp(Math.floor(x + HALF), 0, N - 1) + clamp(Math.floor(z + HALF), 0, N - 1) * N;
+const cellX = i => (i % N) - HALF + .5, cellZ = i => Math.floor(i / N) - HALF + .5;
+
+function genTerrain(seed) {
+  for (let iz = 0; iz < NV; iz++) for (let ix = 0; ix < NV; ix++) {
+    const x = ix - HALF, z = iz - HALF;
+    const d = Math.hypot(x, z) / HALF;
+    const n = fbm(x * .03, z * .03, seed);
+    const ridge = 1 - Math.abs(fbm(x * .055, z * .055, seed + 99, 4) * 2 - 1);
+    let h = (n * 1.25 + (1 - d * .92) - .97) * 7.2;
+    if (h > 2) h += Math.pow(ridge, 3) * (h - 2) * 1.5;
+    H[ix + iz * NV] = Math.max(h, -4.5);
+  }
+}
+function baseFert(h) {
+  if (h < 0) return h > -2.6 ? .85 * (1 + h / 2.6) : 0;
+  if (h < .5) return .22;
+  if (h < 3.6) return 1;
+  if (h < 5.6) return 1 - (h - 3.6) / 2 * .75;
+  return .12;
+}
+function cellH(i) { return heightAt(cellX(i), cellZ(i)); }
+function updateFert(i) { const h = cellH(i); F[i] = clamp(baseFert(h) + (h >= 0 ? TB[i] + B[i] : 0), 0, 1.6); }
+function recomputeTreeBonus() {
+  TB.fill(0);
+  for (const t of trees) {
+    const ci = Math.floor(t.x + HALF), cj = Math.floor(t.z + HALF);
+    for (let dj = -2; dj <= 2; dj++) for (let di = -2; di <= 2; di++) {
+      const i = ci + di, j = cj + dj; if (i < 0 || j < 0 || i >= N || j >= N) continue;
+      const d = Math.hypot(di, dj); if (d > 2.5) continue;
+      TB[i + j * N] = Math.min(.5, TB[i + j * N] + .14 * (1 - d / 3));
+    }
+  }
+  for (let i = 0; i < N * N; i++) updateFert(i);
+}
+const coldAt = h => clamp((h - 3.6) / 2.6 + S.cold * .85, 0, 1);
+
+// ---------- Gene ----------
+const GENES = [
+  { k: 'size', name: 'Größe', min: .35, max: 3, sd: .04, step: .18, fmt: v => de(v, 2) + ' m' },
+  { k: 'speed', name: 'Tempo', min: .3, max: 3, sd: .045, step: .18, fmt: v => de(v * 1.6, 1) + ' m/s' },
+  { k: 'sense', name: 'Sinne', min: 2, max: 18, sd: .32, step: 1.5, fmt: v => v.toFixed(0) + ' m' },
+  { k: 'diet', name: 'Ernährung', min: 0, max: 1, sd: .028, step: .12, fmt: v => v < .3 ? 'Pflanzen' : v < .6 ? 'gemischt' : 'Fleisch', cls: 'diet' },
+  { k: 'swim', name: 'Schwimmen', min: 0, max: 1, sd: .028, step: .12, fmt: v => Math.round(v * 100) + ' %', cls: 'swim' },
+  { k: 'fur', name: 'Fell', min: 0, max: 1, sd: .028, step: .12, fmt: v => Math.round(v * 100) + ' %', cls: 'fur' },
+];
+const URTIER = { size: .8, speed: 1, sense: 5, diet: .04, swim: .04, fur: .1, hue: .07 };
+function mutate(g) {
+  const o = { ...g };
+  for (const d of GENES) if (rnd() < .5) o[d.k] = clamp(o[d.k] + gauss() * d.sd, d.min, d.max);
+  if (rnd() < .5) o.hue = (o.hue + gauss() * .015 + 1) % 1;
+  return o;
+}
+function geneDist(a, b) {
+  let hd = Math.abs(a.hue - b.hue); hd = Math.min(hd, 1 - hd);
+  return Math.abs(a.size - b.size) / 2.65 + Math.abs(a.speed - b.speed) / 2.7 + Math.abs(a.sense - b.sense) / 16
+    + Math.abs(a.diet - b.diet) * 1.3 + Math.abs(a.swim - b.swim) * 1.2 + Math.abs(a.fur - b.fur) + hd * .6;
+}
+function colorFromGenes(g, out) {
+  return out.setHSL(g.hue, clamp(.62 - g.fur * .28 + g.diet * .08, .15, .9), clamp(.52 + g.fur * .2 - g.diet * .14, .25, .82));
+}
+function dietLabel(d) { return d < .3 ? 'Pflanzenfresser' : d < .6 ? 'Allesfresser' : 'Fleischfresser'; }
+function traitChips(g) {
+  const c = [];
+  c.push(`<span class="chip ${g.diet < .3 ? 'plant' : g.diet >= .6 ? 'meat' : ''}">${dietLabel(g.diet)}</span>`);
+  if (g.size < .55) c.push('<span class="chip">winzig</span>'); else if (g.size > 2.2) c.push('<span class="chip">riesig</span>'); else if (g.size > 1.5) c.push('<span class="chip">groß</span>');
+  if (g.swim > .6) c.push('<span class="chip sea">lebt im Wasser</span>'); else if (g.swim > .35) c.push('<span class="chip sea">Amphibie</span>');
+  if (g.fur > .6) c.push('<span class="chip">dickes Fell</span>');
+  if (g.speed > 2) c.push('<span class="chip">flink</span>');
+  if (g.sense > 11) c.push('<span class="chip">scharfe Sinne</span>');
+  return c.join('');
+}
+
+// ---------- Arten ----------
+const SYL1 = ['Mu', 'Kro', 'Fen', 'Bal', 'Zir', 'Lo', 'Gra', 'Pim', 'Tau', 'Nor', 'Vel', 'Qua', 'Ris', 'Ho', 'Dra', 'Sil', 'Uk', 'Bre', 'Flo', 'Ga', 'Ti', 'Wum', 'Ska', 'Or', 'Pel', 'Zu'];
+const SYL2 = ['m', 'x', 'll', 'nd', 'rk', 'ss', 't', 'b', 'pf', 'sch', 'r', 'n', 'mp', 'g'];
+const SYL3 = ['el', 'ax', 'ori', 'ling', 'us', 'ina', 'ock', 'afant', 'ix', 'era', 'uff', 'ette', 'odon', 'ar', 'is', 'olo'];
+function makeName() {
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  for (let t = 0; t < 20; t++) {
+    const n = pick(SYL1) + (rnd() < .55 ? pick(SYL2) : '') + pick(SYL3);
+    if (!Object.values(species).some(s => s.name === n)) return n;
+  }
+  return pick(SYL1) + pick(SYL3) + ' ' + (S.nextSp);
+}
+function newSpecies(g, parent, name) {
+  const id = S.nextSp++;
+  species[id] = { id, name: name || makeName(), parent: parent ?? null, g: { ...g }, born: S.time, extinct: null, count: 0, peak: 0 };
+  return species[id];
+}
+
+// ---------- Tiere ----------
+function makeCreature(g, x, z, sp, gen) {
+  const m = g.size * g.size;
+  const c = {
+    id: S.nextId++, sp, gen, g, x, z, heading: rnd() * Math.PI * 2, m,
+    Emax: 100 * m, E: 50 * m, age: 0, mature: 6 + 4 * g.size, life: 48 + 26 * g.size + rnd() * 12,
+    state: 'wander', tx: null, tz: null, prey: null, think: rnd() * .3, cool: 2, huntCool: 0, phase: rnd() * 3,
+    alive: true, cause: null, kids: 0, kills: 0, col: colorFromGenes(g, new THREE.Color()), wet: 0,
+  };
+  if (gen > S.maxGen) S.maxGen = gen;
+  creatures.push(c);
+  return c;
+}
+let deadCount = 0;
+function kill(c, cause) { if (!c.alive) return; c.alive = false; c.cause = cause; deadCount++; }
+
+// räumliches Gitter
+const GS = 4, GW = Math.ceil(N / GS);
+const grid = Array.from({ length: GW * GW }, () => []);
+function rebuildGrid() {
+  for (const b of grid) b.length = 0;
+  for (const c of creatures) if (c.alive) grid[clamp(Math.floor((c.x + HALF) / GS), 0, GW - 1) + clamp(Math.floor((c.z + HALF) / GS), 0, GW - 1) * GW].push(c);
+}
+function forNear(x, z, r, fn) {
+  const i0 = clamp(Math.floor((x - r + HALF) / GS), 0, GW - 1), i1 = clamp(Math.floor((x + r + HALF) / GS), 0, GW - 1);
+  const j0 = clamp(Math.floor((z - r + HALF) / GS), 0, GW - 1), j1 = clamp(Math.floor((z + r + HALF) / GS), 0, GW - 1);
+  const r2 = r * r;
+  for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) for (const o of grid[i + j * GW]) {
+    if (!o.alive) continue; const dx = o.x - x, dz = o.z - z, d2 = dx * dx + dz * dz; if (d2 <= r2) fn(o, d2);
+  }
+}
+const plantEff = (g, water) => Math.pow(1 - g.diet, 1.3) * (water ? g.swim : 1 - .75 * g.swim);
+const meatEff = g => Math.pow(g.diet, 1.3);
+const canEnter = (g, h) => h >= 0 || g.swim >= .3;
+function turnToward(a, b, max) { let d = ((b - a + Math.PI * 3) % (Math.PI * 2)) - Math.PI; return a + clamp(d, -max, max); }
+
+function think(c) {
+  const g = c.g;
+  let threat = null, td = 1e9, prey = null, pd = 1e9;
+  forNear(c.x, c.z, g.sense, (o, d2) => {
+    if (o === c || o.sp === c.sp) return;
+    if (o.g.diet > HUNT_DIET && o.g.size * .95 > g.size && d2 < td) { threat = o; td = d2; }
+    if (g.diet > HUNT_DIET && o.g.size < g.size * .95 && d2 < pd && canEnter(g, heightAt(o.x, o.z))) { prey = o; pd = d2; }
+  });
+  if (threat && td < (g.sense * .8) ** 2) {
+    const a = Math.atan2(c.x - threat.x, c.z - threat.z);
+    c.state = 'flee'; c.tx = c.x + Math.sin(a) * 6; c.tz = c.z + Math.cos(a) * 6; c.prey = null; return;
+  }
+  if (c.state === 'eat') return;
+  if (c.E > .92 * c.Emax) { c.state = 'wander'; c.tx = null; c.prey = null; return; }
+  if (prey && (g.diet > .55 || c.E < .6 * c.Emax)) { c.state = 'hunt'; c.prey = prey; return; }
+  if (c.state === 'hunt' && c.prey && c.prey.alive) return;
+  if (c.state === 'seek' && c.tx !== null && P[cellIndex(c.tx, c.tz)] > .15) return;
+  // Futtersuche: Stichproben im Sichtfeld
+  let best = -1, bx = 0, bz = 0;
+  for (let k = 0; k < 7; k++) {
+    const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * g.sense;
+    const x = clamp(c.x + Math.sin(a) * r, -HALF + 2, HALF - 2), z = clamp(c.z + Math.cos(a) * r, -HALF + 2, HALF - 2);
+    const h = heightAt(x, z); if (!canEnter(g, h)) continue;
+    const sc = P[cellIndex(x, z)] * plantEff(g, h < 0) - r * .01;
+    if (sc > best) { best = sc; bx = x; bz = z; }
+  }
+  if (best > .06) { c.state = 'seek'; c.tx = bx; c.tz = bz; c.prey = null; }
+  else { c.state = 'wander'; c.tx = null; c.prey = null; }
+}
+
+function stepCreature(c, dt) {
+  const g = c.g;
+  c.age += dt; c.think -= dt; c.cool -= dt; c.huntCool -= dt;
+  const h = heightAt(c.x, c.z), water = h < 0;
+  if (c.think <= 0) { think(c); c.think = .25 + rnd() * .2; }
+  let v = 0;
+  if (c.state === 'hunt') {
+    const p = c.prey;
+    if (!p || !p.alive) { c.prey = null; c.state = 'wander'; c.tx = null; }
+    else {
+      c.tx = p.x; c.tz = p.z;
+      const dx = p.x - c.x, dz = p.z - c.z;
+      if (dx * dx + dz * dz < ((g.size + p.g.size) * .42) ** 2 && c.huntCool <= 0) {
+        c.huntCool = .6;
+        const chance = clamp(.45 + (g.speed - p.g.speed) * .35 + (g.size - p.g.size) * .12, .12, .92);
+        if (rnd() < chance) {
+          kill(p, 'gefressen');
+          c.E = Math.min(c.Emax, c.E + (38 * p.m + .5 * p.E) * meatEff(g));
+          c.kills++; c.prey = null; c.state = 'wander'; c.tx = null;
+        }
+      }
+    }
+  }
+  if (c.state === 'eat') {
+    const ci = cellIndex(c.x, c.z), eff = plantEff(g, water), p = P[ci];
+    if (p < .04 || c.E > .96 * c.Emax || eff < .05) { c.state = 'wander'; c.tx = null; }
+    else { const amt = Math.min(p, .9 * g.size * dt); P[ci] -= amt; c.E += amt * PLANT_E * eff; }
+  } else {
+    if (c.tx !== null) {
+      const dx = c.tx - c.x, dz = c.tz - c.z;
+      c.heading = turnToward(c.heading, Math.atan2(dx, dz), dt * 6);
+      if (c.state === 'seek' && dx * dx + dz * dz < .35) c.state = 'eat';
+      if (c.state === 'flee' && dx * dx + dz * dz < .5) { c.state = 'wander'; c.tx = null; }
+    } else c.heading += (rnd() - .5) * dt * 3;
+    v = g.speed * 1.6 * (water ? g.swim * 1.15 + (g.swim < .3 ? .25 : 0) : 1 - .6 * g.swim);
+    if (c.state === 'wander') v *= .5;
+    if (c.state === 'eat') v = 0;
+    const nx = c.x + Math.sin(c.heading) * v * dt, nz = c.z + Math.cos(c.heading) * v * dt;
+    const nh = heightAt(nx, nz);
+    if (Math.abs(nx) > HALF - 1.5 || Math.abs(nz) > HALF - 1.5 || (!canEnter(g, nh) && !water) || (water && g.swim < .3 && nh < h)) {
+      c.heading += Math.PI * (.6 + rnd() * .8); if (c.state !== 'hunt') { c.tx = null; if (c.state !== 'flee') c.state = 'wander'; } v = 0;
+    } else { c.x = nx; c.z = nz; c.phase += v * dt * 1.8; }
+  }
+  const cold = coldAt(Math.max(h, 0));
+  let cost = .9 * c.m + .06 * g.sense + (v > 0 ? .3 * c.m * g.speed * g.speed : 0) + cold * (1 - g.fur) * 2.6 * c.m + (1 - cold) * g.fur * .55 * c.m;
+  if (water && g.swim < .3) cost += 5;
+  c.E -= cost * dt;
+  if (c.E <= 0) { kill(c, water && g.swim < .3 ? 'ertrunken' : cold > .5 ? 'erfroren' : 'verhungert'); return; }
+  if (c.age > c.life) { kill(c, 'an Altersschwäche gestorben'); return; }
+  if (c.E > .75 * c.Emax && c.age > c.mature && c.cool <= 0 && creatures.length < MAXC) reproduce(c);
+}
+
+function reproduce(p) {
+  const g = mutate(p.g);
+  const ch = makeCreature(g, p.x + (rnd() - .5) * .6, p.z + (rnd() - .5) * .6, p.sp, p.gen + 1);
+  ch.E = Math.min(ch.Emax * .8, .35 * p.Emax);
+  ch.heading = p.heading + (rnd() - .5) * 2;
+  p.E -= .5 * p.Emax; p.cool = 4; p.kids++;
+  S.births++; if (S.births % 20 === 0) S.ep++;
+  const sp = species[p.sp];
+  if (geneDist(g, sp.g) > SPEC_T) {
+    // parallel abweichende Linien schließen sich einer passenden lebenden Art an
+    let best = null, bd = SPEC_T * .55;
+    for (const id in species) { const o = species[id]; if (o.count > 0 && o.id !== sp.id) { const d = geneDist(g, o.g); if (d < bd) { bd = d; best = o; } } }
+    if (best) ch.sp = best.id;
+    else { const ns = newSpecies(g, sp.id); ns.count = 1; ch.sp = ns.id; onNewSpecies(ns, sp, false); }
+  }
+}
+
+// ---------- Pflanzen ----------
+function growPlants(dt) {
+  const gr = .032 * (1 - .65 * S.cold) * dt;
+  for (let i = 0; i < N * N; i++) {
+    const f = F[i]; if (f <= 0) { P[i] = 0; continue; }
+    const p = P[i];
+    P[i] = Math.min(Math.min(1, f), p + gr * f * (.08 + p) * (1 - p));
+  }
+}
+
+// ---------- Three.js Szene ----------
+const canvas = $('#c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+const SKY = new THREE.Color('#a8d6df');
+scene.background = SKY.clone();
+scene.fog = new THREE.Fog(SKY.clone(), 90, 190);
+const camera = new THREE.PerspectiveCamera(50, 1, .5, 500);
+camera.position.set(0, 58, 68);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = .08;
+controls.minDistance = 5; controls.maxDistance = 150; controls.maxPolarAngle = 1.38;
+controls.target.set(0, 0, 0);
+controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
+
+const hemi = new THREE.HemisphereLight('#e9f6ff', '#5d6b46', 1.05); scene.add(hemi);
+const sun = new THREE.DirectionalLight('#fff3d6', 2.1);
+sun.position.set(40, 70, 25); sun.castShadow = true;
+sun.shadow.mapSize.set(1536, 1536);
+Object.assign(sun.shadow.camera, { left: -62, right: 62, top: 62, bottom: -62, near: 10, far: 200 });
+sun.shadow.bias = -.0008; sun.shadow.normalBias = .4;
+scene.add(sun);
+
+const uTime = { value: 0 };
+function addSway(mat, strength) {
+  mat.onBeforeCompile = sh => {
+    sh.uniforms.uTime = uTime;
+    sh.vertexShader = 'uniform float uTime;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+      #ifdef USE_INSTANCING
+        vec3 ip = vec3(instanceMatrix[3][0], instanceMatrix[3][1], instanceMatrix[3][2]);
+      #else
+        vec3 ip = vec3(0.0);
+      #endif
+      float sw = sin(uTime*1.6 + ip.x*.35 + ip.z*.25) + .45*sin(uTime*3.3 + ip.x*.9 + ip.z*.4);
+      float k = max(position.y - .2, 0.0) * ${strength.toFixed(3)};
+      transformed.x += sw * k;
+      transformed.z += cos(uTime*1.2 + ip.z*.3) * k * .5;`);
+  };
+}
+
+// Gelände
+const terrainGeo = new THREE.PlaneGeometry(N, N, N, N); terrainGeo.rotateX(-Math.PI / 2);
+const terrainColors = new Float32Array(NV * NV * 3);
+terrainGeo.setAttribute('color', new THREE.BufferAttribute(terrainColors, 3));
+const terrain = new THREE.Mesh(terrainGeo, new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: .95, metalness: 0 }));
+terrain.receiveShadow = true; scene.add(terrain);
+const seabed = new THREE.Mesh(new THREE.PlaneGeometry(600, 600).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#3d6f73', roughness: 1 }));
+seabed.position.y = -4.6; scene.add(seabed);
+
+// Wasser
+const waterGeo = new THREE.PlaneGeometry(260, 260, 110, 110); waterGeo.rotateX(-Math.PI / 2);
+const waterMat = new THREE.MeshStandardMaterial({ color: '#3fa7bd', transparent: true, opacity: .78, roughness: .25, metalness: .05, flatShading: true });
+waterMat.onBeforeCompile = sh => {
+  sh.uniforms.uTime = uTime;
+  sh.vertexShader = 'uniform float uTime;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+    transformed.y += sin(position.x*.32 + uTime*1.1)*.11 + cos(position.z*.27 + uTime*.85)*.11 + sin((position.x+position.z)*.6 + uTime*1.7)*.05;`);
+};
+const water = new THREE.Mesh(waterGeo, waterMat); water.position.y = -.05; scene.add(water);
+
+// Gras / Algen
+const tuftGeo = (() => {
+  const parts = [];
+  for (let k = 0; k < 3; k++) {
+    const c = new THREE.ConeGeometry(.11, .75 + k * .12, 3, 1, true);
+    c.translate(0, (.75 + k * .12) / 2, 0); c.rotateZ((k - 1) * .35); c.rotateY(k * 2.1); c.translate((k - 1) * .12, 0, (k % 2) * .1);
+    parts.push(c);
+  }
+  return mergeGeometries(parts);
+})();
+const tuftMat = new THREE.MeshStandardMaterial({ roughness: .9, flatShading: true }); addSway(tuftMat, .18);
+const tufts = new THREE.InstancedMesh(tuftGeo, tuftMat, N * N);
+tufts.frustumCulled = false; scene.add(tufts);
+const tuftJit = new Float32Array(N * N * 3);
+
+// Bäume
+const trunkGeo = new THREE.CylinderGeometry(.11, .19, 1, 5); trunkGeo.translate(0, .5, 0);
+const roundGeo = new THREE.IcosahedronGeometry(.85, 0); roundGeo.translate(0, 1.55, 0);
+const pineGeo = mergeGeometries([new THREE.ConeGeometry(.85, 1.3, 6).translate(0, 1.25, 0), new THREE.ConeGeometry(.62, 1.1, 6).translate(0, 1.95, 0)]);
+const trunkMat = new THREE.MeshStandardMaterial({ color: '#7a5235', roughness: 1, flatShading: true }); addSway(trunkMat, .03);
+const crownMat = new THREE.MeshStandardMaterial({ roughness: .85, flatShading: true }); addSway(crownMat, .07);
+const trunks = new THREE.InstancedMesh(trunkGeo, trunkMat, MAXTREES);
+const rounds = new THREE.InstancedMesh(roundGeo, crownMat, MAXTREES);
+const pines = new THREE.InstancedMesh(pineGeo, crownMat, MAXTREES);
+for (const m of [trunks, rounds, pines]) { m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; scene.add(m); }
+
+// Tier-Teile (relativ zum Körpermittelpunkt, Blickrichtung +z)
+const bodyGeo = mergeGeometries([
+  new THREE.IcosahedronGeometry(.42, 1).scale(.86, .76, 1.06),
+  new THREE.IcosahedronGeometry(.27, 0).translate(0, .22, .42),
+]);
+const eyeGeo = mergeGeometries([new THREE.SphereGeometry(.058, 6, 4).translate(-.11, 0, 0), new THREE.SphereGeometry(.058, 6, 4).translate(.11, 0, 0)]);
+const earGeo = mergeGeometries([
+  new THREE.ConeGeometry(.065, .34, 4).translate(0, .17, 0).rotateZ(.32).translate(-.1, 0, 0),
+  new THREE.ConeGeometry(.065, .34, 4).translate(0, .17, 0).rotateZ(-.32).translate(.1, 0, 0),
+]);
+const spikeGeo = mergeGeometries([0, 1, 2].map(k => new THREE.ConeGeometry(.075 - k * .01, .28 - k * .04, 4).translate(0, .12, 0).rotateX(-.5).translate(0, -k * .05, .1 - k * .2)));
+const finGeo = mergeGeometries([
+  new THREE.BoxGeometry(.05, .42, .3).rotateX(.5).translate(0, .06, -.52),
+  new THREE.BoxGeometry(.04, .26, .34).rotateX(-.4).translate(0, .36, -.05),
+]);
+const legGeo = mergeGeometries([[-.2, -.22], [.2, -.22], [-.2, .22], [.2, .22]].map(([x, z]) => new THREE.CylinderGeometry(.075, .06, 1, 5).translate(x, .5, z)));
+const critMat = new THREE.MeshStandardMaterial({ roughness: .7, flatShading: true });
+const mkInst = (geo, mat, shadow) => { const m = new THREE.InstancedMesh(geo, mat, MAXC); m.castShadow = shadow; m.frustumCulled = false; m.count = 0; scene.add(m); return m; };
+const bodyMesh = mkInst(bodyGeo, critMat, true);
+const legMesh = mkInst(legGeo, critMat, true);
+const earMesh = mkInst(earGeo, critMat, false);
+const finMesh = mkInst(finGeo, critMat, false);
+const eyeMesh = mkInst(eyeGeo, new THREE.MeshStandardMaterial({ color: '#141414', roughness: .3 }), false);
+const spikeMesh = mkInst(spikeGeo, new THREE.MeshStandardMaterial({ color: '#3a2a2a', roughness: .6, flatShading: true }), false);
+const _c = new THREE.Color('#fff');
+for (const m of [bodyMesh, legMesh, earMesh, finMesh]) { for (let i = 0; i < MAXC; i++) m.setColorAt(i, _c); }
+for (let i = 0; i < N * N; i++) tufts.setColorAt(i, _c);
+for (let i = 0; i < MAXTREES; i++) { rounds.setColorAt(i, _c); pines.setColorAt(i, _c); }
+
+const ring = new THREE.Mesh(new THREE.RingGeometry(.75, .95, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ffcf5a', transparent: true, opacity: .95, depthWrite: false }));
+ring.visible = false; scene.add(ring);
+const brush = new THREE.Mesh(new THREE.RingGeometry(.93, 1, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .8, depthWrite: false }));
+brush.visible = false; scene.add(brush);
+
+// Partikel (Regen / Schnee)
+const PCOUNT = 1800;
+const pGeo = new THREE.BufferGeometry(); const pPos = new Float32Array(PCOUNT * 3);
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+const pMat = new THREE.PointsMaterial({ color: '#dff3ff', size: .35, transparent: true, opacity: .8, depthWrite: false });
+const particles = new THREE.Points(pGeo, pMat); particles.visible = false; particles.frustumCulled = false; scene.add(particles);
+let weather = { kind: null, t: 0 };
+function startWeather(kind, dur) {
+  weather = { kind, t: dur };
+  for (let i = 0; i < PCOUNT; i++) { pPos[i * 3] = (rnd() - .5) * 100; pPos[i * 3 + 1] = rnd() * 40; pPos[i * 3 + 2] = (rnd() - .5) * 100; }
+  pMat.color.set(kind === 'snow' ? '#ffffff' : '#cfe9ff'); pMat.size = kind === 'snow' ? .45 : .28;
+  particles.visible = true;
+}
+const fx = [];
+
+// ---------- Farben & Instanzen aktualisieren ----------
+const COL = {
+  deep: new THREE.Color('#58817b'), wet: new THREE.Color('#b19e70'), sand: new THREE.Color('#e4d29c'),
+  dry: new THREE.Color('#b9ab5e'), lush: new THREE.Color('#4f9f40'), rock: new THREE.Color('#8d857b'), snow: new THREE.Color('#f3f6f8'),
+};
+const _col = new THREE.Color();
+function terrainColor(h, p, out) {
+  if (h < -.15) out.copy(COL.deep).lerp(COL.wet, clamp(1 + h / 3.2, 0, 1));
+  else if (h < .45) out.copy(COL.sand);
+  else if (h < 3.6) { out.copy(COL.dry).lerp(COL.lush, clamp(p * 1.15, 0, 1)); if (h < .75) out.lerp(COL.sand, (.75 - h) / .3); }
+  else if (h < 5.6) out.copy(COL.dry).lerp(COL.lush, p * .7).lerp(COL.rock, clamp((h - 3.6) / 1.4, 0, 1));
+  else out.copy(COL.rock).lerp(COL.snow, clamp((h - 5.6) / .7, 0, 1));
+  if (S.cold > 0 && h > .3) out.lerp(COL.snow, clamp(S.cold * .85 + (h - 2) * .1, 0, .9));
+  return out;
+}
+function updateTerrain(full) {
+  const pos = terrainGeo.attributes.position.array;
+  for (let iz = 0; iz < NV; iz++) for (let ix = 0; ix < NV; ix++) {
+    const k = ix + iz * NV, h = H[k];
+    if (full) pos[k * 3 + 1] = h;
+    let ps = 0, pn = 0;
+    for (const [di, dj] of [[-1, -1], [0, -1], [-1, 0], [0, 0]]) {
+      const i = ix + di, j = iz + dj; if (i < 0 || j < 0 || i >= N || j >= N) continue; ps += P[i + j * N]; pn++;
+    }
+    terrainColor(h, pn ? ps / pn : 0, _col);
+    terrainColors[k * 3] = _col.r; terrainColors[k * 3 + 1] = _col.g; terrainColors[k * 3 + 2] = _col.b;
+  }
+  terrainGeo.attributes.color.needsUpdate = true;
+  if (full) { terrainGeo.attributes.position.needsUpdate = true; terrainGeo.computeBoundingSphere(); terrainGeo.computeBoundingBox(); }
+}
+const _m = new THREE.Matrix4(), _base = new THREE.Matrix4(), _body = new THREE.Matrix4(), _tmp = new THREE.Matrix4();
+const _q = new THREE.Quaternion(), _q0 = new THREE.Quaternion(), _v = new THREE.Vector3(), _s = new THREE.Vector3(), _Y = new THREE.Vector3(0, 1, 0);
+const ZERO = new THREE.Matrix4().makeScale(0, 0, 0);
+function updateTuftColors() {
+  for (let i = 0; i < N * N; i++) {
+    const h = cellH(i);
+    if (h < 0) _col.setHSL(.24 + hash2(i, 3, 7) * .06, .4, .28);
+    else _col.setHSL(.25 + hash2(i, 1, 7) * .08, .55, .32 + hash2(i, 2, 7) * .12);
+    tufts.setColorAt(i, _col);
+  }
+  tufts.instanceColor.needsUpdate = true;
+}
+function initTuftJitter() {
+  for (let i = 0; i < N * N; i++) { tuftJit[i * 3] = (hash2(i, 11, 3) - .5) * .8; tuftJit[i * 3 + 1] = (hash2(i, 12, 3) - .5) * .8; tuftJit[i * 3 + 2] = hash2(i, 13, 3) * 6.28; }
+}
+function updateTufts() {
+  for (let i = 0; i < N * N; i++) {
+    const p = P[i];
+    if (p < .07) { tufts.setMatrixAt(i, ZERO); continue; }
+    const x = cellX(i) + tuftJit[i * 3], z = cellZ(i) + tuftJit[i * 3 + 1], h = heightAt(x, z);
+    if (h > 6) { tufts.setMatrixAt(i, ZERO); continue; }
+    const s = .35 + p * .95;
+    _q.setFromAxisAngle(_Y, tuftJit[i * 3 + 2]);
+    _m.compose(_v.set(x, h - .05, z), _q, _s.set(s, s * (h < 0 ? .8 : 1), s));
+    tufts.setMatrixAt(i, _m);
+  }
+  tufts.instanceMatrix.needsUpdate = true;
+}
+function rebuildTrees() {
+  let nr = 0, np = 0;
+  trees.forEach((t, i) => {
+    const y = heightAt(t.x, t.z) - .08;
+    _q.setFromAxisAngle(_Y, t.r);
+    _m.compose(_v.set(t.x, y, t.z), _q, _s.set(t.s, t.s * (t.t ? 1.15 : 1), t.s));
+    trunks.setMatrixAt(i, _m);
+    _col.setHSL(t.t ? .36 + t.hv * .05 : .24 + t.hv * .1, t.t ? .45 : .5, t.t ? .27 : .36 + t.hv * .08);
+    if (S.cold > .2) _col.lerp(COL.snow, S.cold * .6);
+    if (t.t) { pines.setMatrixAt(np, _m); pines.setColorAt(np, _col); np++; } else { rounds.setMatrixAt(nr, _m); rounds.setColorAt(nr, _col); nr++; }
+  });
+  trunks.count = trees.length; rounds.count = nr; pines.count = np;
+  for (const m of [trunks, rounds, pines]) { m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true; }
+}
+function addTree(x, z, s, grown) {
+  const h = heightAt(x, z);
+  if (h < .35 || h > 5.6 || trees.length >= MAXTREES) return false;
+  for (const t of trees) if ((t.x - x) ** 2 + (t.z - z) ** 2 < 1.6) return false;
+  const max = s ?? (.8 + rnd() * .6);
+  trees.push({ x, z, max, s: grown ? max : .3, t: h > 3 ? 1 : (rnd() < .12 ? 1 : 0), r: rnd() * 6.28, hv: rnd() });
+  return true;
+}
+
+function renderCreatures(time) {
+  const n = creatures.length;
+  for (let i = 0; i < n; i++) {
+    const c = creatures[i], g = c.g;
+    const grow = Math.min(1, .45 + .55 * c.age / c.mature), s = g.size * grow;
+    const h = heightAt(c.x, c.z), inW = h < 0;
+    const y = inW ? Math.max(h, -.28 * s - .1) + Math.sin(time * 2 + c.id) * .05 : h;
+    const moving = c.state !== 'eat';
+    const bob = (!inW && moving) ? Math.abs(Math.sin(c.phase * Math.PI)) * .2 : (c.state === 'eat' ? Math.abs(Math.sin(time * 6 + c.id)) * .04 : 0);
+    _q.setFromAxisAngle(_Y, c.heading);
+    _base.compose(_v.set(c.x, y, c.z), _q, _s.set(s, s, s));
+    const sn = (g.speed - .3) / 2.7;
+    const legH = (.12 + .4 * sn) * (1 - .8 * g.swim);
+    _m.makeScale(1, Math.max(legH, .01), 1); _tmp.multiplyMatrices(_base, _m); legMesh.setMatrixAt(i, _tmp);
+    const fl = 1 + .22 * g.fur;
+    const tilt = c.state === 'eat' ? .25 : 0;
+    _q.setFromAxisAngle(_v.set(1, 0, 0), tilt);
+    _m.compose(_v.set(0, legH + .3 + bob, 0), _q, _s.set(fl, fl, fl)); _body.multiplyMatrices(_base, _m); bodyMesh.setMatrixAt(i, _body);
+    const es = .75 + .7 * (g.sense - 2) / 16;
+    _m.compose(_v.set(0, .28 / fl, .62 / fl), _q0, _s.set(es, es, es)); _tmp.multiplyMatrices(_body, _m); eyeMesh.setMatrixAt(i, _tmp);
+    const ea = clamp(1 - g.diet * 1.7, 0, 1) * (1 - g.swim * .85);
+    _m.compose(_v.set(0, .42, .36), _q0, _s.set(ea, ea, ea)); _tmp.multiplyMatrices(_body, _m); earMesh.setMatrixAt(i, _tmp);
+    const sp = clamp((g.diet - .35) * 1.9, 0, 1);
+    _m.compose(_v.set(0, .3, -.05), _q0, _s.set(sp, sp, sp)); _tmp.multiplyMatrices(_body, _m); spikeMesh.setMatrixAt(i, _tmp);
+    const fi = clamp((g.swim - .25) * 1.7, 0, 1);
+    _m.makeScale(fi, fi, fi); _tmp.multiplyMatrices(_body, _m); finMesh.setMatrixAt(i, _tmp);
+    bodyMesh.setColorAt(i, c.col); legMesh.setColorAt(i, c.col); earMesh.setColorAt(i, c.col);
+    _col.copy(c.col).offsetHSL(.05, .05, -.08); finMesh.setColorAt(i, _col);
+  }
+  for (const m of [bodyMesh, legMesh, earMesh, finMesh, eyeMesh, spikeMesh]) {
+    m.count = n; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true;
+  }
+  if (selected && selected.alive) {
+    const h = heightAt(selected.x, selected.z);
+    ring.visible = true; ring.position.set(selected.x, Math.max(h, 0) + .08, selected.z);
+    const rs = selected.g.size * 1.1; ring.scale.set(rs, 1, rs);
+  } else ring.visible = false;
+}
+
+// ---------- Simulation ----------
+let plantTimer = 0, countTimer = 0, histTimer = 0, treeTimer = 0;
+function simStep(dt) {
+  S.time += dt;
+  rebuildGrid();
+  for (let i = 0; i < creatures.length; i++) { const c = creatures[i]; if (c.alive) stepCreature(c, dt); }
+  if (deadCount > 0) {
+    if (selected && !selected.alive) onSelectedDied(selected);
+    creatures = creatures.filter(c => c.alive); deadCount = 0;
+  }
+  plantTimer += dt; if (plantTimer >= .5) { growPlants(plantTimer); plantTimer = 0; }
+  countTimer += dt; if (countTimer >= .5) { countTimer = 0; countSpecies(); checkMilestones(); }
+  histTimer += dt; if (histTimer >= 2) { histTimer = 0; pushHistory(); }
+  treeTimer += dt; if (treeTimer >= 4) { treeTimer = 0; growTrees(); }
+  if (S.cold > 0) { S.cold = Math.max(0, S.cold - dt / 80); if (S.cold === 0) { toast('Die Eiszeit ist vorbei'); recolorAll(); } }
+  S.rainCd = Math.max(0, S.rainCd - dt); S.iceCd = Math.max(0, S.iceCd - dt);
+}
+function growTrees() {
+  let changed = false;
+  for (const t of trees) if (t.s < t.max) { t.s = Math.min(t.max, t.s + .06); changed = true; }
+  if (trees.length && trees.length < 700) {
+    for (let k = 0; k < 3; k++) {
+      const t = trees[Math.floor(rnd() * trees.length)];
+      const a = rnd() * 6.28, r = 1.5 + rnd() * 2.5, x = t.x + Math.sin(a) * r, z = t.z + Math.cos(a) * r;
+      if (Math.abs(x) < HALF - 2 && Math.abs(z) < HALF - 2 && F[cellIndex(x, z)] > .9 && rnd() < .5 && addTree(x, z)) changed = true;
+    }
+  }
+  if (changed) { rebuildTrees(); recomputeTreeBonus(); }
+}
+function countSpecies() {
+  for (const id in species) species[id].count = 0;
+  for (const c of creatures) species[c.sp].count++;
+  for (const id in species) {
+    const s = species[id];
+    if (s.count > s.peak) s.peak = s.count;
+    if (s.count === 0 && s.extinct === null && s.peak > 0) {
+      s.extinct = S.time;
+      if (creatures.length > 0 && s.peak >= 10) toast(`${s.name} ist ausgestorben`, `Höchstbestand: ${s.peak} Tiere`);
+    }
+  }
+  if (S.mine && species[S.mine] && species[S.mine].extinct !== null) {
+    const alive = Object.values(species).filter(s => s.count > 0).sort((a, b) => b.count - a.count);
+    S.mine = alive.length ? alive[0].id : S.mine;
+  }
+  if (creatures.length === 0 && !deadShown) showDead();
+}
+function pushHistory() {
+  const counts = {};
+  for (const id in species) if (species[id].count > 0) counts[id] = species[id].count;
+  S.history.push({ t: S.time, c: counts });
+  if (S.history.length > 180) S.history.shift();
+}
+function onNewSpecies(ns, parent, steered) {
+  const first = !S.milestones.newSpecies;
+  toast(steered ? `Deine Lenkung erschafft: ${ns.name}` : `Neue Art: ${ns.name}`, `entstanden aus ${parent.name}`, steered || Object.keys(species).length <= 6);
+  if (first) unlock('newSpecies');
+  updateBadge();
+}
+
+// ---------- Meilensteine ----------
+const MILESTONES = [
+  { id: 'pop10', t: '10 Tiere leben gleichzeitig', test: () => creatures.length >= 10 },
+  { id: 'newSpecies', t: 'Die erste neue Art entsteht', test: () => false },
+  { id: 'pop100', t: '100 Tiere leben gleichzeitig', test: () => creatures.length >= 100 },
+  { id: 'gen25', t: 'Generation 25 erreicht', test: () => S.maxGen >= 25 },
+  { id: 'omni', t: 'Ein Allesfresser jagt zum ersten Mal', test: () => creatures.some(c => c.kills > 0) },
+  { id: 'carn', t: 'Ein echtes Raubtier (Fleisch über 60 %)', test: () => creatures.some(c => c.g.diet > .6 && c.kills > 0) },
+  { id: 'sea', t: 'Leben erobert das Meer', test: () => creatures.some(c => c.g.swim > .6 && heightAt(c.x, c.z) < 0) },
+  { id: 'fur', t: 'Dickes Fell gegen die Kälte', test: () => creatures.some(c => c.g.fur > .6) },
+  { id: 'giant', t: 'Ein Riese mit über 2 m', test: () => creatures.some(c => c.g.size > 2) },
+  { id: 'tiny', t: 'Ein Winzling unter 0,5 m', test: () => creatures.some(c => c.g.size < .5) },
+  { id: 'fast', t: 'Ein Sprinter mit über 3,5 m/s', test: () => creatures.some(c => c.g.speed * 1.6 > 3.5) },
+  { id: 'spec5', t: '5 Arten leben gleichzeitig', test: () => aliveSpecies() >= 5 },
+  { id: 'pop400', t: '400 Tiere leben gleichzeitig', test: () => creatures.length >= 400 },
+  { id: 'gen100', t: 'Generation 100 erreicht', test: () => S.maxGen >= 100 },
+  { id: 'spec10', t: '10 Arten leben gleichzeitig', test: () => aliveSpecies() >= 10 },
+];
+const aliveSpecies = () => Object.values(species).filter(s => s.count > 0).length;
+function unlock(id) {
+  if (S.milestones[id]) return; S.milestones[id] = S.time; S.ep += 5;
+  const m = MILESTONES.find(m => m.id === id);
+  toast('Meilenstein: ' + m.t, '+5 EP', true);
+}
+let msIdx = 0;
+function checkMilestones() {
+  for (let k = 0; k < 3; k++) { const m = MILESTONES[msIdx++ % MILESTONES.length]; if (!S.milestones[m.id] && m.test()) unlock(m.id); }
+}
+
+// ---------- Welt erstellen / laden ----------
+function createWorld(seed) {
+  S = freshState(seed);
+  species = {}; creatures = []; trees = [];
+  genTerrain(seed);
+  B.fill(0);
+  for (let i = 0; i < N * N; i++) updateFert(i);
+  // Wälder
+  for (let k = 0; k < 4000 && trees.length < 380; k++) {
+    const x = (rnd() - .5) * (N - 4), z = (rnd() - .5) * (N - 4);
+    if (fbm(x * .06, z * .06, seed + 5, 3) > .55) addTree(x, z, undefined, true);
+  }
+  recomputeTreeBonus();
+  for (let i = 0; i < N * N; i++) P[i] = Math.min(F[i], 1) * (.35 + rnd() * .5);
+  spawnUrtier();
+  afterWorldChange();
+}
+function findSpawn() {
+  for (let k = 0; k < 4000; k++) {
+    const x = (rnd() - .5) * 70, z = (rnd() - .5) * 70, h = heightAt(x, z);
+    if (h > .9 && h < 3 && F[cellIndex(x, z)] > .9) return [x, z];
+  }
+  return [0, 0];
+}
+function spawnUrtier() {
+  const [x, z] = findSpawn();
+  let sp = species[1];
+  if (!sp) sp = newSpecies(URTIER, null, 'Urtier');
+  else if (sp.extinct !== null) { sp = newSpecies(URTIER, null, 'Urtier ' + (S.nextSp)); }
+  const c = makeCreature({ ...URTIER }, x, z, sp.id, 0);
+  c.E = c.Emax * .9; c.cool = 3;
+  S.mine = sp.id; sp.extinct = null;
+  deadShown = false;
+  select(c, true);
+}
+function afterWorldChange() {
+  initTuftJitter(); updateTuftColors(); updateTufts(); rebuildTrees(); updateTerrain(true); countSpecies();
+}
+function recolorAll() { updateTerrain(false); rebuildTrees(); }
+
+function serialize() {
+  if (!S) return null;
+  const r2 = v => Math.round(v * 100) / 100;
+  return {
+    v: 1, S: { ...S, history: S.history.slice(-90) },
+    H: Array.from(H, r2), P: Array.from(P, v => Math.round(v * 100)), B: Array.from(B, r2),
+    trees: trees.map(t => [r2(t.x), r2(t.z), r2(t.max), r2(t.s), t.t, r2(t.r), r2(t.hv)]),
+    species: Object.values(species).map(s => ({ ...s, g: { ...s.g } })),
+    cr: creatures.filter(c => c.alive).map(c => [c.id, c.sp, c.gen, r2(c.x), r2(c.z), r2(c.heading), r2(c.E), r2(c.age), r2(c.life), c.kids, c.kills,
+      r2(c.g.size), r2(c.g.speed), r2(c.g.sense), r2(c.g.diet), r2(c.g.swim), r2(c.g.fur), r2(c.g.hue)]),
+    sel: selected && selected.alive ? selected.id : null, follow,
+  };
+}
+function restore(d) {
+  S = { ...freshState(d.S.seed), ...d.S };
+  H.set(d.H); B.set(d.B);
+  for (let i = 0; i < N * N; i++) P[i] = d.P[i] / 100;
+  trees = d.trees.map(a => ({ x: a[0], z: a[1], max: a[2], s: a[3], t: a[4], r: a[5], hv: a[6] }));
+  species = {}; for (const s of d.species) species[s.id] = s;
+  creatures = [];
+  const keepId = S.nextId;
+  for (const a of d.cr) {
+    const g = { size: a[11], speed: a[12], sense: a[13], diet: a[14], swim: a[15], fur: a[16], hue: a[17] };
+    const c = makeCreature(g, a[3], a[4], a[1], a[2]);
+    Object.assign(c, { id: a[0], heading: a[5], E: a[6], age: a[7], life: a[8], kids: a[9], kills: a[10] });
+  }
+  S.nextId = keepId;
+  recomputeTreeBonus();
+  afterWorldChange();
+  deadShown = false;
+  if (d.sel) { const c = creatures.find(c => c.id === d.sel); if (c) { selected = c; follow = !!d.follow; } }
+}
+function save() { try { const d = serialize(); if (d) localStorage.setItem(SAVE_KEY, JSON.stringify(d)); } catch (e) { } }
+function loadSave() { try { const t = localStorage.getItem(SAVE_KEY); return t ? JSON.parse(t) : null; } catch (e) { return null; } }
+
+// ---------- Werkzeuge ----------
+let tool = 'view', painting = false, lastPaint = 0;
+const pointers = new Map();
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+const TOOL_HINT = {
+  raise: 'Wischen hebt Land an · 2 Finger bewegen die Kamera',
+  lower: 'Wischen senkt Land ab und lässt Wasser hinein',
+  tree: 'Wischen pflanzt Bäume. Wälder machen den Boden fruchtbar',
+  grass: 'Wischen sät üppige Wiesen als Futter',
+  meteor: 'Tippe auf die Stelle, an der der Meteor einschlägt',
+};
+const BRUSH_R = { raise: 4, lower: 4, tree: 3, grass: 3.5, meteor: 6 };
+function setTool(t) {
+  tool = t;
+  document.querySelectorAll('#tools button').forEach(b => b.setAttribute('aria-pressed', b.dataset.tool === t));
+  controls.enableRotate = t === 'view';
+  const hint = $('#hint');
+  if (t === 'view') hint.hidden = true; else { hint.textContent = TOOL_HINT[t]; hint.hidden = false; }
+  if (t !== 'view') closeSheet();
+}
+function terrainPoint(e) {
+  const r = canvas.getBoundingClientRect();
+  ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObject(terrain, false)[0];
+  return hit ? hit.point : null;
+}
+let downInfo = null;
+canvas.addEventListener('pointerdown', e => {
+  pointers.set(e.pointerId, e);
+  if (pointers.size === 1) downInfo = { x: e.clientX, y: e.clientY, t: performance.now() };
+  else { downInfo = null; painting = false; brush.visible = false; }
+  if (tool !== 'view' && pointers.size === 1) {
+    if (tool === 'meteor') { const p = terrainPoint(e); if (p) meteor(p.x, p.z); return; }
+    painting = true; paintAt(e, 0);
+  }
+});
+canvas.addEventListener('pointermove', e => {
+  if (pointers.has(e.pointerId)) pointers.set(e.pointerId, e);
+  if (painting && pointers.size === 1) paintAt(e);
+});
+const endPointer = e => {
+  pointers.delete(e.pointerId);
+  if (painting && pointers.size === 0) { painting = false; brush.visible = false; endStroke(); }
+  if (tool === 'view' && downInfo && pointers.size === 0) {
+    const dx = e.clientX - downInfo.x, dy = e.clientY - downInfo.y;
+    if (dx * dx + dy * dy < 100 && performance.now() - downInfo.t < 450) pick(e.clientX, e.clientY);
+  }
+  if (pointers.size === 0) downInfo = null;
+};
+canvas.addEventListener('pointerup', endPointer);
+canvas.addEventListener('pointercancel', endPointer);
+
+let strokeDirty = false, strokeRegion = null;
+function paintAt(e) {
+  const p = terrainPoint(e); if (!p) return;
+  const r = BRUSH_R[tool];
+  brush.visible = true; brush.position.set(p.x, Math.max(p.y, 0) + .15, p.z); brush.scale.set(r, 1, r);
+  const now = performance.now(); const dt = Math.min(.1, (now - (lastPaint || now)) / 1000) || .03; lastPaint = now;
+  if (tool === 'raise' || tool === 'lower') {
+    const sgn = tool === 'raise' ? 1 : -1;
+    const ci = Math.round(p.x + HALF), cj = Math.round(p.z + HALF), R = Math.ceil(r);
+    for (let dj = -R; dj <= R; dj++) for (let di = -R; di <= R; di++) {
+      const i = ci + di, j = cj + dj; if (i < 1 || j < 1 || i >= N || j >= N) continue;
+      const d = Math.hypot(i - HALF - p.x, j - HALF - p.z) / r; if (d >= 1) continue;
+      const k = i + j * NV, fall = (1 - d * d) ** 2;
+      H[k] = clamp(H[k] + sgn * fall * dt * 4.5, -4.5, 9);
+    }
+    const pos = terrainGeo.attributes.position.array;
+    for (let dj = -R; dj <= R; dj++) for (let di = -R; di <= R; di++) {
+      const i = ci + di, j = cj + dj; if (i < 0 || j < 0 || i > N || j > N) continue; pos[(i + j * NV) * 3 + 1] = H[i + j * NV];
+    }
+    terrainGeo.attributes.position.needsUpdate = true;
+    markRegion(p.x, p.z, r + 1);
+  } else if (tool === 'tree') {
+    if (rnd() < .35) { const a = rnd() * 6.28, rr = Math.sqrt(rnd()) * r; if (addTree(p.x + Math.sin(a) * rr, p.z + Math.cos(a) * rr, undefined, false)) { rebuildTrees(); strokeDirty = true; } }
+  } else if (tool === 'grass') {
+    const ci = Math.floor(p.x + HALF), cj = Math.floor(p.z + HALF), R = Math.ceil(r);
+    for (let dj = -R; dj <= R; dj++) for (let di = -R; di <= R; di++) {
+      const i = ci + di, j = cj + dj; if (i < 0 || j < 0 || i >= N || j >= N) continue;
+      if (Math.hypot(di, dj) > r) continue; const c = i + j * N;
+      if (cellH(c) < 0) continue;
+      B[c] = Math.min(.8, B[c] + dt * 1.2); updateFert(c); P[c] = Math.min(F[c], 1, P[c] + dt * 2);
+    }
+    strokeDirty = true;
+  }
+}
+function markRegion(x, z, r) {
+  strokeDirty = true;
+  if (!strokeRegion) strokeRegion = { x0: x - r, x1: x + r, z0: z - r, z1: z + r };
+  else { strokeRegion.x0 = Math.min(strokeRegion.x0, x - r); strokeRegion.x1 = Math.max(strokeRegion.x1, x + r); strokeRegion.z0 = Math.min(strokeRegion.z0, z - r); strokeRegion.z1 = Math.max(strokeRegion.z1, z + r); }
+}
+function endStroke() {
+  lastPaint = 0;
+  if (!strokeDirty) return;
+  strokeDirty = false;
+  if (strokeRegion) {
+    const before = trees.length;
+    trees = trees.filter(t => { const h = heightAt(t.x, t.z); return h >= .3 && h <= 5.9; });
+    if (trees.length !== before) rebuildTrees();
+    strokeRegion = null;
+    recomputeTreeBonus(); updateTuftColors();
+  } else recomputeTreeBonus();
+  rebuildTrees(); updateTufts(); updateTerrain(true);
+}
+function meteor(x, z) {
+  const R = 5.5;
+  for (let iz = 0; iz < NV; iz++) for (let ix = 0; ix < NV; ix++) {
+    const d = Math.hypot(ix - HALF - x, iz - HALF - z); if (d > R * 1.6) continue;
+    const k = ix + iz * NV;
+    if (d < R) H[k] = Math.max(-4.5, H[k] - 3.2 * (1 - (d / R) ** 2));
+    else H[k] += .8 * Math.sin(((d - R) / (R * .6)) * Math.PI);
+  }
+  for (let i = 0; i < N * N; i++) if (Math.hypot(cellX(i) - x, cellZ(i) - z) < R * 1.4) P[i] = 0;
+  let victims = 0;
+  for (const c of creatures) if (c.alive && Math.hypot(c.x - x, c.z - z) < R * 1.3) { kill(c, 'vom Meteor getroffen'); victims++; }
+  trees = trees.filter(t => Math.hypot(t.x - x, t.z - z) > R * 1.3);
+  recomputeTreeBonus(); updateTuftColors(); rebuildTrees(); updateTufts(); updateTerrain(true);
+  const flash = new THREE.Mesh(new THREE.IcosahedronGeometry(1, 2), new THREE.MeshBasicMaterial({ color: '#ffb347', transparent: true, opacity: .9, depthWrite: false }));
+  flash.position.set(x, heightAt(x, z), z); scene.add(flash);
+  fx.push({ mesh: flash, t: 0, dur: .9, kind: 'flash' });
+  shake = .9;
+  toast('Einschlag!', victims ? `${victims} Tiere wurden getroffen` : 'Zum Glück war niemand in der Nähe');
+}
+let shake = 0;
+
+// ---------- Auswahl & Kamera ----------
+let selected = null, follow = false;
+const _p = new THREE.Vector3();
+function pick(cx, cy) {
+  const r = canvas.getBoundingClientRect();
+  let best = null, bd = 44 * 44;
+  for (const c of creatures) {
+    _p.set(c.x, Math.max(heightAt(c.x, c.z), 0) + .5 * c.g.size, c.z).project(camera);
+    if (_p.z > 1) continue;
+    const sx = (_p.x + 1) / 2 * r.width + r.left, sy = (1 - _p.y) / 2 * r.height + r.top;
+    const d = (sx - cx) ** 2 + (sy - cy) ** 2;
+    if (d < bd) { bd = d; best = c; }
+  }
+  if (best) select(best, false);
+  else if (sheetMode === 'creature') closeSheet();
+}
+function select(c, quiet) {
+  selected = c;
+  if (!quiet) openSheet('creature');
+}
+function onSelectedDied(c) {
+  follow = false;
+  if (sheetMode === 'creature') renderSheet();
+}
+let camGoal = null;
+function focusOn(x, z, dist) {
+  const h = Math.max(heightAt(x, z), 0);
+  camGoal = { target: new THREE.Vector3(x, h, z), dist };
+}
+
+// ---------- UI ----------
+const toastsEl = $('#toasts');
+function toast(text, sub, big) {
+  const el = document.createElement('div');
+  el.className = 'toast glass' + (big ? ' big' : '');
+  el.textContent = text;
+  if (sub) { const s = document.createElement('small'); s.textContent = sub; el.appendChild(s); }
+  toastsEl.appendChild(el);
+  while (toastsEl.children.length > 3) toastsEl.firstChild.remove();
+  setTimeout(() => { el.classList.add('out'); setTimeout(() => el.remove(), 450); }, big ? 3600 : 2600);
+}
+let speed = 1;
+document.querySelectorAll('#speed button').forEach(b => b.addEventListener('click', () => {
+  speed = +b.dataset.speed;
+  document.querySelectorAll('#speed button').forEach(x => x.setAttribute('aria-pressed', x === b));
+}));
+document.querySelectorAll('#tools button').forEach(b => b.addEventListener('click', () => setTool(b.dataset.tool)));
+document.querySelectorAll('#side button').forEach(b => b.addEventListener('click', () => {
+  if (sheetMode === b.dataset.sheet) closeSheet(); else openSheet(b.dataset.sheet);
+}));
+$('#sheetClose').addEventListener('click', () => closeSheet());
+
+let lastSheetHtml = '', sheetPress = false;
+let sheetMode = null, spFocus = null, showExtinct = false, confirmNew = false;
+const sheet = $('#sheet'), sheetBody = $('#sheetBody'), sheetTitle = $('#sheetTitle');
+sheet.addEventListener('pointerdown', () => { sheetPress = true; });
+addEventListener('pointerup', () => setTimeout(() => { sheetPress = false; }, 80));
+addEventListener('pointercancel', () => { sheetPress = false; });
+function openSheet(mode) {
+  if (mode !== 'view') setTool('view');
+  sheetMode = mode; sheet.hidden = false; confirmNew = false;
+  if (mode === 'species') { seenSpecies = Object.keys(species).length; updateBadge(); }
+  document.querySelectorAll('#side button').forEach(b => b.setAttribute('aria-pressed', b.dataset.sheet === mode));
+  renderSheet(); sheetBody.scrollTop = 0;
+}
+function closeSheet() {
+  sheetMode = null; sheet.hidden = true; spFocus = null;
+  document.querySelectorAll('#side button').forEach(b => b.setAttribute('aria-pressed', false));
+}
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+const spColor = s => '#' + colorFromGenes(s.g, _col).getHexString();
+function geneRows(g, steerSp) {
+  return GENES.map(d => {
+    const pct = (g[d.k] - d.min) / (d.max - d.min) * 100;
+    const steer = steerSp ? `<div class="steer"><button data-act="steer" data-k="${d.k}" data-d="-1" ${S.ep < 3 || g[d.k] <= d.min + .001 ? 'disabled' : ''} aria-label="${d.name} verringern">−</button><button data-act="steer" data-k="${d.k}" data-d="1" ${S.ep < 3 || g[d.k] >= d.max - .001 ? 'disabled' : ''} aria-label="${d.name} erhöhen">+</button></div>` : `<span class="val">${d.fmt(g[d.k])}</span>`;
+    return `<div class="gene"><span class="name">${d.name}${steerSp ? `<br><span class="muted small">${d.fmt(g[d.k])}</span>` : ''}</span><div class="bar ${d.cls || ''}"><i style="width:${pct.toFixed(1)}%"></i></div>${steer}</div>`;
+  }).join('');
+}
+function avgGenes(spId) {
+  const sum = { size: 0, speed: 0, sense: 0, diet: 0, swim: 0, fur: 0 }; let n = 0, hx = 0, hy = 0;
+  for (const c of creatures) if (c.sp === spId) { n++; for (const k in sum) sum[k] += c.g[k]; hx += Math.cos(c.g.hue * 6.283); hy += Math.sin(c.g.hue * 6.283); }
+  if (!n) return null;
+  for (const k in sum) sum[k] /= n;
+  sum.hue = ((Math.atan2(hy, hx) / 6.283) + 1) % 1;
+  return sum;
+}
+const STATE_TXT = { wander: 'streift umher', seek: 'sucht Futter', eat: 'frisst', hunt: 'jagt', flee: 'flieht' };
+function renderSheet() {
+  if (!sheetMode) return;
+  const keep = sheetBody.scrollTop;
+  let html = '';
+  if (sheetMode === 'creature') {
+    const c = selected;
+    if (!c) { closeSheet(); return; }
+    const sp = species[c.sp];
+    sheetTitle.textContent = `${sp ? sp.name : '?'} #${c.id}`;
+    if (!c.alive) {
+      html = `<p>Dieses Tier ist <b>${esc(c.cause)}</b>.</p><p class="muted small">Alter: ${de(c.age / YEAR, 1)} Jahre · Junge: ${c.kids} · Beute: ${c.kills}</p>
+        <div class="btns"><button class="btn primary" data-act="kin">Verwandtes Tier zeigen</button></div>`;
+    } else {
+      const inW = heightAt(c.x, c.z) < 0;
+      html = `<div class="chips">${traitChips(c.g)}<span class="chip">Generation ${c.gen}</span></div>
+        <div class="row small muted" style="justify-content:space-between"><span>${inW && c.g.swim >= .3 ? 'schwimmt · ' : ''}${STATE_TXT[c.state] || ''}</span><span>Alter ${de(c.age / YEAR, 1)} / ${de(c.life / YEAR, 1)} J.</span></div>
+        <div class="label" style="margin-top:8px">Energie</div><div class="energy"><i style="width:${clamp(c.E / c.Emax * 100, 0, 100).toFixed(0)}%"></i></div>
+        ${geneRows(c.g)}
+        <p class="small muted" style="margin-top:8px">Junge: ${c.kids} · Beute: ${c.kills}</p>
+        <div class="btns"><button class="btn ${follow ? 'primary' : ''}" data-act="follow">${follow ? 'Folgt …' : 'Folgen'}</button><button class="btn" data-act="gosp" data-id="${c.sp}">Art ansehen</button></div>`;
+    }
+  } else if (sheetMode === 'species') {
+    if (spFocus && species[spFocus]) html = renderSpeciesDetail(species[spFocus]);
+    else { sheetTitle.textContent = 'Stammbaum'; html = renderSpeciesTree(); }
+  } else if (sheetMode === 'stats') {
+    sheetTitle.textContent = 'Entwicklung';
+    const done = MILESTONES.filter(m => S.milestones[m.id]).length;
+    html = `<div class="label">Bestand je Art · letzte ${Math.round(Math.min(S.history.length * 2, 360) / YEAR)} Jahre</div>
+      <canvas class="graph" id="graph"></canvas><div class="legend" id="legend"></div>
+      <h3>Meilensteine <span class="muted small">${done} / ${MILESTONES.length}</span></h3>
+      ${MILESTONES.map(m => `<div class="ms ${S.milestones[m.id] ? 'done' : ''}"><span class="ck">${S.milestones[m.id] ? '✓' : ''}</span>${m.t}</div>`).join('')}
+      <p class="small muted" style="margin-top:12px">Geburten insgesamt: ${S.births} · höchste Generation: ${S.maxGen}</p>`;
+  } else if (sheetMode === 'powers') {
+    sheetTitle.textContent = 'Naturgewalten';
+    html = `<div class="power"><div class="txt"><b>Regenzeit</b><span class="muted small">Alle Pflanzen wachsen sofort kräftig nach.</span></div><button class="btn primary" data-act="rain" ${S.rainCd > 0 ? 'disabled' : ''}>${S.rainCd > 0 ? Math.ceil(S.rainCd) + ' s' : 'Regnen'}</button></div>
+      <div class="power"><div class="txt"><b>Eiszeit</b><span class="muted small">Die Insel kühlt stark ab. Tiere ohne Fell frieren, Pflanzen wachsen langsamer. Eine Prüfung für die Evolution.</span></div><button class="btn primary" data-act="ice" ${S.iceCd > 0 || S.cold > 0 ? 'disabled' : ''}>${S.cold > 0 ? 'läuft' : S.iceCd > 0 ? Math.ceil(S.iceCd) + ' s' : 'Starten'}</button></div>
+      <div class="power"><div class="txt"><b>Meteor</b><span class="muted small">Wähle unten das Meteor-Werkzeug und tippe auf die Insel. Er reißt einen Krater, der zum See werden kann.</span></div></div>`;
+  } else if (sheetMode === 'menu') {
+    sheetTitle.textContent = 'Menü';
+    html = `<p class="small muted">Dein Spiel wird automatisch in diesem Browser gespeichert.</p>
+      <div class="btns"><button class="btn" data-act="urtier">Weiteres Urtier aussetzen</button><button class="btn" data-act="shadows">Schatten: ${renderer.shadowMap.enabled ? 'an' : 'aus'}</button></div>
+      <div class="btns"><button class="btn danger" data-act="newworld">${confirmNew ? 'Wirklich? Alles geht verloren' : 'Neue Welt erschaffen'}</button></div>
+      <h3>So funktioniert die Evolution</h3>
+      <p class="small">Jedes Tier hat sechs Gene. Junge erben sie mit kleinen Zufallsänderungen. Große Tiere brauchen mehr Futter, schnelle Tiere verbrennen mehr Energie, Fell schützt vor Kälte, kostet im Warmen aber Kraft. Weicht ein Tier genug von seiner Art ab, entsteht eine neue Art.</p>
+      <p class="small">Mit EP lenkst du die Evolution einer Art gezielt, im Stammbaum unter „Evolution lenken". Eine Änderung kostet 3 EP und gilt für alle lebenden Tiere der Art.</p>`;
+  }
+  if (html !== lastSheetHtml) { lastSheetHtml = html; sheetBody.innerHTML = html; sheetBody.scrollTop = keep; }
+  if (sheetMode === 'stats') drawGraph();
+}
+function renderSpeciesTree() {
+  const kids = {};
+  for (const s of Object.values(species)) (kids[s.parent ?? 'root'] ||= []).push(s);
+  const hasAlive = {};
+  const mark = s => { let a = s.count > 0; for (const k of kids[s.id] || []) a = mark(k) || a; hasAlive[s.id] = a; return a; };
+  for (const r of kids.root || []) mark(r);
+  const nExt = Object.values(species).filter(s => !hasAlive[s.id]).length;
+  const rec = list => '<ul class="tree">' + list.filter(s => showExtinct || hasAlive[s.id]).map(s => `<li><button class="sp ${s.count ? '' : 'ext'} ${s.id === S.mine ? 'mine' : ''}" data-act="sp" data-id="${s.id}"><span class="dot" style="background:${spColor(s)}"></span><span class="nm">${esc(s.name)}</span><span class="ct">${s.count || '†'}</span></button>${(kids[s.id] || []).length ? rec(kids[s.id]) : ''}</li>`).join('') + '</ul>';
+  return `<p class="small muted">Jede Linie zeigt, welche Art aus welcher entstanden ist. Tippe auf eine Art, um sie anzusehen und ihre Evolution zu lenken.</p>${rec(kids.root || [])}
+    ${nExt ? `<div class="btns"><button class="btn" data-act="toggleExt">${showExtinct ? 'Ausgestorbene ausblenden' : `Ausgestorbene Linien zeigen (${nExt})`}</button></div>` : ''}`;
+}
+function renderSpeciesDetail(s) {
+  sheetTitle.textContent = s.name;
+  const avg = avgGenes(s.id);
+  const par = s.parent ? species[s.parent] : null;
+  const age = ((S.time - s.born) / YEAR).toFixed(0);
+  let h = `<div class="row" style="gap:8px;margin-bottom:4px"><span class="dot" style="background:${spColor(s)}"></span><span class="small muted">${s.count ? `${s.count} Tiere · seit ${age} Jahren` : `ausgestorben in Jahr ${Math.floor(s.extinct / YEAR) + 1}`}${par ? ` · stammt von ${esc(par.name)} ab` : ''}</span></div>`;
+  h += `<div class="chips">${traitChips(avg || s.g)}</div>`;
+  if (avg) {
+    h += `<h3>Evolution lenken <span class="muted small">· ${S.ep} EP</span></h3><p class="small muted">Jeder Schritt kostet 3 EP und verändert alle ${s.count} Tiere dieser Art. Weichen sie weit genug ab, wird daraus eine neue Art.</p>${geneRows(avg, s.id)}`;
+    h += `<div class="btns"><button class="btn primary" data-act="findsp" data-id="${s.id}">Ein Tier zeigen</button>${s.id !== S.mine ? `<button class="btn" data-act="mine" data-id="${s.id}">Als Lieblingsart markieren</button>` : ''}</div>`;
+  } else {
+    h += `<h3>Gene der Gründer</h3>${geneRows(s.g)}`;
+  }
+  h += `<div class="btns"><button class="btn" data-act="back">Zurück zum Stammbaum</button></div>`;
+  return h;
+}
+function drawGraph() {
+  const cv = $('#graph'); if (!cv) return;
+  const dpr = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
+  cv.width = w * dpr; cv.height = h * dpr;
+  const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+  const hist = S.history; if (hist.length < 2) { ctx.fillStyle = '#a5bab1'; ctx.font = '13px Nunito, sans-serif'; ctx.fillText('Daten werden gesammelt …', 12, 24); $('#legend').innerHTML = ''; return; }
+  const ids = new Set(); hist.forEach(e => Object.keys(e.c).forEach(k => ids.add(k)));
+  const order = [...ids].sort((a, b) => (species[b]?.peak || 0) - (species[a]?.peak || 0));
+  const totals = hist.map(e => Object.values(e.c).reduce((a, b) => a + b, 0));
+  const maxT = Math.max(10, ...totals);
+  const nice = maxT <= 50 ? 10 : maxT <= 200 ? 50 : maxT <= 500 ? 100 : 200;
+  const top = Math.ceil(maxT / nice) * nice;
+  const pl = 34, pr = 8, pt = 10, pb = 18, W = w - pl - pr, Hh = h - pt - pb;
+  ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.fillStyle = '#a5bab1'; ctx.font = '11px Nunito, sans-serif'; ctx.textAlign = 'right';
+  for (let v = 0; v <= top; v += nice) { const y = pt + Hh - v / top * Hh; ctx.beginPath(); ctx.moveTo(pl, y); ctx.lineTo(w - pr, y); ctx.stroke(); ctx.fillText(v, pl - 6, y + 4); }
+  const xs = i => pl + i / (hist.length - 1) * W;
+  const base = new Array(hist.length).fill(0);
+  for (const id of order) {
+    const s = species[id]; if (!s) continue;
+    ctx.beginPath();
+    hist.forEach((e, i) => { const y = pt + Hh - (base[i] + (e.c[id] || 0)) / top * Hh; i ? ctx.lineTo(xs(i), y) : ctx.moveTo(xs(i), y); });
+    for (let i = hist.length - 1; i >= 0; i--) ctx.lineTo(xs(i), pt + Hh - base[i] / top * Hh);
+    ctx.closePath(); ctx.fillStyle = spColor(s); ctx.globalAlpha = .85; ctx.fill(); ctx.globalAlpha = 1;
+    hist.forEach((e, i) => base[i] += e.c[id] || 0);
+  }
+  ctx.textAlign = 'left'; ctx.fillStyle = '#a5bab1';
+  ctx.fillText('Jahr ' + (Math.floor(hist[0].t / YEAR) + 1), pl, h - 4);
+  ctx.textAlign = 'right'; ctx.fillText('Jahr ' + (Math.floor(hist[hist.length - 1].t / YEAR) + 1), w - pr, h - 4);
+  $('#legend').innerHTML = order.slice(0, 8).filter(id => species[id]).map(id => `<span><i class="dot" style="background:${spColor(species[id])}"></i>${esc(species[id].name)}</span>`).join('');
+}
+sheetBody.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b || b.disabled) return;
+  const act = b.dataset.act, id = +b.dataset.id;
+  if (act === 'follow') { follow = !follow; if (follow && selected) focusOn(selected.x, selected.z, 14); }
+  else if (act === 'gosp') { openSheet('species'); spFocus = id; }
+  else if (act === 'sp') { spFocus = id; sheetBody.scrollTop = 0; }
+  else if (act === 'back') spFocus = null;
+  else if (act === 'toggleExt') showExtinct = !showExtinct;
+  else if (act === 'mine') S.mine = id;
+  else if (act === 'findsp' || act === 'kin') {
+    const spId = act === 'kin' ? selected?.sp : id;
+    let c = creatures.find(c => c.sp === spId);
+    if (!c && selected) { let bd = 1e9; for (const o of creatures) { const d = geneDist(o.g, selected.g); if (d < bd) { bd = d; c = o; } } }
+    if (c) { selected = c; follow = true; focusOn(c.x, c.z, 14); openSheet('creature'); } else toast('Kein lebendes Tier gefunden');
+    return;
+  }
+  else if (act === 'steer') steer(spFocus, b.dataset.k, +b.dataset.d);
+  else if (act === 'rain') { S.rainCd = 60; for (let i = 0; i < N * N; i++) P[i] = Math.min(Math.min(F[i], 1), P[i] + .45 * F[i]); startWeather('rain', 6); updateTufts(); updateTerrain(false); toast('Regenzeit', 'Die Insel ergrünt'); }
+  else if (act === 'ice') { S.cold = 1; S.iceCd = 200; startWeather('snow', 10); recolorAll(); toast('Eiszeit beginnt', 'Nur Tiere mit Fell kommen gut durch', true); }
+  else if (act === 'urtier') { spawnUrtier(); toast('Ein Urtier wurde ausgesetzt'); }
+  else if (act === 'shadows') { renderer.shadowMap.enabled = !renderer.shadowMap.enabled; scene.traverse(o => { if (o.material) o.material.needsUpdate = true; }); }
+  else if (act === 'newworld') { if (!confirmNew) { confirmNew = true; } else { closeSheet(); newWorld(); return; } }
+  renderSheet();
+});
+function steer(spId, k, dir) {
+  const s = species[spId]; if (!s || S.ep < 3) return;
+  const d = GENES.find(g => g.k === k);
+  let n = 0;
+  for (const c of creatures) if (c.sp === spId) {
+    c.g = { ...c.g, [k]: clamp(c.g[k] + dir * d.step, d.min, d.max) };
+    c.m = c.g.size * c.g.size; c.Emax = 100 * c.m; c.E = Math.min(c.E, c.Emax); c.col = colorFromGenes(c.g, c.col); n++;
+  }
+  if (!n) return;
+  S.ep -= 3;
+  const avg = avgGenes(spId);
+  if (geneDist(avg, s.g) > SPEC_T) {
+    const ns = newSpecies(avg, s.id);
+    for (const c of creatures) if (c.sp === spId) c.sp = ns.id;
+    countSpecies();
+    onNewSpecies(ns, s, true);
+    spFocus = ns.id;
+    if (S.mine === s.id) S.mine = ns.id;
+  }
+}
+let seenSpecies = 1;
+function updateBadge() {
+  const n = Object.keys(species).length - seenSpecies;
+  const b = $('#specBadge'); b.hidden = n <= 0; b.textContent = n;
+}
+function updateHud() {
+  $('#sYear').textContent = Math.floor(S.time / YEAR) + 1;
+  $('#sPop').textContent = creatures.length;
+  $('#sSpec').textContent = aliveSpecies();
+  $('#sEp').textContent = S.ep;
+}
+
+// ---------- Start / Ende ----------
+let deadShown = false, running = false;
+function showDead() {
+  deadShown = true;
+  $('#deadYear').textContent = 'Jahr ' + (Math.floor(S.time / YEAR) + 1);
+  const n = Object.keys(species).length;
+  $('#deadText').textContent = `${n === 1 ? 'Eine Art hat' : n + ' Arten haben'} auf deiner Insel gelebt, über ${S.maxGen} Generationen. Setze ein neues Urtier aus und versuche es noch einmal.`;
+  $('#dead').hidden = false;
+}
+$('#deadRespawn').addEventListener('click', () => { $('#dead').hidden = true; spawnUrtier(); });
+$('#deadNew').addEventListener('click', () => { $('#dead').hidden = true; newWorld(); });
+function newWorld() {
+  createWorld((Math.random() * 1e9) | 0);
+  seenSpecies = 1; updateBadge();
+  selected = creatures[0]; follow = false;
+  if (selected) focusOn(selected.x, selected.z, 22);
+  save();
+}
+function showStart(hasSave) {
+  const el = $('#start'), btns = $('#startBtns');
+  btns.innerHTML = hasSave
+    ? '<button class="btn primary" id="bCont">Weiterspielen</button><button class="btn" id="bNew">Neue Welt</button>'
+    : '<button class="btn primary" id="bNew">Welt erschaffen</button>';
+  el.hidden = false;
+  $('#bNew').addEventListener('click', () => { el.hidden = true; newWorld(); toast('Das Urtier lebt', 'Tippe es an, um seine Gene zu sehen', true); });
+  const c = $('#bCont'); if (c) c.addEventListener('click', () => { el.hidden = true; });
+}
+
+// ---------- Hauptschleife ----------
+const clock = new THREE.Clock();
+let acc = 0, uiTimer = 0, sheetTimer = 0, tuftTimer = 0, terrTimer = 0, saveTimer = 0;
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+function frame() {
+  requestAnimationFrame(frame);
+  const rdt = Math.min(clock.getDelta(), .1);
+  uTime.value += rdt;
+  const startHidden = $('#start').hidden;
+  if (S && startHidden && $('#dead').hidden) {
+    acc += rdt * speed;
+    let steps = 0;
+    while (acc >= .05 && steps < 40) { simStep(.05); acc -= .05; steps++; }
+    if (steps >= 40) acc = 0;
+  }
+  if (S) {
+    // Kamera
+    if (follow && selected && selected.alive) {
+      const h = Math.max(heightAt(selected.x, selected.z), 0);
+      _v.set(selected.x, h, selected.z).sub(controls.target).multiplyScalar(Math.min(1, rdt * 4));
+      controls.target.add(_v); camera.position.add(_v);
+    } else if (camGoal) {
+      _v.copy(camGoal.target).sub(controls.target).multiplyScalar(Math.min(1, rdt * 3));
+      controls.target.add(_v); camera.position.add(_v);
+      const off = camera.position.clone().sub(controls.target), d = off.length();
+      const nd = lerp(d, camGoal.dist, Math.min(1, rdt * 3));
+      camera.position.copy(controls.target).add(off.multiplyScalar(nd / d));
+      if (controls.target.distanceTo(camGoal.target) < .05 && Math.abs(nd - camGoal.dist) < .1) camGoal = null;
+    }
+    if (pointers.size && camGoal && !follow) camGoal = null;
+    controls.update();
+    if (shake > 0) { shake = Math.max(0, shake - rdt * 1.5); camera.position.x += (rnd() - .5) * shake * .6; camera.position.y += (rnd() - .5) * shake * .6; }
+    renderCreatures(uTime.value);
+    tuftTimer += rdt; if (tuftTimer > .5) { tuftTimer = 0; updateTufts(); }
+    terrTimer += rdt; if (terrTimer > 1.2) { terrTimer = 0; updateTerrain(false); if (S.cold > 0) rebuildTrees(); }
+    uiTimer += rdt; if (uiTimer > .25) { uiTimer = 0; updateHud(); }
+    sheetTimer += rdt; if (sheetTimer > .7 && sheetMode && sheetMode !== 'menu' && !sheetPress) { sheetTimer = 0; renderSheet(); }
+    saveTimer += rdt; if (saveTimer > 15) { saveTimer = 0; save(); }
+    // Effekte
+    for (let i = fx.length - 1; i >= 0; i--) {
+      const f = fx[i]; f.t += rdt; const k = f.t / f.dur;
+      f.mesh.scale.setScalar(1 + k * 9); f.mesh.material.opacity = .9 * (1 - k);
+      if (k >= 1) { scene.remove(f.mesh); f.mesh.geometry.dispose(); f.mesh.material.dispose(); fx.splice(i, 1); }
+    }
+    if (weather.kind) {
+      weather.t -= rdt;
+      const fall = weather.kind === 'snow' ? 6 : 28;
+      for (let i = 0; i < PCOUNT; i++) {
+        pPos[i * 3 + 1] -= fall * rdt; if (weather.kind === 'snow') pPos[i * 3] += Math.sin(uTime.value + i) * rdt;
+        if (pPos[i * 3 + 1] < -1) { pPos[i * 3 + 1] = weather.t > 0 ? 38 + rnd() * 4 : -50; }
+      }
+      pGeo.attributes.position.needsUpdate = true;
+      particles.position.set(controls.target.x, 0, controls.target.z);
+      if (weather.t < -2) { weather.kind = null; particles.visible = false; }
+    }
+  }
+  renderer.render(scene, camera);
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) save(); });
+addEventListener('pagehide', save);
+
+// ---------- Start ----------
+function boot(data) {
+  resize();
+  const saved = data && data.v ? data : loadSave();
+  if (saved && saved.v === 1) {
+    try { restore(saved); } catch (e) { console.warn('Spielstand defekt', e); createWorld((Math.random() * 1e9) | 0); }
+    seenSpecies = Object.keys(species).length;
+    if (selected) focusOn(selected.x, selected.z, 26);
+    if (data && data.v) { /* Live-Update: direkt weiter */ } else showStart(true);
+  } else {
+    createWorld((Math.random() * 1e9) | 0);
+    selected = creatures[0];
+    camera.position.set(0, 70, 80);
+    showStart(false);
+  }
+  $('#loading').remove();
+  frame();
+}
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => serialize());
+hot?.ready ? hot.ready(boot) : boot(hot?.data ?? {});
+</script>

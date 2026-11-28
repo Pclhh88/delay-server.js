@@ -23,6 +23,12 @@ Phasen: 1 Analyse → 2 Rekonstruktion → 3 Abgleich → 4 Template → 5 „Ne
 * 17 Bild-Assets + Stimme sind Referenz-Platzhalter (aus dem Original geschnitten),
   nicht veröffentlichen – siehe `projects/bundeswehr-kennzeichen/assets/manifest.json`.
 
+## Nebenprojekt: Spiel „Genesis"
+* `games/genesis/index.html` – 3D-Evolutionsspiel fürs Handy (three.js 0.160 vom CDN, eine Datei).
+  Veröffentlicht als Artifact: https://claude.ai/artifact/DoAfxZoJ5V4ofKiQBXdCVx (gleiche Datei neu publizieren = gleiche URL).
+* Etappe 1–3 (Welt, Leben, Evolution) als erste Version fertig. Offen: Tag/Nacht, Jahreszeiten,
+  freier Baukasten-Modus, Sounds. Lokal testen: Playwright + three per npm, CDN-Anfragen umleiten.
+
 ## Offene Entscheidungen (beim Nutzer nachfragen)
 * Nächster Schritt: Template herauslösen (Phase 4) und Themen-Workflow (Phase 5).
 * Stimme für neue Themen: eigene Aufnahme des Nutzers oder TTS-Dienst (hier keiner eingerichtet).
