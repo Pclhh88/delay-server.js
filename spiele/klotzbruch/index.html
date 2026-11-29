@@ -293,7 +293,7 @@ let sCount=0,sDirty=false;
 
 function addVoxel(c){
   if(sCount>=CAP)return;
-  const i=sCount++;grid[c]=i+1;instCell[i]=c;
+  const i=sCount++;grid[c]=i+1;instCell[i]=c;capCell[c]=CAPS[mat[c]];
   const x=c%W,t=(c/W)|0,z=t%D,y=(t/D)|0;
   tmpM.makeTranslation(x+OX+0.5,y+0.5,z+OZ+0.5);
   sMesh.setMatrixAt(i,tmpM);sMesh.setColorAt(i,tmpC.setHex(cellColor[c]));
@@ -316,10 +316,6 @@ function removeVoxel(c){
 function cellCenter(c,out){
   const x=c%W,t=(c/W)|0,z=t%D,y=(t/D)|0;
   return out.set(x+OX+0.5,y+0.5,z+OZ+0.5);
-}
-function occupiedW(wx,wy,wz){
-  const x=Math.floor(wx-OX),y=Math.floor(wy),z=Math.floor(wz-OZ);
-  return inb(x,y,z)&&grid[idx(x,y,z)]>0;
 }
 
 /* ---------- Leveltexte & Erzeugung ---------- */
@@ -518,10 +514,10 @@ function updateDebris(dt){
         if(dV[j+1]<0)dV[j+1]=-dV[j+1]*0.3;
         dV[j]*=0.72;dV[j+2]*=0.72;dA[j]*=0.6;dA[j+1]*=0.6;dA[j+2]*=0.6;
         if(Math.abs(dV[j+1])<1.4&&dV[j]*dV[j]+dV[j+2]*dV[j+2]<0.6){dRest[i]=1;dV[j+1]=0;}
-      }else if(occupiedW(dP[j],dP[j+1],dP[j+2])){
+      }else if(solidAt(dP[j],dP[j+1],dP[j+2],0)){
         dP[j]=px;dP[j+1]=py;dP[j+2]=pz;
         dV[j]*=-0.3;dV[j+1]*=-0.25;dV[j+2]*=-0.3;
-        if(occupiedW(px,py-0.6,pz)&&Math.abs(dV[j+1])<1.5){dRest[i]=1;}
+        if(solidAt(px,py-0.6,pz,0)&&Math.abs(dV[j+1])<1.5){dRest[i]=1;}
       }
       dR[j]+=dA[j]*dt;dR[j+1]+=dA[j+1]*dt;dR[j+2]+=dA[j+2]*dt;
     }
@@ -672,95 +668,448 @@ function supportCheck(silent){
   return loose.length;
 }
 
-/* ---------- Einstürzende Teile ---------- */
-const chunks=[];
-function createChunk(cells){
-  const n=cells.length;
-  const center=new THREE.Vector3();
-  for(const c of cells)center.add(cellCenter(c,tmpV));
-  center.divideScalar(n);
-  const loc=new Float32Array(n*3),cols=new Uint32Array(n),mats=new Uint8Array(n),bnd=[];
-  for(let i=0;i<n;i++){
-    const c=cells[i];cellCenter(c,tmpV).sub(center);
-    loc[i*3]=tmpV.x;loc[i*3+1]=tmpV.y;loc[i*3+2]=tmpV.z;
-    cols[i]=cellColor[c];mats[i]=mat[c];
-    const x=c%W,t=(c/W)|0,z=t%D,y=(t/D)|0;
-    if(y===0||y===H-1||x===0||x===W-1||z===0||z===D-1||mark[c-LAYER]!==2||mark[c+LAYER]!==2||mark[c-1]!==2||mark[c+1]!==2||mark[c-W]!==2||mark[c+W]!==2)bnd.push(i);
+/* ---------- Tragwerk: Last und Schwerpunkt ---------- */
+// Jede waagrechte Schnittebene eines Bauwerks muss das Gewicht darüber tragen können,
+// und der Schwerpunkt des oberen Teils muss über seiner Auflagefläche liegen.
+// Tragfähigkeit und Eigengewicht je Material (Einheit: Gewicht eines Blocks)
+const CAPS=[0,45,30,15,20,30,5,30,120,40,120];
+const WGT=[0,1,1,0.8,0.8,0.7,0.3,1,1.2,1,0.8];
+const capCell=new Float32Array(N);
+const extraW=new Float32Array(N),extraList=[];
+const ufP=new Int32Array(CAP),rMass=new Float32Array(CAP),rSx=new Float32Array(CAP),rSz=new Float32Array(CAP);
+const stampA=new Int32Array(CAP),cK=new Float32Array(CAP),cCap=new Float32Array(CAP);
+const cX0=new Float32Array(CAP),cX1=new Float32Array(CAP),cZ0=new Float32Array(CAP),cZ1=new Float32Array(CAP);
+const layerCnt=new Int32Array(H+2),layerOrd=new Int32Array(CAP);
+let stampId=0,stressDirty=false,stressT=0,kickTip=null;
+function ufFind(i){while(ufP[i]!==i){ufP[i]=ufP[ufP[i]];i=ufP[i];}return i;}
+function ufUnion(a,b){a=ufFind(a);b=ufFind(b);if(a===b)return;if(rMass[a]<rMass[b]){const t=a;a=b;b=t;}ufP[b]=a;rMass[a]+=rMass[b];rSx[a]+=rSx[b];rSz[a]+=rSz[b];}
+// mode 0: schwächste (unterste) Stelle suchen · 1: Startbebauung kalibrieren · 2: Teil an stopY einsammeln
+function stressSweep(mode,stopY,rep){
+  layerCnt.fill(0);
+  for(let i=0;i<sCount;i++)layerCnt[((instCell[i]/LAYER)|0)+1]++;
+  for(let y=0;y<=H;y++)layerCnt[y+1]+=layerCnt[y];
+  const fp=layerCnt.slice(0,H);
+  for(let i=0;i<sCount;i++){const y=(instCell[i]/LAYER)|0;layerOrd[fp[y]++]=i;}
+  let best=null;
+  for(let y=H-1;y>=0;y--){
+    const a=layerCnt[y],b=layerCnt[y+1];
+    if(a===b)continue;
+    for(let k=a;k<b;k++){
+      const i=layerOrd[k],c=instCell[i],m=WGT[mat[c]]+extraW[c];
+      ufP[i]=i;rMass[i]=m;rSx[i]=(c%W)*m;rSz[i]=(((c/W)|0)%D)*m;
+    }
+    for(let k=a;k<b;k++){
+      const i=layerOrd[k],c=instCell[i],x=c%W,z=((c/W)|0)%D;
+      if(y+1<H&&grid[c+LAYER])ufUnion(i,grid[c+LAYER]-1);
+      if(x>0&&grid[c-1])ufUnion(i,grid[c-1]-1);
+      if(z>0&&grid[c-W])ufUnion(i,grid[c-W]-1);
+    }
+    if(mode===2&&y===stopY){
+      const r=ufFind(grid[rep]-1),contacts=[],piece=[];
+      for(let k=a;k<sCount;k++){
+        const i=layerOrd[k];if(ufFind(i)!==r)continue;
+        const c=instCell[i];piece.push(c);
+        if(k<b&&(y===0||grid[c-LAYER]))contacts.push(c);
+      }
+      return{contacts,piece};
+    }
+    // Schnitt unter Schicht y: tragende Blöcke sind die, unter denen etwas steht (oder der Boden)
+    stampId++;const touched=[];
+    for(let k=a;k<b;k++){
+      const i=layerOrd[k],c=instCell[i];
+      if(y>0&&!grid[c-LAYER])continue;
+      const r=ufFind(i);
+      if(stampA[r]!==stampId){stampA[r]=stampId;cK[r]=0;cCap[r]=0;cX0[r]=cZ0[r]=1e9;cX1[r]=cZ1[r]=-1e9;touched.push(r);}
+      const x=c%W,z=((c/W)|0)%D;
+      cK[r]++;cCap[r]+=capCell[c];
+      if(x<cX0[r])cX0[r]=x;if(x>cX1[r])cX1[r]=x;if(z<cZ0[r])cZ0[r]=z;if(z>cZ1[r])cZ1[r]=z;
+    }
+    for(const r of touched){
+      const M=rMass[r];
+      if(M>cCap[r]){
+        if(mode===1){
+          const f=M*1.5/cCap[r];
+          for(let k=a;k<b;k++){const i=layerOrd[k],c=instCell[i];if((y===0||grid[c-LAYER])&&ufFind(i)===r)capCell[c]*=f;}
+        }else{
+          const cx=rSx[r]/M,cz=rSz[r]/M;
+          best={y,kind:'crush',rep:instCell[r],dx:cx-(cX0[r]+cX1[r])/2,dz:cz-(cZ0[r]+cZ1[r])/2,
+            off:cx<cX0[r]-0.5||cx>cX1[r]+0.5||cz<cZ0[r]-0.5||cz>cZ1[r]+0.5};
+        }
+        continue;
+      }
+      if(mode===0){
+        const cx=rSx[r]/M,cz=rSz[r]/M;
+        if(cx<cX0[r]-0.5||cx>cX1[r]+0.5||cz<cZ0[r]-0.5||cz>cZ1[r]+0.5)
+          best={y,kind:'tip',rep:instCell[r],dx:cx-(cX0[r]+cX1[r])/2,dz:cz-(cZ0[r]+cZ1[r])/2};
+      }
+    }
   }
-  for(const c of cells)removeVoxel(c);
+  return best;
+}
+function stressCheck(){
+  for(const c of extraList)extraW[c]=0;
+  extraList.length=0;
+  // liegender Schutt drückt auf das, worauf er liegt
+  for(const ch of chunks){
+    if(!ch.sleep||!ch.supp)continue;
+    const live=ch.supp.filter(c=>grid[c]);
+    if(!live.length)continue;
+    const w=ch.n/(live.length+ch.suppGround);
+    for(const c of live){if(!extraW[c])extraList.push(c);extraW[c]+=w;}
+  }
+  const f=stressSweep(0);
+  if(!f)return;
+  const got=stressSweep(2,f.y,f.rep);
+  if(!got||!got.piece.length)return;
+  if(f.kind==='crush'){
+    // die überlasteten Blöcke werden zerdrückt, der Teil darüber sackt nach
+    for(const c of got.contacts){
+      const col=cellColor[c],m=mat[c];cellCenter(c,tmpV);removeVoxel(c);
+      if(m===7)queueTNT(tmpV);
+      spawnDebris(tmpV.x,tmpV.y,tmpV.z,(Math.random()-.5)*4,Math.random()*2,(Math.random()-.5)*4,col);
+      if(Math.random()<0.3)puff(tmpV.x,tmpV.y,tmpV.z,1.4,(Math.random()-.5)*2,0.8,(Math.random()-.5)*2,1.6,0xb3a898,0.45);
+    }
+    sndCrash(got.contacts.length*6);
+    supportDirty=true;
+    // liegt der Schwerpunkt neben den Resten, kippt der nachsackende Teil zur offenen Seite
+    if(f.off)kickTip={dx:f.dx,dz:f.dz,t:performance.now()};
+  }else{
+    // Schwerpunkt liegt neben der Auflage: der obere Teil kippt über die Kante
+    const ch=createChunk(got.piece);
+    const l=Math.hypot(f.dx,f.dz)||1;
+    ch.ang.set(f.dz/l,0,-f.dx/l).multiplyScalar(0.35);
+    sndCrash(Math.min(400,got.piece.length));
+  }
+  lastActivity=performance.now();
+}
+
+/* ---------- Starrkörper: einstürzende Teile und Schutt ---------- */
+const chunks=[];
+let chunkId=1,awakeCount=0;
+const rubOwner=new Int32Array(N);   // Zellen, die liegender Schutt belegt
+const BREAK=7.5,REST=0.15,MU=0.65;
+const KEY=(a,b,c)=>((a+256)*512+(b+256))*512+(c+256);
+const V0=new THREE.Vector3(),Q0=new THREE.Quaternion();
+function solidAt(wx,wy,wz,self){
+  if(wy<0)return false;
+  const x=Math.floor(wx-OX),y=Math.floor(wy),z=Math.floor(wz-OZ);
+  if(x<0||y<0||z<0||x>=W||y>=H||z>=D)return false;
+  const c=idx(x,y,z);if(grid[c])return true;
+  const o=rubOwner[c];return o!==0&&o!==self;
+}
+function makeChunk(loc,cols,mats,pos,quat,vel,ang){
+  const n=cols.length;
+  let cx=0,cy=0,cz=0;
+  for(let i=0;i<n;i++){cx+=loc[i*3];cy+=loc[i*3+1];cz+=loc[i*3+2];}
+  cx/=n;cy/=n;cz/=n;
+  let Ixx=n/6,Iyy=n/6,Izz=n/6,Ixy=0,Ixz=0,Iyz=0,rad=0;
+  for(let i=0;i<n;i++){
+    const x=(loc[i*3]-=cx),y=(loc[i*3+1]-=cy),z=(loc[i*3+2]-=cz);
+    Ixx+=y*y+z*z;Iyy+=x*x+z*z;Izz+=x*x+y*y;Ixy-=x*y;Ixz-=x*z;Iyz-=y*z;
+    const d=x*x+y*y+z*z;if(d>rad)rad=d;
+  }
+  const off=new THREE.Vector3(cx,cy,cz).applyQuaternion(quat);
+  const p=pos.clone().add(off);
+  const v=ang.clone().cross(off).add(vel);
+  const fx=loc[0]-Math.round(loc[0]),fy=loc[1]-Math.round(loc[1]),fz=loc[2]-Math.round(loc[2]);
+  const ik=new Int32Array(n*3),keys=new Set();
+  for(let i=0;i<n;i++){
+    ik[i*3]=Math.round(loc[i*3]-fx);ik[i*3+1]=Math.round(loc[i*3+1]-fy);ik[i*3+2]=Math.round(loc[i*3+2]-fz);
+    keys.add(KEY(ik[i*3],ik[i*3+1],ik[i*3+2]));
+  }
+  const bnd=[];
+  for(let i=0;i<n;i++){
+    const a=ik[i*3],b=ik[i*3+1],c=ik[i*3+2];
+    if(!keys.has(KEY(a+1,b,c))||!keys.has(KEY(a-1,b,c))||!keys.has(KEY(a,b+1,c))||!keys.has(KEY(a,b-1,c))||!keys.has(KEY(a,b,c+1))||!keys.has(KEY(a,b,c-1)))bnd.push(i);
+  }
   const mesh=new THREE.InstancedMesh(boxGeo,voxMat,n);
   for(let i=0;i<n;i++){
     tmpM.makeTranslation(loc[i*3],loc[i*3+1],loc[i*3+2]);mesh.setMatrixAt(i,tmpM);
     mesh.setColorAt(i,tmpC.setHex(cols[i]));
   }
   mesh.castShadow=true;mesh.receiveShadow=true;mesh.frustumCulled=false;
-  mesh.position.copy(center);scene.add(mesh);
-  const ch={mesh,n,loc,cols,mats,bnd:Int32Array.from(bnd),pos:center.clone(),vel:new THREE.Vector3(),quat:new THREE.Quaternion(),ang:new THREE.Vector3(),age:0};
-  // Schubs aus der letzten Explosion: Teile kippen von der Druckwelle weg
-  const away=tmpV2.copy(center).sub(lastBlast);away.y=0;
-  const dist=away.length();
-  if(dist>0.01&&performance.now()/1000-lastBlastInfo.t<1.5&&dist<lastBlastInfo.r*3+14){
-    away.divideScalar(dist);
-    const k=1/(1+n/350);
-    ch.vel.addScaledVector(away,(1.5+Math.random()*2)*k+0.4);
-    ch.ang.set(away.z,0,-away.x).multiplyScalar((0.5+Math.random()*0.7)*(0.35+k));
-  }else{
-    ch.ang.set((Math.random()-.5)*0.5,0,(Math.random()-.5)*0.5);
-  }
+  mesh.position.copy(p);mesh.quaternion.copy(quat);scene.add(mesh);
+  const I=new THREE.Matrix3().set(Ixx,Ixy,Ixz,Ixy,Iyy,Iyz,Ixz,Iyz,Izz);
+  const ch={id:chunkId++,mesh,n,loc,cols,mats,ik,bnd:Int32Array.from(bnd),pos:p,quat:quat.clone(),vel:v,ang:ang.clone(),
+    invI:I.invert(),rad:Math.sqrt(rad)+0.9,sleep:false,still:0,rub:null,supp:null,suppGround:0,age:0,dead:false,chk:Math.random()*0.4};
   chunks.push(ch);
   return ch;
 }
-const tq=new THREE.Quaternion(),axis=new THREE.Vector3(),hitP=new THREE.Vector3();
-function chunkHit(ch){
-  const b=ch.bnd,loc=ch.loc;
-  for(let k=0;k<b.length;k++){
-    const i=b[k];
-    tmpV.set(loc[i*3],loc[i*3+1],loc[i*3+2]).applyQuaternion(ch.quat).add(ch.pos);
-    if(tmpV.y<0.45||occupiedW(tmpV.x,tmpV.y,tmpV.z)){hitP.copy(tmpV);return true;}
+function createChunk(cells){
+  const n=cells.length,loc=new Float32Array(n*3),cols=new Uint32Array(n),mats=new Uint8Array(n);
+  for(let i=0;i<n;i++){
+    const c=cells[i];cellCenter(c,tmpV);
+    loc[i*3]=tmpV.x;loc[i*3+1]=tmpV.y;loc[i*3+2]=tmpV.z;cols[i]=cellColor[c];mats[i]=mat[c];
+  }
+  for(const c of cells)removeVoxel(c);
+  const ch=makeChunk(loc,cols,mats,V0,Q0,V0,V0);
+  // Druckwelle einer kurz zuvor gezündeten Ladung schiebt das Teil an
+  const away=tmpV2.copy(ch.pos).sub(lastBlast);away.y=0;
+  const dist=away.length();
+  if(dist>0.01&&performance.now()/1000-lastBlastInfo.t<1.2&&dist<lastBlastInfo.r*2.5+8){
+    away.divideScalar(dist);
+    const k=1/(1+n/250);
+    ch.vel.addScaledVector(away,(1+Math.random()*1.5)*k);
+    ch.ang.set(away.z,0,-away.x).multiplyScalar((0.2+Math.random()*0.4)*k);
+  }
+  if(kickTip&&performance.now()-kickTip.t<500&&n>20){
+    const l=Math.hypot(kickTip.dx,kickTip.dz)||1;
+    ch.ang.x+=kickTip.dz/l*0.45;ch.ang.z-=kickTip.dx/l*0.45;
+    kickTip=null;
+  }
+  stressDirty=true;
+  return ch;
+}
+function wpos(ch,i,out){return out.set(ch.loc[i*3],ch.loc[i*3+1],ch.loc[i*3+2]).applyQuaternion(ch.quat).add(ch.pos);}
+function debrisFromChunk(ch,i,spread){
+  wpos(ch,i,tmpV);
+  tmpV2.copy(tmpV).sub(ch.pos);tmpV2.crossVectors(ch.ang,tmpV2).add(ch.vel);
+  spawnDebris(tmpV.x,tmpV.y,tmpV.z,tmpV2.x*0.6+(Math.random()-.5)*spread,Math.max(-4,tmpV2.y*0.2)+Math.random()*spread*0.7,tmpV2.z*0.6+(Math.random()-.5)*spread,ch.cols[i]);
+}
+function registerRubble(ch){
+  ch.rub=[];ch.suppVi=[];const s=new Set();let g=0;
+  for(let i=0;i<ch.n;i++){
+    wpos(ch,i,tmpV);
+    const x=Math.floor(tmpV.x-OX),y=Math.floor(tmpV.y),z=Math.floor(tmpV.z-OZ);
+    if(!inb(x,y,z))continue;
+    const c=idx(x,y,z);
+    if(!grid[c]&&!rubOwner[c]){rubOwner[c]=ch.id;ch.rub.push(c);}
+  }
+  for(let k=0;k<ch.bnd.length;k++){
+    wpos(ch,ch.bnd[k],tmpV);
+    const by=tmpV.y-0.5;
+    if(by<0.12){g++;ch.suppVi.push(ch.bnd[k]);continue;}
+    const x=Math.floor(tmpV.x-OX),y=Math.floor(by-0.12),z=Math.floor(tmpV.z-OZ);
+    if(inb(x,y,z)&&grid[idx(x,y,z)])s.add(idx(x,y,z));
+    if(solidAt(tmpV.x,by-0.12,tmpV.z,ch.id))ch.suppVi.push(ch.bnd[k]);
+  }
+  ch.supp=[...s];ch.suppGround=g;
+}
+function unregisterRubble(ch){
+  if(ch.rub)for(const c of ch.rub)if(rubOwner[c]===ch.id)rubOwner[c]=0;
+  ch.rub=null;ch.supp=null;
+}
+const RUBCAP=25;   // so viel Gewicht trägt ein Auflagepunkt von liegendem Schutt
+function sleepChunk(ch){
+  ch.sleep=true;ch.refP=null;ch.vel.set(0,0,0);ch.ang.set(0,0,0);ch.still=0;
+  registerRubble(ch);stressDirty=true;
+  const k=ch.suppVi.length;
+  if(ch.n>30&&k>0&&ch.n/k>RUBCAP){
+    // zu viel Last auf zu wenigen Punkten: dort bröckelt der Schutt weg und sackt nach
+    const hits=[];
+    for(const vi of ch.suppVi){
+      wpos(ch,vi,tmpV);
+      if(hits.every(h=>h.p.distanceToSquared(tmpV)>9))hits.push({vi,p:tmpV.clone()});
+      if(hits.length>=6)break;
+    }
+    wake(ch);
+    impactBreak(ch,hits,breakSpeed(ch.n)+1.5+Math.log2(ch.n/k/RUBCAP)*2);
+  }
+}
+function wake(ch){
+  if(!ch.sleep)return;
+  ch.sleep=false;ch.still=0;unregisterRubble(ch);stressDirty=true;
+}
+function chunkSupported(ch){
+  for(let k=0;k<ch.bnd.length;k++){
+    wpos(ch,ch.bnd[k],tmpV);
+    const by=tmpV.y-0.5;
+    if(by<0.1||solidAt(tmpV.x,by-0.1,tmpV.z,ch.id))return true;
   }
   return false;
 }
-function updateChunks(dt){
-  for(let ci=chunks.length-1;ci>=0;ci--){
-    const ch=chunks[ci];ch.age+=dt;
-    ch.vel.y-=GRAV*dt;
-    const sp=ch.vel.length()+ch.ang.length()*4;
-    const steps=Math.min(8,Math.max(1,Math.ceil(sp*dt/0.4)));
-    const sub=dt/steps;let hit=false;
-    for(let s=0;s<steps;s++){
-      ch.pos.addScaledVector(ch.vel,sub);
-      const w=ch.ang.length();
-      if(w>1e-5){axis.copy(ch.ang).divideScalar(w);tq.setFromAxisAngle(axis,w*sub);ch.quat.premultiply(tq);}
-      if(chunkHit(ch)){hit=true;break;}
-    }
-    if(hit||ch.pos.y<-40){shatter(ch,hitP);chunks.splice(ci,1);continue;}
-    ch.mesh.position.copy(ch.pos);ch.mesh.quaternion.copy(ch.quat);
-  }
-}
-function shatter(ch,p){
-  const n=ch.n,speed=ch.vel.length();
-  const prob=Math.min(1,(coarse?450:900)/n);
-  const loc=ch.loc;
-  for(let i=0;i<n;i++){
-    tmpV.set(loc[i*3],loc[i*3+1],loc[i*3+2]).applyQuaternion(ch.quat).add(ch.pos);
-    if(ch.mats[i]===7)queueTNT(tmpV);
-    if(Math.random()<prob){
-      tmpV2.set(loc[i*3],loc[i*3+1],loc[i*3+2]).applyQuaternion(ch.quat).cross(ch.ang);
-      const spread=2+speed*0.22;
-      spawnDebris(tmpV.x,tmpV.y,tmpV.z,
-        ch.vel.x*0.35-tmpV2.x+(Math.random()-.5)*spread,
-        Math.max(-6,ch.vel.y*-0.12)+Math.random()*spread*0.8,
-        ch.vel.z*0.35-tmpV2.z+(Math.random()-.5)*spread,ch.cols[i]);
-    }
-  }
+function removeChunk(ch){
+  if(ch.dead)return;
+  ch.dead=true;unregisterRubble(ch);
   scene.remove(ch.mesh);ch.mesh.dispose&&ch.mesh.dispose();
-  const rr=Math.min(3.4,Math.max(0.7,0.5+Math.log2(n+1)*0.24*Math.min(1.3,speed/16)));
-  if(n>3)blast(p,rr,{fx:false,debrisCap:120});
-  const nP=Math.min(8,2+(Math.log2(n+1)|0));
-  for(let k=0;k<nP;k++)puff(p.x+(Math.random()-.5)*rr*2,Math.max(0.6,p.y)+Math.random()*1.5,p.z+(Math.random()-.5)*rr*2,1.2+Math.log2(n+1)*0.35,(Math.random()-.5)*3,1+Math.random()*2,(Math.random()-.5)*3,1.6+Math.random()*1.2,0xb3a898,0.45);
+  const k=chunks.indexOf(ch);if(k>=0)chunks.splice(k,1);
+}
+// Zerbricht ein Teil: übrige Blöcke werden in zusammenhängende Stücke aufgeteilt
+function splitChunk(ch,keep){
+  removeChunk(ch);
+  const n=ch.n,ik=ch.ik,map=new Map(),seen=new Uint8Array(n),out=[];
+  for(let i=0;i<n;i++)if(keep[i])map.set(KEY(ik[i*3],ik[i*3+1],ik[i*3+2]),i);
+  const nb=[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+  for(let i0=0;i0<n;i0++){
+    if(!keep[i0]||seen[i0])continue;
+    const comp=[i0];seen[i0]=1;
+    for(let q=0;q<comp.length;q++){
+      const i=comp[q];
+      for(const d of nb){
+        const j=map.get(KEY(ik[i*3]+d[0],ik[i*3+1]+d[1],ik[i*3+2]+d[2]));
+        if(j!==undefined&&!seen[j]){seen[j]=1;comp.push(j);}
+      }
+    }
+    if(comp.length<=2){for(const i of comp)debrisFromChunk(ch,i,2);continue;}
+    const m=comp.length,loc=new Float32Array(m*3),cols=new Uint32Array(m),mats=new Uint8Array(m);
+    for(let q=0;q<m;q++){const i=comp[q];loc[q*3]=ch.loc[i*3];loc[q*3+1]=ch.loc[i*3+1];loc[q*3+2]=ch.loc[i*3+2];cols[q]=ch.cols[i];mats[q]=ch.mats[i];}
+    const pc=makeChunk(loc,cols,mats,ch.pos,ch.quat,ch.vel,ch.ang);
+    pc.age=ch.age;out.push(pc);
+  }
+  return out;
+}
+function shatterChunk(ch){
+  const prob=Math.min(1,(coarse?300:600)/ch.n);
+  for(let i=0;i<ch.n;i++){
+    if(ch.mats[i]===7){wpos(ch,i,tmpV);queueTNT(tmpV);}
+    if(Math.random()<prob)debrisFromChunk(ch,i,3);
+  }
+  removeChunk(ch);
+}
+function crashFx(p,n){
+  const nP=Math.min(7,1+(Math.log2(n+1)|0));
+  for(let k=0;k<nP;k++)puff(p.x+(Math.random()-.5)*2.5,Math.max(0.6,p.y)+Math.random(),p.z+(Math.random()-.5)*2.5,1+Math.log2(n+1)*0.3,(Math.random()-.5)*3,0.8+Math.random()*1.5,(Math.random()-.5)*3,1.5+Math.random(),0xb3a898,0.45);
   sndCrash(n);
-  shake=Math.max(shake,Math.min(0.9,Math.log2(n+1)*0.07));
+  shake=Math.max(shake,Math.min(0.7,Math.log2(n+1)*0.06));
   lastActivity=performance.now();
+}
+// harter Aufprall: Blöcke rund um die Aufprallstellen brechen heraus
+// schwere Teile brechen schon bei geringerem Tempo (ihr Eigengewicht zerdrückt die Aufprallzone)
+function breakSpeed(n){return Math.max(3.8,BREAK-Math.log2(n)*0.35);}
+function impactBreak(ch,hits,imp){
+  const n=ch.n,p=hits[0].p;
+  if(n<=6||(imp>BREAK*3&&n<40)){shatterChunk(ch);crashFx(p,n);return;}
+  const bs=breakSpeed(n);
+  const rr=Math.min(3.5,0.9+(imp-bs)*0.22+Math.log2(n)*0.17);
+  const keep=new Uint8Array(n).fill(1);
+  const prob=Math.min(1,(coarse?120:260)/(hits.length*(rr*rr*rr*4+1)));
+  let removed=0;
+  for(const hInfo of hits){
+    const vi=hInfo.vi,lx=ch.loc[vi*3],ly=ch.loc[vi*3+1],lz=ch.loc[vi*3+2];
+    for(let i=0;i<n;i++){
+      if(!keep[i])continue;
+      const dx=ch.loc[i*3]-lx,dy=ch.loc[i*3+1]-ly,dz=ch.loc[i*3+2]-lz;
+      if(Math.sqrt(dx*dx+dy*dy+dz*dz)*MATS[ch.mats[i]].r<=rr+(Math.random()-.5)*0.6){
+        keep[i]=0;removed++;
+        if(ch.mats[i]===7){wpos(ch,i,tmpV);queueTNT(tmpV);}
+        if(Math.random()<prob)debrisFromChunk(ch,i,2+imp*0.15);
+      }
+    }
+    if(keep[vi]){keep[vi]=0;debrisFromChunk(ch,vi,2);removed++;}
+  }
+  ch.vel.multiplyScalar(0.55);ch.ang.multiplyScalar(0.8);   // der Bruch zehrt Energie auf
+  splitChunk(ch,keep);
+  if(imp>BREAK+5)for(const hInfo of hits)blast(hInfo.p,Math.min(2.4,rr*0.6),{fx:false,debrisCap:40});
+  crashFx(p,removed);
+}
+let lastNc=0;
+const CT=[];for(let i=0;i<128;i++)CT.push({p:new THREE.Vector3(),n:new THREE.Vector3(),d:0,vi:0,vn0:0});
+const tq=new THREE.Quaternion(),axis=new THREE.Vector3(),qI=new THREE.Quaternion();
+const wv=new THREE.Vector3(),rv=new THREE.Vector3(),vr=new THREE.Vector3(),t1=new THREE.Vector3(),t2=new THREE.Vector3(),td=new THREE.Vector3(),cc=new THREE.Vector3();
+function applyInvI(ch,v,out){return out.copy(v).applyQuaternion(qI).applyMatrix3(ch.invI).applyQuaternion(ch.quat);}
+function stepChunk(ch,h){
+  ch.vel.y-=GRAV*h;
+  ch.pos.addScaledVector(ch.vel,h);
+  const w=ch.ang.length();
+  if(w>1e-6){axis.copy(ch.ang).divideScalar(w);tq.setFromAxisAngle(axis,w*h);ch.quat.premultiply(tq).normalize();}
+  qI.copy(ch.quat).conjugate();
+  // Kontakte mit Boden, stehenden Blöcken und liegendem Schutt
+  let nc=0;const loc=ch.loc,b=ch.bnd,self=ch.id;
+  for(let k=0;k<b.length&&nc<CT.length;k++){
+    const i=b[k];
+    wv.set(loc[i*3],loc[i*3+1],loc[i*3+2]).applyQuaternion(ch.quat).add(ch.pos);
+    const by=wv.y-0.5;
+    if(by<0){const c=CT[nc++];c.p.set(wv.x,0,wv.z);c.n.set(0,1,0);c.d=-by;c.vi=i;continue;}
+    if(solidAt(wv.x,by,wv.z,self)){
+      const top=Math.floor(by)+1,d=top-by;
+      if(d<0.6){const c=CT[nc++];c.p.set(wv.x,top,wv.z);c.n.set(0,1,0);c.d=d;c.vi=i;continue;}
+    }
+    if(nc<CT.length&&solidAt(wv.x,wv.y,wv.z,self)){
+      const dx=wv.x-(Math.floor(wv.x-OX)+OX+0.5),dy=wv.y-(Math.floor(wv.y)+0.5),dz=wv.z-(Math.floor(wv.z-OZ)+OZ+0.5);
+      const ax=Math.abs(dx),ay=Math.abs(dy),az=Math.abs(dz),c=CT[nc++];
+      if(ay>=ax&&ay>=az){c.n.set(0,dy<0?-1:1,0);c.d=1-ay;}
+      else if(ax>=az){c.n.set(dx<0?-1:1,0,0);c.d=1-ax;}
+      else{c.n.set(0,0,dz<0?-1:1);c.d=1-az;}
+      c.p.copy(wv).addScaledVector(c.n,-0.5);c.vi=i;
+    }
+  }
+  if(!nc)return null;
+  // Stoß- und Reibungsimpulse (sequenziell, vier Durchläufe)
+  const im=1/ch.n;
+  for(let q=0;q<nc;q++){const c=CT[q];rv.copy(c.p).sub(ch.pos);vr.crossVectors(ch.ang,rv).add(ch.vel);c.vn0=vr.dot(c.n);}
+  for(let it=0;it<4;it++){
+    for(let q=0;q<nc;q++){
+      const c=CT[q];
+      rv.copy(c.p).sub(ch.pos);
+      vr.crossVectors(ch.ang,rv).add(ch.vel);
+      const vn=vr.dot(c.n);
+      if(vn>=0)continue;
+      t1.crossVectors(rv,c.n);applyInvI(ch,t1,t2);t2.cross(rv);
+      const j=-(1+(it===0?REST:0))*vn/(im+c.n.dot(t2));
+      ch.vel.addScaledVector(c.n,j*im);
+      t1.crossVectors(rv,c.n).multiplyScalar(j);applyInvI(ch,t1,t2);ch.ang.add(t2);
+      vr.crossVectors(ch.ang,rv).add(ch.vel);
+      td.copy(vr).addScaledVector(c.n,-vr.dot(c.n));
+      const lt=td.length();
+      if(lt>1e-4){
+        td.divideScalar(lt);
+        t1.crossVectors(rv,td);applyInvI(ch,t1,t2);t2.cross(rv);
+        const jt=Math.min(lt/(im+td.dot(t2)),MU*j);
+        ch.vel.addScaledVector(td,-jt*im);
+        t1.crossVectors(rv,td).multiplyScalar(-jt);applyInvI(ch,t1,t2);ch.ang.add(t2);
+      }
+    }
+  }
+  // aus dem Boden bzw. den Blöcken herausschieben
+  let up=0,side=0;cc.set(0,0,0);
+  for(let q=0;q<nc;q++){const c=CT[q];if(c.n.y>0.5){if(c.d>up)up=c.d;}else{cc.addScaledVector(c.n,c.d);side++;}}
+  if(up>0.01)ch.pos.y+=(up-0.01)*0.8;
+  if(side)ch.pos.addScaledVector(cc,0.5/side);
+  ch.vel.multiplyScalar(1-1.2*h);ch.ang.multiplyScalar(1-(nc>=3?4:2)*h);
+  lastNc=nc;
+  let hit=CT[0];
+  for(let q=1;q<nc;q++)if(CT[q].vn0<hit.vn0)hit=CT[q];
+  return hit;
+}
+function updateChunks(dt){
+  awakeCount=0;
+  for(const ch of chunks.slice()){
+    if(ch.dead)continue;
+    ch.age+=dt;
+    if(ch.sleep){
+      ch.chk-=dt;
+      if(ch.chk<=0){ch.chk=0.3;if(!chunkSupported(ch))wake(ch);}
+      if(ch.sleep)continue;
+    }
+    awakeCount++;
+    const sp=ch.vel.length()+ch.ang.length()*ch.rad;
+    const steps=Math.min(10,Math.max(2,Math.ceil(sp*dt/0.3)));
+    const h=dt/steps;
+    let broke=false,touching=false;
+    for(let s=0;s<steps;s++){
+      const c=stepChunk(ch,h);
+      if(!c)continue;
+      touching=true;
+      const bs=breakSpeed(ch.n);
+      if(-c.vn0>bs&&ch.age>0.08){
+        // mehrere auseinanderliegende Aufprallstellen, bei schweren Teilen mehr
+        const hits=[{vi:c.vi,p:c.p.clone()}];
+        const maxHits=Math.min(6,1+Math.floor(Math.log2(ch.n)/2.5));
+        for(let q=0;q<lastNc&&hits.length<maxHits;q++){
+          const o=CT[q];
+          if(-o.vn0>bs&&hits.every(hh=>hh.p.distanceToSquared(o.p)>16))hits.push({vi:o.vi,p:o.p.clone()});
+        }
+        impactBreak(ch,hits,-c.vn0);broke=true;break;
+      }
+    }
+    if(broke)continue;
+    if(ch.pos.y<-30){removeChunk(ch);continue;}
+    ch.mesh.position.copy(ch.pos);ch.mesh.quaternion.copy(ch.quat);
+    if(touching&&ch.vel.lengthSq()<0.12&&ch.ang.lengthSq()<0.06){ch.still+=dt;if(ch.still>0.5){sleepChunk(ch);continue;}}
+    else ch.still=0;
+    // ändert sich die Lage über eine halbe Sekunde kaum, liegt das Teil (auch wenn es leicht zittert)
+    if(!ch.refP){ch.refP=ch.pos.clone();ch.refQ=ch.quat.clone();ch.refT=0;}
+    ch.refT+=dt;
+    if(ch.refT>0.5){
+      if(touching&&ch.pos.distanceTo(ch.refP)<0.25&&Math.abs(ch.quat.dot(ch.refQ))>0.9995)sleepChunk(ch);
+      else{ch.refP.copy(ch.pos);ch.refQ.copy(ch.quat);ch.refT=0;}
+    }
+  }
+  // Obergrenze: ältester liegender Schutt zerfällt
+  if(chunks.length>140){
+    const s=chunks.filter(c=>c.sleep).sort((a,b)=>b.age-a.age);
+    for(let k=0;k<s.length&&chunks.length>120;k++)shatterChunk(s[k]);
+  }
 }
 
 /* ---------- Explosionen ---------- */
@@ -807,9 +1156,30 @@ function blast(p,r,opt){
     const j=i*3,dx=dP[j]-p.x,dy=dP[j+1]-p.y,dz=dP[j+2]-p.z,dd=dx*dx+dy*dy+dz*dz;
     if(dd<r2){const d=Math.sqrt(dd)+0.3,f=(r*2.4-d)*3/d;dV[j]+=dx*f;dV[j+1]+=dy*f+3;dV[j+2]+=dz*f;dRest[i]=0;}
   }
+  for(const ch of chunks.slice()){
+    if(ch.dead||ch.pos.distanceTo(p)>ch.rad+r*1.7+1)continue;
+    const keep=new Uint8Array(ch.n).fill(1);let rem=0;
+    for(let i=0;i<ch.n;i++){
+      wpos(ch,i,tmpV);
+      if(tmpV.distanceTo(p)*MATS[ch.mats[i]].r<=r+(Math.random()-0.5)*0.9){
+        keep[i]=0;rem++;
+        if(ch.mats[i]===7)queueTNT(tmpV);
+        if(Math.random()<prob){
+          tmpV2.copy(tmpV).sub(p);const d=tmpV2.length()+0.001;tmpV2.divideScalar(d);
+          const s=(r*2.6+4)*Math.max(0.25,1-d/(r*1.5))+Math.random()*5;
+          spawnDebris(tmpV.x,tmpV.y,tmpV.z,tmpV2.x*s,tmpV2.y*s*0.7+2+Math.random()*6,tmpV2.z*s,ch.cols[i]);
+        }
+      }
+    }
+    if(rem){wake(ch);splitChunk(ch,keep);}
+  }
   for(const ch of chunks){
     tmpV.copy(ch.pos).sub(p);const d=tmpV.length();
-    if(d<r*3){tmpV.divideScalar(d+0.01).multiplyScalar((r*3-d)*2/(1+ch.n/200));ch.vel.add(tmpV);}
+    if(d<r*3){
+      wake(ch);
+      tmpV.divideScalar(d+0.01).multiplyScalar((r*3-d)*2.2/(1+ch.n/150));ch.vel.add(tmpV);
+      ch.ang.x+=(Math.random()-.5)*r*0.3/(1+ch.n/100);ch.ang.z+=(Math.random()-.5)*r*0.3/(1+ch.n/100);
+    }
   }
   lastBlast.copy(p);lastBlastInfo.r=r;lastBlastInfo.t=performance.now()/1000;
   flash(p,r);
@@ -866,7 +1236,7 @@ function updateProjectiles(dt){
     for(let s=0;s<steps;s++){
       prevP.copy(pr.pos);pr.pos.add(sv);pr.dist+=total/steps;
       if(pr.pos.y<=0.05){pr.pos.y=0.35;boom=true;break;}
-      if(occupiedW(pr.pos.x,pr.pos.y,pr.pos.z)){pr.pos.copy(prevP);boom=true;break;}
+      if(solidAt(pr.pos.x,pr.pos.y,pr.pos.z,0)){pr.pos.copy(prevP);boom=true;break;}
       if(hitsChunk(pr.pos)){boom=true;break;}
     }
     pr.trail-=dt;
@@ -879,6 +1249,7 @@ function updateProjectiles(dt){
 const invQ=new THREE.Quaternion();
 function hitsChunk(p){
   for(const ch of chunks){
+    if(ch.sleep)continue;
     if(ch.pos.distanceToSquared(p)>Math.pow(Math.cbrt(ch.n)*1.8+3,2))continue;
     invQ.copy(ch.quat).invert();
     tmpV2.copy(p).sub(ch.pos).applyQuaternion(invQ);
@@ -910,7 +1281,7 @@ function castGrid(o,d,maxT){
   let tzm=sz>0?(z+1-pz)*tdz:sz<0?(pz-z)*tdz:Infinity;
   let tc=t;
   for(let k=0;k<400;k++){
-    if(inb(x,y,z)&&grid[idx(x,y,z)])return tc;
+    if(inb(x,y,z)&&(grid[idx(x,y,z)]||rubOwner[idx(x,y,z)]))return tc;
     if(txm<tym&&txm<tzm){tc=t+txm;x+=sx;txm+=tdx;}
     else if(tym<tzm){tc=t+tym;y+=sy;tym+=tdy;}
     else{tc=t+tzm;z+=sz;tzm+=tdz;}
@@ -945,7 +1316,9 @@ function saveBest(){try{localStorage.setItem('klotzbruch.best',String(best));}ca
 
 function clearWorld(){
   for(const ch of chunks){scene.remove(ch.mesh);ch.mesh.dispose&&ch.mesh.dispose();}
-  chunks.length=0;
+  chunks.length=0;rubOwner.fill(0);
+  for(const c of extraList)extraW[c]=0;
+  extraList.length=0;stressDirty=false;
   for(const p of projectiles)scene.remove(p.m);
   projectiles.length=0;tntQueue.length=0;tntRecent.length=0;
   dN=0;dMesh.count=0;
@@ -964,6 +1337,7 @@ function buildLevel(d,seed){
   G=Math.random;
   for(let c=0;c<N;c++)if(mat[c])addVoxel(c);
   supportCheck(true);
+  for(let k=0;k<3;k++)stressSweep(1);
   removedCounted=0;totalCounted=0;
   for(let i=0;i<sCount;i++)if(MATS[mat[instCell[i]]].n)totalCounted++;
   // Kamera auf die Bebauung ausrichten
@@ -1141,9 +1515,10 @@ function frame(){
     if(q.t<=0){tntQueue.splice(i,1);tntRecent.push({p:q.p,t:now/1000});blast(q.p,3.8);}
   }
   if(tntRecent.length>40)tntRecent.splice(0,tntRecent.length-40);
-  if(supportDirty){supportDirty=false;supportCheck(false);}
+  if(supportDirty){supportDirty=false;stressDirty=true;supportCheck(false);}
   updateChunks(dt);
-  if(supportDirty){supportDirty=false;supportCheck(false);}
+  if(supportDirty){supportDirty=false;stressDirty=true;supportCheck(false);}
+  if(stressDirty&&!supportDirty&&now-stressT>90){stressDirty=false;stressT=now;stressCheck();}
   updateDebris(dt);
   updatePuffs(dt);
   updateFlashes(dt);
@@ -1159,7 +1534,7 @@ function frame(){
     if(mode==='campaign'){
       if(!winAt&&progress()>=def.target)winAt=now+1600;
       if(winAt&&now>=winAt)showResult(true);
-      else if(!winAt&&ammo[0]+ammo[1]+ammo[2]===0&&!projectiles.length&&!chunks.length&&!tntQueue.length&&now-lastActivity>2600)showResult(false);
+      else if(!winAt&&ammo[0]+ammo[1]+ammo[2]===0&&!projectiles.length&&!awakeCount&&!tntQueue.length&&now-lastActivity>2600)showResult(false);
     }
   }
 
