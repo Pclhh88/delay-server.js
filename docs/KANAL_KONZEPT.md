@@ -31,6 +31,34 @@ Stand: 2026-12-03. Entscheidungen des Nutzers:
    gleiche Lichtrichtung, gleiche Farbpalette), damit alles wie aus einer Hand wirkt.
 4. Upload → Freistellen → Ebenen-Timeline → Rendern mit der MP3 des Nutzers.
 
+## Stilrichtung (Stand 2026-12-03, in Klärung)
+
+Favorit des Nutzers: **Miniaturwelt / Diorama** (Referenz: KI-Diorama einer 1950er-Vorstadt,
+goldenes Seitenlicht, Tilt-Shift, Modellautos). Vorschläge dazu:
+* Blick ~45° von oben, tiefe goldene Sonne von links, Tilt-Shift, Modellbau-Materialien.
+* Animation zwingend: Bilder in Teilen generieren (leere Grundszene + Einzelobjekte in gleicher
+  Perspektive/Licht), Stop-Motion-Optik für Figuren, flüssige Kamera, wandernde Schärfe.
+* Wirtschaft *in* der Modellwelt erklären: Preisfähnchen, rote Grundstücksschnüre,
+  „Hand des Kapitals", Diagramme als Klötze/Münzstapel, gemalter Diorama-Hintergrund.
+* Innenräume als aufgeschnittenes Puppenhaus (Cutaway).
+* Idee: eine feste fiktive Modellstadt, die über alle Videos wiederkehrt (wiederverwendbare Assets).
+* Marken (McDonald's, IKEA): Name im Titel ok, keine Logos/Markenoptik im Bild.
+
+## Themen Runde 3 (Nutzer, für Miniaturstil)
+
+| Thema | Eignung Miniatur | Kernidee fürs Bild |
+|---|---|---|
+| Wie ein Flughafen Geld verdient | sehr hoch | Rollfeld, Flugzeuge, Parkhaus, Shops – Geldströme als Münzspuren |
+| Warum Dubai so viele Wolkenkratzer baut | sehr hoch | Wüste wächst im Zeitraffer zur Skyline |
+| Wie eine Immobilienblase platzt | sehr hoch | Vorstadt, Preisfähnchen steigen, Häuser kippen wie Dominosteine |
+| Warum McDonald's ein Immobilienimperium ist | sehr hoch | 1950er-Landstraße, abgestecktes Grundstück, Restaurant wächst |
+| Warum manche Städte aussterben | hoch | Stadt im Zeitraffer: Fabrik schließt, Lichter gehen aus, Natur wächst |
+| Warum Supermärkte keine Fenster haben | hoch | Supermarkt als aufgeschnittenes Puppenhaus, Laufwege der Kunden |
+| Warum IKEA so günstig verkaufen kann | hoch | Lager, flache Pakete, Lkw, Möbelhaus-Cutaway |
+| Warum Deutschland so viele Mieter hat | mittel | zwei Modellstädte im Vergleich (DE vs. andere Länder) |
+| Wie Banken Geld erschaffen | mittel (abstrakt) | Modellstadt-Bank, Kredit wird zu Haus, Münzen „entstehen" |
+| Warum Versicherungen so profitabel sind | mittel (abstrakt) | viele kleine Münzen fließen in einen Topf, seltene Unfälle |
+
 ## Themen (Liste des Nutzers, 2026-12-03)
 
 Roter Faden des Kanals: **„Wie Reichtum wirklich funktioniert"** – Boden, Banken, Geldsystem,
