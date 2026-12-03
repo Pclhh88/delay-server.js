@@ -1,4 +1,4 @@
-# „Du besitzt nichts" – Sprechertext v3
+# „Du besitzt nichts" – Sprechertext v4
 
 Kanal: Behind the Systems · Länge ca. 11–12 Min. · Stand: 2026-12-03
 
@@ -10,6 +10,9 @@ Kanal: Behind the Systems · Länge ca. 11–12 Min. · Stand: 2026-12-03
   * Der Unterschied zum Bauern („Du kannst Nein sagen") kommt nur noch einmal am Ende, als Ermächtigung.
   * Haltung: Eigentum als Freiheit, Entscheidung beim Einzelnen statt beim Staat.
   * Beleg dafür: BMW hat zurückgezogen, weil die Kunden nicht mitgemacht haben, nicht wegen eines Gesetzes.
+* v4: Die Kapitel sind als Rückzugsgefecht verkettet: „Dann darf ich doch wenigstens …?"
+  * Bei jedem Übergang kommt die Wortliste zurück. Das vorige Recht wird rot gestrichen, hinter dem nächsten erscheint ein rotes Fragezeichen.
+  * Nach Kapitel 4 sind alle vier gestrichen.
 
 **Roter Faden:** Wer etwas besitzt, darf es **benutzen, reparieren, verkaufen und vererben**. Jedes Kapitel nimmt eines dieser Rechte und zeigt, wie es heute verschwindet. Die Kapitelüberschriften erscheinen als Bodoni-Wort im Bild und werden der Reihe nach rot durchgestrichen.
 
@@ -45,7 +48,7 @@ Aber die eigentliche Frage blieb. Wenn jemand dir etwas wegnehmen kann, das du g
 
 Was heißt es eigentlich, etwas zu besitzen? Wenn dir etwas wirklich gehört, darfst du vier Dinge damit tun. Du darfst es benutzen. Du darfst es reparieren. Du darfst es verkaufen. Und du darfst es vererben.
 
-In den nächsten Minuten schauen wir uns an, wie dir gerade jedes dieser vier Rechte abhandenkommt. Leise, in kleinen Beträgen, meistens im Kleingedruckten.
+Wir gehen diese vier Rechte jetzt der Reihe nach durch. Und du wirst sehen: Jedes Mal, wenn eins wegfällt, denkst du, na gut, dann bleibt mir ja wenigstens noch das nächste. Spoiler: Am Ende bleibt keins übrig. Leise, in kleinen Beträgen, meistens im Kleingedruckten.
 
 [BILD: Der Grundherr erscheint rechts neben der Wortliste.]
 
@@ -73,7 +76,9 @@ Was Amazon dir verkauft, ist also im Grunde ein Lehen. Und wer ein Lehen hat, de
 
 ## 2:30 – Recht eins: Benutzen
 
-[BILD: Wort „benutzen". Ein Auto als Produktfoto, rot „17 €/Monat".]
+[BILD: Die Wortliste kommt zurück. Hinter „benutzen" erscheint ein rotes „?". Dann ein Auto als Produktfoto, rot „17 €/Monat".]
+
+Fangen wir mit dem Einfachsten an. Wenn ich etwas gekauft habe, dann darf ich es doch wenigstens benutzen. Oder?
 
 BMW bot ab zweitausendzweiundzwanzig in mehreren Ländern die Sitzheizung im Abo an. In Deutschland für siebzehn Euro im Monat. Die Heizdrähte waren schon im Sitz eingebaut. Man bezahlte nur dafür, dass sie warm werden durften.
 
@@ -91,9 +96,9 @@ Und heute? Deutsche Haushalte zahlen laut einer Studie inzwischen im Schnitt zwe
 
 ## 4:15 – Recht zwei: Reparieren
 
-[BILD: Wort „reparieren". Ein Traktor als Produktfoto oder Archivfilm im Pinselstrich.]
+[BILD: Wortliste. „benutzen" wird rot durchgestrichen, hinter „reparieren" erscheint ein rotes „?". Dann ein Traktor als Produktfoto oder Archivfilm im Pinselstrich.]
 
-Zweites Recht: reparieren. Also selbst entscheiden, wer an deinen Sachen schraubt und wo du Ersatz kaufst.
+Gut. Benutzen kostet also extra. Aber reparieren darf ich doch wenigstens selbst? Also selbst entscheiden, wer an meinen Sachen schraubt und wo ich Ersatz kaufe?
 
 Der Landmaschinenhersteller John Deere wurde zweitausendfünfundzwanzig von der US-Wettbewerbsbehörde verklagt. Der Vorwurf: Landwirte konnten wichtige Reparaturen an ihren eigenen Traktoren praktisch nur bei Vertragshändlern machen lassen.
 
@@ -109,9 +114,11 @@ Ein App-Store funktioniert genauso. Es gibt eine Mühle, und alle Wege führen h
 
 ## 5:45 – Recht drei: Verkaufen
 
-[BILD: Wort „verkaufen". Fitnessrad als Produktfoto, rot „95 $".]
+[BILD: Wortliste. „reparieren" wird rot durchgestrichen, hinter „verkaufen" erscheint ein rotes „?". Dann ein Fitnessrad als Produktfoto, rot „95 $".]
 
-Drittes Recht: verkaufen. Wer zweitausendvierundzwanzig in den USA ein gebrauchtes Peloton-Fitnessrad gekauft hat, musste vor dem ersten Training fünfundneunzig Dollar Aktivierungsgebühr zahlen. Für ein Gerät, das schon jemand bezahlt hatte.
+Na schön. Wenn ich es nicht frei reparieren darf, dann verkaufe ich das Ding eben und hole mir was anderes. Verkaufen darf ich doch wenigstens?
+
+Wer zweitausendvierundzwanzig in den USA ein gebrauchtes Peloton-Fitnessrad gekauft hat, musste vor dem ersten Training fünfundneunzig Dollar Aktivierungsgebühr zahlen. Für ein Gerät, das schon jemand bezahlt hatte.
 
 [BILD: Der Bauer übergibt einem anderen Bauern einen Schlüssel, der Grundherr hält die Hand dazwischen auf.]
 
@@ -127,9 +134,11 @@ Und bei digitalen Dingen ist Weiterverkaufen oft gar nicht erst erlaubt. Der Eur
 
 ## 7:00 – Recht vier: Vererben
 
-[BILD: Wort „vererben". Bücherregal neben E-Reader.]
+[BILD: Wortliste. „verkaufen" wird rot durchgestrichen, hinter „vererben" erscheint ein rotes „?". Dann ein Bücherregal neben dem E-Reader.]
 
-Viertes Recht: vererben. Dein Bücherregal kannst du deinen Kindern hinterlassen. Deine Kindle-Bibliothek in aller Regel nicht, denn die Lizenz ist an dein Konto gebunden. Und seit Februar zweitausendfünfundzwanzig kann man gekaufte Kindle-Bücher nicht einmal mehr über die Webseite herunterladen und per USB sichern. Amazon hat die Funktion abgeschaltet.
+Also nicht verkaufen. Dann bleibt am Ende ja wenigstens noch eins: Vererben darf ich es doch?
+
+Dein Bücherregal kannst du deinen Kindern hinterlassen. Deine Kindle-Bibliothek in aller Regel nicht, denn die Lizenz ist an dein Konto gebunden. Und seit Februar zweitausendfünfundzwanzig kann man gekaufte Kindle-Bücher nicht einmal mehr über die Webseite herunterladen und per USB sichern. Amazon hat die Funktion abgeschaltet.
 
 [BILD: Der Grundherr, im Stall ein Rind mit rotem Kreis.]
 
@@ -146,6 +155,10 @@ Und dann ist da „The Crew“, ein Rennspiel von Ubisoft. Im März zweitausendv
 [BILD: rot zurück zum Anfang: „17.07.2009".]
 
 Genau wie neunzehnhundertvierundachtzig auf dem Kindle. Nur dass es diesmal nicht einzelne Bücher sind, sondern ganze Produkte.
+
+[BILD: Wortliste. „vererben" wird rot durchgestrichen. Alle vier Wörter sind gestrichen, kurze Stille.]
+
+Benutzen nur gegen Gebühr. Reparieren nur beim Herrn. Verkaufen verboten. Vererben unmöglich. Von den vier Rechten ist keins mehr übrig.
 
 ## 8:30 – Warum Firmen das lieben
 
