@@ -45,37 +45,37 @@ A German motorway service area as a miniature diorama, seen from a high angle (a
 
 **2. Auto rot**
 ```
-A single miniature toy car, modern red compact hatchback, generic design without logos, seen from a high angle (about 45 degrees), side view, driving to the right, isolated on a plain light grey background. miniature diorama, tilt-shift photography, high-end model railway scale model, handcrafted, flocked grass, foam trees, glossy painted die-cast vehicles, warm golden hour sunlight from the left, long soft shadows, shallow depth of field, photorealistic macro photo, rich warm colors
+A single miniature toy car, modern red compact hatchback, generic design without logos, seen from a high angle (about 45 degrees), side view, driving to the right, isolated on a plain light grey background. high-end model railway scale model, handcrafted miniature, glossy painted finish, warm golden hour sunlight from the left, soft contact shadow, the whole object in sharp focus, photorealistic macro product photo, rich warm colors
 ```
 
 **3. Auto weiß**
 ```
-A single miniature toy car, white family SUV, generic design without logos, seen from a high angle (about 45 degrees), side view, driving to the right, isolated on a plain light grey background. miniature diorama, tilt-shift photography, high-end model railway scale model, handcrafted, flocked grass, foam trees, glossy painted die-cast vehicles, warm golden hour sunlight from the left, long soft shadows, shallow depth of field, photorealistic macro photo, rich warm colors
+A single miniature toy car, white family SUV, generic design without logos, seen from a high angle (about 45 degrees), side view, driving to the right, isolated on a plain light grey background. high-end model railway scale model, handcrafted miniature, glossy painted finish, warm golden hour sunlight from the left, soft contact shadow, the whole object in sharp focus, photorealistic macro product photo, rich warm colors
 ```
 
 **4. Auto blau**
 ```
-A single miniature toy car, dark blue station wagon, generic design without logos, seen from a high angle (about 45 degrees), side view, driving to the right, isolated on a plain light grey background. miniature diorama, tilt-shift photography, high-end model railway scale model, handcrafted, flocked grass, foam trees, glossy painted die-cast vehicles, warm golden hour sunlight from the left, long soft shadows, shallow depth of field, photorealistic macro photo, rich warm colors
+A single miniature toy car, dark blue station wagon, generic design without logos, seen from a high angle (about 45 degrees), side view, driving to the right, isolated on a plain light grey background. high-end model railway scale model, handcrafted miniature, glossy painted finish, warm golden hour sunlight from the left, soft contact shadow, the whole object in sharp focus, photorealistic macro product photo, rich warm colors
 ```
 
 **5. Auto silber**
 ```
-A single miniature toy car, silver sedan, generic design without logos, seen from a high angle (about 45 degrees), side view, driving to the right, isolated on a plain light grey background. miniature diorama, tilt-shift photography, high-end model railway scale model, handcrafted, flocked grass, foam trees, glossy painted die-cast vehicles, warm golden hour sunlight from the left, long soft shadows, shallow depth of field, photorealistic macro photo, rich warm colors
+A single miniature toy car, silver sedan, generic design without logos, seen from a high angle (about 45 degrees), side view, driving to the right, isolated on a plain light grey background. high-end model railway scale model, handcrafted miniature, glossy painted finish, warm golden hour sunlight from the left, soft contact shadow, the whole object in sharp focus, photorealistic macro product photo, rich warm colors
 ```
 
 **6. Lkw**
 ```
-A single miniature model truck with a white trailer, generic design without logos, seen from a high angle (about 45 degrees), side view, driving to the right, isolated on a plain light grey background. miniature diorama, tilt-shift photography, high-end model railway scale model, handcrafted, flocked grass, foam trees, glossy painted die-cast vehicles, warm golden hour sunlight from the left, long soft shadows, shallow depth of field, photorealistic macro photo, rich warm colors
+A single miniature model truck with a white trailer, generic design without logos, seen from a high angle (about 45 degrees), side view, driving to the right, isolated on a plain light grey background. high-end model railway scale model, handcrafted miniature, glossy painted finish, warm golden hour sunlight from the left, soft contact shadow, the whole object in sharp focus, photorealistic macro product photo, rich warm colors
 ```
 
 **7. Baum**
 ```
-A single miniature model tree made of foam and flock, model railway scenery, round deciduous tree, isolated on a plain light grey background. miniature diorama, tilt-shift photography, high-end model railway scale model, handcrafted, flocked grass, foam trees, glossy painted die-cast vehicles, warm golden hour sunlight from the left, long soft shadows, shallow depth of field, photorealistic macro photo, rich warm colors
+A single miniature model tree made of foam and flock, model railway scenery, round deciduous tree, isolated on a plain light grey background. high-end model railway scale model, handcrafted miniature, glossy painted finish, warm golden hour sunlight from the left, soft contact shadow, the whole object in sharp focus, photorealistic macro product photo, rich warm colors
 ```
 
 **8. Busch**
 ```
-A single miniature model bush made of foam and flock, model railway scenery, small round bush, isolated on a plain light grey background. miniature diorama, tilt-shift photography, high-end model railway scale model, handcrafted, flocked grass, foam trees, glossy painted die-cast vehicles, warm golden hour sunlight from the left, long soft shadows, shallow depth of field, photorealistic macro photo, rich warm colors
+A single miniature model bush made of foam and flock, model railway scenery, small round bush, isolated on a plain light grey background. high-end model railway scale model, handcrafted miniature, glossy painted finish, warm golden hour sunlight from the left, soft contact shadow, the whole object in sharp focus, photorealistic macro product photo, rich warm colors
 ```
 
 **9. Nahaufnahme Tankstelle (16:9)**
@@ -85,11 +85,11 @@ Close-up of a miniature gas station in a diorama: fuel pumps under a canopy and 
 
 **10. Preisfähnchen**
 ```
-A small blank paper flag on a sewing pin, slightly yellowed paper, isolated on a plain light grey background. miniature diorama, tilt-shift photography, high-end model railway scale model, handcrafted, flocked grass, foam trees, glossy painted die-cast vehicles, warm golden hour sunlight from the left, long soft shadows, shallow depth of field, photorealistic macro photo, rich warm colors
+A small blank paper flag on a sewing pin, slightly yellowed paper, isolated on a plain light grey background. high-end model railway scale model, handcrafted miniature, glossy painted finish, warm golden hour sunlight from the left, soft contact shadow, the whole object in sharp focus, photorealistic macro product photo, rich warm colors
 ```
 
 **11. Figur**
 ```
-A single miniature model railway figure, a man walking and holding a coffee cup, seen from a high angle, isolated on a plain light grey background. miniature diorama, tilt-shift photography, high-end model railway scale model, handcrafted, flocked grass, foam trees, glossy painted die-cast vehicles, warm golden hour sunlight from the left, long soft shadows, shallow depth of field, photorealistic macro photo, rich warm colors
+A single miniature model railway figure, a man walking and holding a coffee cup, seen from a high angle, isolated on a plain light grey background. high-end model railway scale model, handcrafted miniature, glossy painted finish, warm golden hour sunlight from the left, soft contact shadow, the whole object in sharp focus, photorealistic macro product photo, rich warm colors
 ```
 
