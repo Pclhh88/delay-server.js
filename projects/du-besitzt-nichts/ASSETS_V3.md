@@ -15,6 +15,8 @@
 
 ## A. Figuren mit kleinem Gegenstand (Collage)
 
+🔴 = roter Pinselstrich schon im Bild (nur bei Motiven, die ohne Video allein stehen).
+
 Kleine Dinge in der Hand funktionieren (wie bei Kreditkarten und Autoschlüssel). Große Objekte (Traktor, Auto, Möbel) zeigen wir nur im Video.
 
 | Nr. | Motiv | Stelle im Skript |
@@ -25,10 +27,10 @@ Kleine Dinge in der Hand funktionieren (wie bei Kreditkarten und Autoschlüssel)
 | H4 | Mönch mit Druckerpatrone | HP-Patronen |
 | H5 | Adelsfrau mit Smartphone | App-Store / Bannmühle |
 | H6 | Adelsfrau mit Preisschild | Peloton / Verkaufen |
-| H7 | Adelsfrau mit USB-Stick | Vererben / Kindle-Download |
-| H8 | Adelsjunge mit Gamecontroller | The Crew / Car Thing |
-| H9 | Richter mit Vorhängeschloss | „Der Staat bewacht das Schloss" |
-| H10 | Adelsfrau mit Münze | „Jeder Euro ist eine Abstimmung" / Schluss |
+| H7 🔴 | Adelsfrau mit USB-Stick | Vererben / Kindle-Download |
+| H8 🔴 | Adelsjunge mit Gamecontroller | The Crew / Car Thing |
+| H9 🔴 | Richter mit Vorhängeschloss | „Der Staat bewacht das Schloss" |
+| H10 🔴 | Adelsfrau mit Münze | „Jeder Euro ist eine Abstimmung" / Schluss |
 
 **H1 – Adelsfrau mit E-Reader**
 ```
@@ -60,24 +62,24 @@ A graceful young Renaissance noblewoman in a deep emerald green velvet gown with
 A beautiful noblewoman of the 1630s in a dark navy silk gown with a wide white lace collar, waist-up, holding up a small blank white paper price tag on a string between two fingers, a slightly skeptical expression. Contemporary appropriation art collage. The figure is painted as an authentic classical old master oil painting with visible brushwork and subtle canvas texture, soft natural light on the face, elegant restrained colors, no red clothing. The small modern object in the hand is clearly NOT painted: it is a crisp, photorealistic studio product photograph, cut out and pasted onto the painting like a collage element, with a thin white paper-cut edge and a subtle drop shadow. The object is small and handheld, the figure stays the main subject. Calm composition, generous empty space on one side of the image. Isolated on a transparent background (or plain pure white background), museum-quality, no text, no letters, no numbers, no logos, no frame, no scenery.
 ```
 
-**H7 – Adelsfrau mit USB-Stick**
+**H7 🔴 – Adelsfrau mit USB-Stick**
 ```
-A beautiful young 17th-century Dutch lady in a soft yellow satin jacket with white fur trim and pearl earrings, waist-up, holding a tiny modern USB flash drive between her fingers like a precious jewel, looking at it with a quiet, wistful expression. Contemporary appropriation art collage. The figure is painted as an authentic classical old master oil painting with visible brushwork and subtle canvas texture, soft natural light on the face, elegant restrained colors, no red clothing. The small modern object in the hand is clearly NOT painted: it is a crisp, photorealistic studio product photograph, cut out and pasted onto the painting like a collage element, with a thin white paper-cut edge and a subtle drop shadow. The object is small and handheld, the figure stays the main subject. Calm composition, generous empty space on one side of the image. Isolated on a transparent background (or plain pure white background), museum-quality, no text, no letters, no numbers, no logos, no frame, no scenery.
-```
-
-**H8 – Adelsjunge mit Gamecontroller**
-```
-A young noble boy around ten years old in a 17th-century pale blue satin suit with a lace collar, waist-up, holding a modern black wireless game controller in both hands, looking down at it sadly and disappointed. Contemporary appropriation art collage. The figure is painted as an authentic classical old master oil painting with visible brushwork and subtle canvas texture, soft natural light on the face, elegant restrained colors, no red clothing. The small modern object in the hand is clearly NOT painted: it is a crisp, photorealistic studio product photograph, cut out and pasted onto the painting like a collage element, with a thin white paper-cut edge and a subtle drop shadow. The object is small and handheld, the figure stays the main subject. Calm composition, generous empty space on one side of the image. Isolated on a transparent background (or plain pure white background), museum-quality, no text, no letters, no numbers, no logos, no frame, no scenery.
+A beautiful young 17th-century Dutch lady in a soft yellow satin jacket with white fur trim and pearl earrings, waist-up, holding a tiny modern USB flash drive between her fingers like a precious jewel, looking at it with a quiet, wistful expression. Contemporary appropriation art collage. The figure is painted as an authentic classical old master oil painting with visible brushwork and subtle canvas texture, soft natural light on the face, elegant restrained colors, no red clothing. The small modern object in the hand is clearly NOT painted: it is a crisp, photorealistic studio product photograph, cut out and pasted onto the painting like a collage element, with a thin white paper-cut edge and a subtle drop shadow. The object is small and handheld, the figure stays the main subject. Calm composition, generous empty space on one side of the image. Isolated on a transparent background (or plain pure white background), museum-quality, no text, no letters, no numbers, no logos, no frame, no scenery. Add one single bold, expressive gesture of glossy signature red acrylic paint (#C51B15), with visible bristle marks, painted directly over the image: red paint dripping down from the USB flash drive in a few long drips, as if it is bleeding out.
 ```
 
-**H9 – Richter mit Vorhängeschloss**
+**H8 🔴 – Adelsjunge mit Gamecontroller**
 ```
-A stern 17th-century magistrate in a black robe with a white collar and a gold chain of office, waist-up, three-quarter view, holding a modern steel padlock protectively against his chest with both hands. Contemporary appropriation art collage. The figure is painted as an authentic classical old master oil painting with visible brushwork and subtle canvas texture, soft natural light on the face, elegant restrained colors, no red clothing. The small modern object in the hand is clearly NOT painted: it is a crisp, photorealistic studio product photograph, cut out and pasted onto the painting like a collage element, with a thin white paper-cut edge and a subtle drop shadow. The object is small and handheld, the figure stays the main subject. Calm composition, generous empty space on one side of the image. Isolated on a transparent background (or plain pure white background), museum-quality, no text, no letters, no numbers, no logos, no frame, no scenery.
+A young noble boy around ten years old in a 17th-century pale blue satin suit with a lace collar, waist-up, holding a modern black wireless game controller in both hands, looking down at it sadly and disappointed. Contemporary appropriation art collage. The figure is painted as an authentic classical old master oil painting with visible brushwork and subtle canvas texture, soft natural light on the face, elegant restrained colors, no red clothing. The small modern object in the hand is clearly NOT painted: it is a crisp, photorealistic studio product photograph, cut out and pasted onto the painting like a collage element, with a thin white paper-cut edge and a subtle drop shadow. The object is small and handheld, the figure stays the main subject. Calm composition, generous empty space on one side of the image. Isolated on a transparent background (or plain pure white background), museum-quality, no text, no letters, no numbers, no logos, no frame, no scenery. Add one single bold, expressive gesture of glossy signature red acrylic paint (#C51B15), with visible bristle marks, painted directly over the image: a thick red brushstroke running over the game controller and dripping down, as if it is melting away.
 ```
 
-**H10 – Adelsfrau mit Münze**
+**H9 🔴 – Richter mit Vorhängeschloss**
 ```
-A beautiful 18th-century noblewoman in a silver-grey silk gown with a pearl necklace, waist-up, holding a single modern gold coin up between thumb and finger, looking at it with a proud, determined expression. Contemporary appropriation art collage. The figure is painted as an authentic classical old master oil painting with visible brushwork and subtle canvas texture, soft natural light on the face, elegant restrained colors, no red clothing. The small modern object in the hand is clearly NOT painted: it is a crisp, photorealistic studio product photograph, cut out and pasted onto the painting like a collage element, with a thin white paper-cut edge and a subtle drop shadow. The object is small and handheld, the figure stays the main subject. Calm composition, generous empty space on one side of the image. Isolated on a transparent background (or plain pure white background), museum-quality, no text, no letters, no numbers, no logos, no frame, no scenery.
+A stern 17th-century magistrate in a black robe with a white collar and a gold chain of office, waist-up, three-quarter view, holding a modern steel padlock protectively against his chest with both hands. Contemporary appropriation art collage. The figure is painted as an authentic classical old master oil painting with visible brushwork and subtle canvas texture, soft natural light on the face, elegant restrained colors, no red clothing. The small modern object in the hand is clearly NOT painted: it is a crisp, photorealistic studio product photograph, cut out and pasted onto the painting like a collage element, with a thin white paper-cut edge and a subtle drop shadow. The object is small and handheld, the figure stays the main subject. Calm composition, generous empty space on one side of the image. Isolated on a transparent background (or plain pure white background), museum-quality, no text, no letters, no numbers, no logos, no frame, no scenery. Add one single bold, expressive gesture of glossy signature red acrylic paint (#C51B15), with visible bristle marks, painted directly over the image: a thick red circle painted around the padlock and his hands.
+```
+
+**H10 🔴 – Adelsfrau mit Münze**
+```
+A beautiful 18th-century noblewoman in a silver-grey silk gown with a pearl necklace, waist-up, holding a single modern gold coin up between thumb and finger, looking at it with a proud, determined expression. Contemporary appropriation art collage. The figure is painted as an authentic classical old master oil painting with visible brushwork and subtle canvas texture, soft natural light on the face, elegant restrained colors, no red clothing. The small modern object in the hand is clearly NOT painted: it is a crisp, photorealistic studio product photograph, cut out and pasted onto the painting like a collage element, with a thin white paper-cut edge and a subtle drop shadow. The object is small and handheld, the figure stays the main subject. Calm composition, generous empty space on one side of the image. Isolated on a transparent background (or plain pure white background), museum-quality, no text, no letters, no numbers, no logos, no frame, no scenery. Add one single bold, expressive gesture of glossy signature red acrylic paint (#C51B15), with visible bristle marks, painted directly over the image: a loose red sunburst of short brushstrokes radiating around the coin.
 ```
 
 ---
