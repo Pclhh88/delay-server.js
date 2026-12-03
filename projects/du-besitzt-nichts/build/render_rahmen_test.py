@@ -14,7 +14,7 @@ def eo(x): return 1-(1-x)**3
 def eio(x): return x*x*(3-2*x)
 def loadp(p):
     a=np.asarray(Image.open(p).convert('RGBA')).astype(np.float32)/255; a[...,:3]*=a[...,3:4]; return a
-BR={n:loadp(os.path.join(A,'prepared','pinsel_'+n+'.png')) for n in ['strich_lang','kreis','spritzer','unterstrich']}
+BR={n:loadp(os.path.join(A,'prepared','pinsel_'+n+'.png')) for n in ['strich_lang','kreis','spritzer','unterstrich','pfeil']}
 _c=BR['strich_lang'][60:200,200:1200]; TEX=np.clip(_c[...,:3]/np.maximum(_c[...,3:4],1e-3),0,1)
 
 # ---------- Rahmenbild: Greenscreen-Maske, Weiß -> transparent ----------
@@ -122,15 +122,16 @@ def frame(t):
 def pop(t,a,d=0.25):
     p=prog(t,a,a+d); return 0 if p<=0 else 1+0.08*math.sin(p*math.pi)*(1-p)
 
-if STILLS:
-    for tt in STILLS:
-        cv2.imwrite(os.path.join(OUT,f'rahmen_{tt:04.1f}.jpg'),(np.clip(frame(tt),0,1)[...,::-1]*255).astype(np.uint8))
-    sys.exit()
-out=os.path.join(OUT,'test_rahmen_f1.mp4')
-ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-',
-    '-c:v','libx264','-preset','medium','-crf','20','-pix_fmt','yuv420p',out],stdin=subprocess.PIPE)
-gr=np.random.default_rng(11)
-for fi in range(int(DUR*FPS)):
-    F=frame(fi/FPS)+gr.normal(0,0.010,(H,W,1)).astype(np.float32)
-    ff.stdin.write((np.clip(F,0,1)[...,::-1]*255).astype(np.uint8).tobytes())
-ff.stdin.close(); ff.wait(); print(out)
+if __name__=='__main__':
+    if STILLS:
+        for tt in STILLS:
+            cv2.imwrite(os.path.join(OUT,f'rahmen_{tt:04.1f}.jpg'),(np.clip(frame(tt),0,1)[...,::-1]*255).astype(np.uint8))
+        sys.exit()
+    out=os.path.join(OUT,'test_rahmen_f1.mp4')
+    ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-',
+        '-c:v','libx264','-preset','medium','-crf','20','-pix_fmt','yuv420p',out],stdin=subprocess.PIPE)
+    gr=np.random.default_rng(11)
+    for fi in range(int(DUR*FPS)):
+        F=frame(fi/FPS)+gr.normal(0,0.010,(H,W,1)).astype(np.float32)
+        ff.stdin.write((np.clip(F,0,1)[...,::-1]*255).astype(np.uint8).tobytes())
+    ff.stdin.close(); ff.wait(); print(out)
