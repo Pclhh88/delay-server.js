@@ -48,7 +48,7 @@ Aber die eigentliche Frage blieb. Wenn jemand dir etwas wegnehmen kann, das du g
 
 Was heißt es eigentlich, etwas zu besitzen? Wenn dir etwas wirklich gehört, darfst du vier Dinge damit tun. Du darfst es benutzen. Du darfst es reparieren. Du darfst es verkaufen. Und du darfst es vererben.
 
-Wir gehen diese vier Rechte jetzt der Reihe nach durch. Und du wirst sehen: Jedes Mal, wenn eins wegfällt, denkst du, na gut, dann bleibt mir ja wenigstens noch das nächste. Spoiler: Am Ende bleibt keins übrig. Leise, in kleinen Beträgen, meistens im Kleingedruckten.
+Und genau diese Rechte kommen dir gerade abhanden. Leise, in kleinen Beträgen, meistens im Kleingedruckten.
 
 [BILD: Der Grundherr erscheint rechts neben der Wortliste.]
 
@@ -98,7 +98,7 @@ Und heute? Deutsche Haushalte zahlen laut einer Studie inzwischen im Schnitt zwe
 
 [BILD: Wortliste. „benutzen" wird rot durchgestrichen, hinter „reparieren" erscheint ein rotes „?". Dann ein Traktor als Produktfoto oder Archivfilm im Pinselstrich.]
 
-Gut. Benutzen kostet also extra. Aber reparieren darf ich doch wenigstens selbst? Also selbst entscheiden, wer an meinen Sachen schraubt und wo ich Ersatz kaufe?
+Gut. Benutzen darf ich also nur gegen Gebühr. Darf ich es dann wenigstens selbst reparieren? Also selbst entscheiden, wer an meinen Sachen schraubt und wo ich Ersatz kaufe?
 
 Der Landmaschinenhersteller John Deere wurde zweitausendfünfundzwanzig von der US-Wettbewerbsbehörde verklagt. Der Vorwurf: Landwirte konnten wichtige Reparaturen an ihren eigenen Traktoren praktisch nur bei Vertragshändlern machen lassen.
 
@@ -116,7 +116,7 @@ Ein App-Store funktioniert genauso. Es gibt eine Mühle, und alle Wege führen h
 
 [BILD: Wortliste. „reparieren" wird rot durchgestrichen, hinter „verkaufen" erscheint ein rotes „?". Dann ein Fitnessrad als Produktfoto, rot „95 $".]
 
-Na schön. Wenn ich es nicht frei reparieren darf, dann verkaufe ich das Ding eben und hole mir was anderes. Verkaufen darf ich doch wenigstens?
+Gut. Reparieren darf ich also nicht, wie ich will. Darf ich es dann wenigstens verkaufen?
 
 Wer zweitausendvierundzwanzig in den USA ein gebrauchtes Peloton-Fitnessrad gekauft hat, musste vor dem ersten Training fünfundneunzig Dollar Aktivierungsgebühr zahlen. Für ein Gerät, das schon jemand bezahlt hatte.
 
@@ -136,7 +136,7 @@ Und bei digitalen Dingen ist Weiterverkaufen oft gar nicht erst erlaubt. Der Eur
 
 [BILD: Wortliste. „verkaufen" wird rot durchgestrichen, hinter „vererben" erscheint ein rotes „?". Dann ein Bücherregal neben dem E-Reader.]
 
-Also nicht verkaufen. Dann bleibt am Ende ja wenigstens noch eins: Vererben darf ich es doch?
+Gut. Verkaufen darf ich also nicht. Darf ich es dann wenigstens vererben?
 
 Dein Bücherregal kannst du deinen Kindern hinterlassen. Deine Kindle-Bibliothek in aller Regel nicht, denn die Lizenz ist an dein Konto gebunden. Und seit Februar zweitausendfünfundzwanzig kann man gekaufte Kindle-Bücher nicht einmal mehr über die Webseite herunterladen und per USB sichern. Amazon hat die Funktion abgeschaltet.
 
