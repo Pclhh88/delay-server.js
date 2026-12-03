@@ -44,6 +44,23 @@ goldenes Seitenlicht, Tilt-Shift, Modellautos). Vorschläge dazu:
 * Idee: eine feste fiktive Modellstadt, die über alle Videos wiederkehrt (wiederverwendbare Assets).
 * Marken (McDonald's, IKEA): Name im Titel ok, keine Logos/Markenoptik im Bild.
 
+## Themen Runde 5: Wirtschaftsimperien (Nutzer: McDonald's ist ausgelutscht)
+
+Prinzip: **überraschender Inhalt, persönliche Verpackung** im Titel. Fakten vor dem Skript prüfen.
+
+| Titel | Imperium / Wendung | Miniatur |
+|---|---|---|
+| Warum der Kaffee an der Autobahn so teuer ist | Tank & Rast betreibt fast alle Autobahnraststätten, Sanifair | Autobahn, Raststätte, Bon-Spur |
+| Der reichste Deutsche, den du nicht kennst – aber jede Woche bezahlst | Schwarz-Gruppe: Lidl, Kaufland, Müll (PreZero), Cloud | Konzernbaum wächst aus dem Supermarkt |
+| Die Familie, die an deinem Müll Milliarden verdient | Rethmann: Remondis, Rhenus, Saria | Mülltonne öffnet sich als Imperium |
+| Warum Konzertkarten so teuer sind | CTS Eventim: Tickets + Veranstalter + Hallen | Konzerthalle, jede Station kassiert |
+| Wer an deinem Pfand verdient | Pfandschlupf, Discounter mit eigener Flaschenproduktion | Flaschenkreislauf mit Leck |
+| Die Kaffeefirma, der auch deine Nivea gehört | Tchibo-Familie hält Mehrheit an Beiersdorf | Kaffeebohne wird zur Cremedose |
+| Warum deine Brille so teuer ist | EssilorLuxottica (in Englisch schon oft behandelt) | Brillenladen-Fassaden, ein Besitzer |
+| Dein Vermieter ist ein Börsenkonzern | Vonovia, größter Vermieter Deutschlands | Häuserblock an Börsenfäden |
+| Wie man mit Schrauben Milliarden macht | Würth, Künzelsau | Schraube wird zum Firmenturm |
+| Warum du vielleicht Pacht an die Kirche zahlst | Kirche als Grundbesitzer, Erbbaurecht | Haus angehoben, Boden gehört der Kirche |
+
 ## Themen-Kriterium (Nutzer, 2026-12-03)
 
 Jedes Video muss einen von zwei Gedanken auslösen:
