@@ -6,3 +6,4 @@ projects/*/output/compare_frames/
 models/
 projects/*/output/*.wav
 projects/du-besitzt-nichts/output/test_filmfenster.mp4
+projects/du-besitzt-nichts/output/test_filmfenster_v2.mp4
