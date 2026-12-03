@@ -1,8 +1,8 @@
 # Bilder & Clips v3: ruhige Figur + Video im Pinselstrich
 
-**Neues Prinzip:**
+**Neues Prinzip (v3.1):**
 * Bei den aktuellen Beispielen (Auto, Traktor, Drucker …) läuft ein **Videoclip** im Pinselstrich.
-* Daneben steht eine **ruhige Figur**, meist eine schöne Adelsfrau. Sie hat keine eigene Pointe und schaut oder deutet zum Video.
+* Daneben steht eine Figur, meist eine schöne Adelsfrau, mit einem **kleinen modernen Gegenstand** in der Hand: als Collage, aber ruhig.
 * Die **Collagen** (Autositz, Kreditkarten, Ritter, Tablet) bleiben für Momente **ohne** Video, also für Pointen und Übergänge.
 
 **Hinweise:**
@@ -13,46 +13,71 @@
 
 ---
 
-## A. Ruhige Figuren (8 Stück, mehrfach verwendbar)
+## A. Figuren mit kleinem Gegenstand (Collage)
 
-**N1 – Adelsfrau, Blick zur Seite**
-```
-A beautiful young noblewoman of the 1660s in an elegant ivory and pale gold satin gown with pearls in her dark hair, waist-up, three-quarter view, turning her head to the right and looking calmly and attentively toward the right edge of the picture. High-end contemporary appropriation art, authentic classical old master oil painting, visible traditional brushwork, subtle canvas texture, museum-quality, soft natural light on the face, restrained elegant colors (no red clothing), isolated artwork cutout on a transparent background (or plain pure white background), generous empty space on the right side of the image, no props in the hands unless described, no typography, no text, no numbers, no scenery, no frame.
-```
+Kleine Dinge in der Hand funktionieren (wie bei Kreditkarten und Autoschlüssel). Große Objekte (Traktor, Auto, Möbel) zeigen wir nur im Video.
 
-**N2 – Adelsfrau mit Fächer**
-```
-A beautiful 18th-century aristocratic lady in a soft sky-blue silk gown with lace sleeves and a powdered updo with small flowers, waist-up, holding a closed folding fan lightly against her chin, looking to the right with a subtle knowing smile. High-end contemporary appropriation art, authentic classical old master oil painting, visible traditional brushwork, subtle canvas texture, museum-quality, soft natural light on the face, restrained elegant colors (no red clothing), isolated artwork cutout on a transparent background (or plain pure white background), generous empty space on the right side of the image, no props in the hands unless described, no typography, no text, no numbers, no scenery, no frame.
-```
+| Nr. | Motiv | Stelle im Skript |
+|---|---|---|
+| H1 | Adelsfrau mit E-Reader | Cold Open / Lizenz / EuGH |
+| H2 | Adelsfrau mit Autoschlüssel | BMW-Sitzheizung |
+| H3 | Bäuerin mit Schraubendreher | John Deere / Reparieren |
+| H4 | Mönch mit Druckerpatrone | HP-Patronen |
+| H5 | Adelsfrau mit Smartphone | App-Store / Bannmühle |
+| H6 | Adelsfrau mit Preisschild | Peloton / Verkaufen |
+| H7 | Adelsfrau mit USB-Stick | Vererben / Kindle-Download |
+| H8 | Adelsjunge mit Gamecontroller | The Crew / Car Thing |
+| H9 | Richter mit Vorhängeschloss | „Der Staat bewacht das Schloss" |
+| H10 | Adelsfrau mit Münze | „Jeder Euro ist eine Abstimmung" / Schluss |
 
-**N3 – Adelsfrau zeigt zur Seite**
+**H1 – Adelsfrau mit E-Reader**
 ```
-A graceful young Renaissance noblewoman in a deep emerald green velvet gown with gold embroidery and a pearl headband, waist-up, extending one elegant hand with an open palm toward the right side as if presenting something, calm confident expression. High-end contemporary appropriation art, authentic classical old master oil painting, visible traditional brushwork, subtle canvas texture, museum-quality, soft natural light on the face, restrained elegant colors (no red clothing), isolated artwork cutout on a transparent background (or plain pure white background), generous empty space on the right side of the image, no props in the hands unless described, no typography, no text, no numbers, no scenery, no frame.
-```
-
-**N4 – Adelsfrau nachdenklich**
-```
-A beautiful noblewoman of the 1630s in a dark navy silk gown with a wide white lace collar, waist-up, resting her chin thoughtfully on one hand, gazing to the right with a slightly skeptical, intelligent expression. High-end contemporary appropriation art, authentic classical old master oil painting, visible traditional brushwork, subtle canvas texture, museum-quality, soft natural light on the face, restrained elegant colors (no red clothing), isolated artwork cutout on a transparent background (or plain pure white background), generous empty space on the right side of the image, no props in the hands unless described, no typography, no text, no numbers, no scenery, no frame.
-```
-
-**N5 – Adelsfrau liest einen Brief**
-```
-A beautiful young 17th-century Dutch lady in a soft yellow satin jacket with white fur trim and pearl earrings, waist-up, reading a folded paper letter with a quiet, concentrated expression. High-end contemporary appropriation art, authentic classical old master oil painting, visible traditional brushwork, subtle canvas texture, museum-quality, soft natural light on the face, restrained elegant colors (no red clothing), isolated artwork cutout on a transparent background (or plain pure white background), generous empty space on the right side of the image, no props in the hands unless described, no typography, no text, no numbers, no scenery, no frame.
+A beautiful young noblewoman of the 1660s in an elegant ivory and pale gold satin gown with pearls in her dark hair, waist-up, three-quarter view, holding a small modern black e-reader loosely in one hand, looking calmly to the side. Contemporary appropriation art collage. The figure is painted as an authentic classical old master oil painting with visible brushwork and subtle canvas texture, soft natural light on the face, elegant restrained colors, no red clothing. The small modern object in the hand is clearly NOT painted: it is a crisp, photorealistic studio product photograph, cut out and pasted onto the painting like a collage element, with a thin white paper-cut edge and a subtle drop shadow. The object is small and handheld, the figure stays the main subject. Calm composition, generous empty space on one side of the image. Isolated on a transparent background (or plain pure white background), museum-quality, no text, no letters, no numbers, no logos, no frame, no scenery.
 ```
 
-**N6 – Adelsfrau, Rückenansicht über die Schulter**
+**H2 – Adelsfrau mit Autoschlüssel**
 ```
-A beautiful 18th-century noblewoman in a silver-grey silk gown seen from behind, waist-up, her elegant neck and pearl necklace visible, looking back over her shoulder toward the right with a cool, distant gaze. High-end contemporary appropriation art, authentic classical old master oil painting, visible traditional brushwork, subtle canvas texture, museum-quality, soft natural light on the face, restrained elegant colors (no red clothing), isolated artwork cutout on a transparent background (or plain pure white background), generous empty space on the right side of the image, no props in the hands unless described, no typography, no text, no numbers, no scenery, no frame.
-```
-
-**N7 – Junge Bäuerin (Mittelalter-Kapitel)**
-```
-A beautiful young medieval peasant woman in a simple linen dress and a pale headscarf, waist-up, holding a small bundle of wheat ears against her chest, looking to the right with a calm, tired dignity. High-end contemporary appropriation art, authentic classical old master oil painting, visible traditional brushwork, subtle canvas texture, museum-quality, soft natural light on the face, restrained elegant colors (no red clothing), isolated artwork cutout on a transparent background (or plain pure white background), generous empty space on the right side of the image, no props in the hands unless described, no typography, no text, no numbers, no scenery, no frame.
+A beautiful 18th-century aristocratic lady in a soft sky-blue silk gown with lace sleeves and a powdered updo with small flowers, waist-up, dangling a modern black car key fob from two fingers, a subtle amused smile, looking to the side. Contemporary appropriation art collage. The figure is painted as an authentic classical old master oil painting with visible brushwork and subtle canvas texture, soft natural light on the face, elegant restrained colors, no red clothing. The small modern object in the hand is clearly NOT painted: it is a crisp, photorealistic studio product photograph, cut out and pasted onto the painting like a collage element, with a thin white paper-cut edge and a subtle drop shadow. The object is small and handheld, the figure stays the main subject. Calm composition, generous empty space on one side of the image. Isolated on a transparent background (or plain pure white background), museum-quality, no text, no letters, no numbers, no logos, no frame, no scenery.
 ```
 
-**N8 – Edelmann, ruhig (Abwechslung)**
+**H3 – Bäuerin mit Schraubendreher**
 ```
-A distinguished 17th-century nobleman in black silk with a flat white collar and a thin moustache, waist-up, three-quarter view, arms crossed, looking to the right with a calm, judging expression. High-end contemporary appropriation art, authentic classical old master oil painting, visible traditional brushwork, subtle canvas texture, museum-quality, soft natural light on the face, restrained elegant colors (no red clothing), isolated artwork cutout on a transparent background (or plain pure white background), generous empty space on the right side of the image, no props in the hands unless described, no typography, no text, no numbers, no scenery, no frame.
+A beautiful young medieval peasant woman in a simple linen dress and a pale headscarf, waist-up, holding a small modern screwdriver with a grey and black handle in her hand and looking at it with quiet doubt. Contemporary appropriation art collage. The figure is painted as an authentic classical old master oil painting with visible brushwork and subtle canvas texture, soft natural light on the face, elegant restrained colors, no red clothing. The small modern object in the hand is clearly NOT painted: it is a crisp, photorealistic studio product photograph, cut out and pasted onto the painting like a collage element, with a thin white paper-cut edge and a subtle drop shadow. The object is small and handheld, the figure stays the main subject. Calm composition, generous empty space on one side of the image. Isolated on a transparent background (or plain pure white background), museum-quality, no text, no letters, no numbers, no logos, no frame, no scenery.
+```
+
+**H4 – Mönch mit Druckerpatrone**
+```
+A medieval monk scribe in a brown habit, waist-up, three-quarter view, holding up a small modern ink cartridge between his fingers and examining it with a puzzled frown. Contemporary appropriation art collage. The figure is painted as an authentic classical old master oil painting with visible brushwork and subtle canvas texture, soft natural light on the face, elegant restrained colors, no red clothing. The small modern object in the hand is clearly NOT painted: it is a crisp, photorealistic studio product photograph, cut out and pasted onto the painting like a collage element, with a thin white paper-cut edge and a subtle drop shadow. The object is small and handheld, the figure stays the main subject. Calm composition, generous empty space on one side of the image. Isolated on a transparent background (or plain pure white background), museum-quality, no text, no letters, no numbers, no logos, no frame, no scenery.
+```
+
+**H5 – Adelsfrau mit Smartphone**
+```
+A graceful young Renaissance noblewoman in a deep emerald green velvet gown with gold embroidery and a pearl headband, waist-up, holding a modern black smartphone in one hand with the dark screen facing the viewer, calm confident expression. Contemporary appropriation art collage. The figure is painted as an authentic classical old master oil painting with visible brushwork and subtle canvas texture, soft natural light on the face, elegant restrained colors, no red clothing. The small modern object in the hand is clearly NOT painted: it is a crisp, photorealistic studio product photograph, cut out and pasted onto the painting like a collage element, with a thin white paper-cut edge and a subtle drop shadow. The object is small and handheld, the figure stays the main subject. Calm composition, generous empty space on one side of the image. Isolated on a transparent background (or plain pure white background), museum-quality, no text, no letters, no numbers, no logos, no frame, no scenery.
+```
+
+**H6 – Adelsfrau mit Preisschild**
+```
+A beautiful noblewoman of the 1630s in a dark navy silk gown with a wide white lace collar, waist-up, holding up a small blank white paper price tag on a string between two fingers, a slightly skeptical expression. Contemporary appropriation art collage. The figure is painted as an authentic classical old master oil painting with visible brushwork and subtle canvas texture, soft natural light on the face, elegant restrained colors, no red clothing. The small modern object in the hand is clearly NOT painted: it is a crisp, photorealistic studio product photograph, cut out and pasted onto the painting like a collage element, with a thin white paper-cut edge and a subtle drop shadow. The object is small and handheld, the figure stays the main subject. Calm composition, generous empty space on one side of the image. Isolated on a transparent background (or plain pure white background), museum-quality, no text, no letters, no numbers, no logos, no frame, no scenery.
+```
+
+**H7 – Adelsfrau mit USB-Stick**
+```
+A beautiful young 17th-century Dutch lady in a soft yellow satin jacket with white fur trim and pearl earrings, waist-up, holding a tiny modern USB flash drive between her fingers like a precious jewel, looking at it with a quiet, wistful expression. Contemporary appropriation art collage. The figure is painted as an authentic classical old master oil painting with visible brushwork and subtle canvas texture, soft natural light on the face, elegant restrained colors, no red clothing. The small modern object in the hand is clearly NOT painted: it is a crisp, photorealistic studio product photograph, cut out and pasted onto the painting like a collage element, with a thin white paper-cut edge and a subtle drop shadow. The object is small and handheld, the figure stays the main subject. Calm composition, generous empty space on one side of the image. Isolated on a transparent background (or plain pure white background), museum-quality, no text, no letters, no numbers, no logos, no frame, no scenery.
+```
+
+**H8 – Adelsjunge mit Gamecontroller**
+```
+A young noble boy around ten years old in a 17th-century pale blue satin suit with a lace collar, waist-up, holding a modern black wireless game controller in both hands, looking down at it sadly and disappointed. Contemporary appropriation art collage. The figure is painted as an authentic classical old master oil painting with visible brushwork and subtle canvas texture, soft natural light on the face, elegant restrained colors, no red clothing. The small modern object in the hand is clearly NOT painted: it is a crisp, photorealistic studio product photograph, cut out and pasted onto the painting like a collage element, with a thin white paper-cut edge and a subtle drop shadow. The object is small and handheld, the figure stays the main subject. Calm composition, generous empty space on one side of the image. Isolated on a transparent background (or plain pure white background), museum-quality, no text, no letters, no numbers, no logos, no frame, no scenery.
+```
+
+**H9 – Richter mit Vorhängeschloss**
+```
+A stern 17th-century magistrate in a black robe with a white collar and a gold chain of office, waist-up, three-quarter view, holding a modern steel padlock protectively against his chest with both hands. Contemporary appropriation art collage. The figure is painted as an authentic classical old master oil painting with visible brushwork and subtle canvas texture, soft natural light on the face, elegant restrained colors, no red clothing. The small modern object in the hand is clearly NOT painted: it is a crisp, photorealistic studio product photograph, cut out and pasted onto the painting like a collage element, with a thin white paper-cut edge and a subtle drop shadow. The object is small and handheld, the figure stays the main subject. Calm composition, generous empty space on one side of the image. Isolated on a transparent background (or plain pure white background), museum-quality, no text, no letters, no numbers, no logos, no frame, no scenery.
+```
+
+**H10 – Adelsfrau mit Münze**
+```
+A beautiful 18th-century noblewoman in a silver-grey silk gown with a pearl necklace, waist-up, holding a single modern gold coin up between thumb and finger, looking at it with a proud, determined expression. Contemporary appropriation art collage. The figure is painted as an authentic classical old master oil painting with visible brushwork and subtle canvas texture, soft natural light on the face, elegant restrained colors, no red clothing. The small modern object in the hand is clearly NOT painted: it is a crisp, photorealistic studio product photograph, cut out and pasted onto the painting like a collage element, with a thin white paper-cut edge and a subtle drop shadow. The object is small and handheld, the figure stays the main subject. Calm composition, generous empty space on one side of the image. Isolated on a transparent background (or plain pure white background), museum-quality, no text, no letters, no numbers, no logos, no frame, no scenery.
 ```
 
 ---
@@ -61,17 +86,17 @@ A distinguished 17th-century nobleman in black silk with a flat white collar and
 
 | Nr. | Clip | Stelle im Skript | Figur daneben |
 |---|---|---|---|
-| V1 | E-Reader, Seite blättert, Text verschwindet | Cold Open / Lizenz | Gelehrter oder N5 |
-| V2 | Sitzheizung | BMW | N1 (danach Collage Autositz als Pointe) |
-| V3 | E-Auto beschleunigt | Mercedes | N8 (danach Collage Ritter) |
-| V4 | Zahlungs-Benachrichtigungen | 62 €/Monat | N2 (danach Collage Kreditkarten) |
-| V5 | Traktor auf dem Feld, Laptop am Traktor | John Deere | N7 |
-| V6 | Druckerpatrone wird abgelehnt | HP | N4 |
-| V7 | Daumen tippt im App-Store, Mühlrad | App-Store / Bannmühle | N3 |
-| V8 | Indoor-Fitnessrad | Peloton | N6 |
-| V9 | Bücher auf dem Flohmarkt | EuGH / Flohmarkt | N5 |
-| V10 | Konsole/Gerät geht aus | Car Thing / The Crew | N4 |
-| V11 | Spieluhr-Ballerina bleibt stehen | „Während du lebst" / Schluss | N1 oder N6 |
+| V1 | E-Reader, Seite blättert, Text verschwindet | Cold Open / Lizenz | Gelehrter oder H1 |
+| V2 | Sitzheizung | BMW | H2 (danach Collage Autositz als Pointe) |
+| V3 | E-Auto beschleunigt | Mercedes | C3 Ritter |
+| V4 | Zahlungs-Benachrichtigungen | 62 €/Monat | C4 Kreditkarten |
+| V5 | Traktor auf dem Feld, Laptop am Traktor | John Deere | H3 |
+| V6 | Druckerpatrone wird abgelehnt | HP | H4 |
+| V7 | Daumen tippt im App-Store, Mühlrad | App-Store / Bannmühle | H5 |
+| V8 | Indoor-Fitnessrad | Peloton | H6 |
+| V9 | Bücher auf dem Flohmarkt | EuGH / Flohmarkt | H1 |
+| V10 | Konsole/Gerät geht aus | Car Thing / The Crew | H8 |
+| V11 | Spieluhr-Ballerina bleibt stehen | „Während du lebst" / Schluss | H10 |
 | V12 | Werbefilm 50er/60er | Bauernbefreiung | Maler (Nr. 8) |
 
 **V1 – E-Reader**
