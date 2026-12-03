@@ -31,22 +31,27 @@ Stand: 2026-12-03. Entscheidungen des Nutzers:
    gleiche Lichtrichtung, gleiche Farbpalette), damit alles wie aus einer Hand wirkt.
 4. Upload → Freistellen → Ebenen-Timeline → Rendern mit der MP3 des Nutzers.
 
-## 10 Themenvorschläge
+## Themen (Liste des Nutzers, 2026-12-03)
 
-| # | Thema | Aufhänger | Bühne (Bildidee) |
+Roter Faden des Kanals: **„Wie Reichtum wirklich funktioniert"** – Boden, Banken, Geldsystem,
+Erbe. Die ersten 10 Vorschläge (Tulpenmanie usw.) fand der Nutzer zu langweilig und hat sie verworfen.
+
+| # | Titel | Kern / Geschichte | Bühne (Bildidee) |
 |---|---|---|---|
-| 1 | **Tulpenmanie 1637** – die erste Spekulationsblase | Eine Zwiebel für den Preis eines Grachtenhauses | Holländisches Stillleben, Tulpen als Kulisse, Preiszettel als Skizzen |
-| 2 | **Wie die Container die Welt veränderten** | Eine Blechkiste machte Globalisierung möglich | Meer in Öl, Schiff, Wellen, Wolken – Ihre Beispiel-Bühne |
-| 3 | **Börsencrash 1929** | Vom Rausch der Zwanziger in die Weltwirtschaftskrise | Wall Street im Regen, fallende Kursskizzen, Menschenmengen |
-| 4 | **Hyperinflation 1923** | Brot für 200 Milliarden Mark | Berliner Straße, Schubkarren voller Geldscheine, Banknoten als Ebenen |
-| 5 | **Die Südseeblase 1720** – als Isaac Newton sein Vermögen verlor | Selbst ein Genie wurde von der Gier erwischt | Londoner Kaffeehaus, Segelschiffe, Aktienzertifikate |
-| 6 | **Die Ostindien-Kompanie** – mächtiger als Staaten | Die erste Aktiengesellschaft hatte eine eigene Armee | Segelflotten, Gewürze, Landkarten-Skizzen |
-| 7 | **Die Fugger** – der reichste Mensch der Geschichte | Ein Augsburger Kaufmann finanzierte Kaiser | Renaissance-Kontor, Goldmünzen, Kaiserkrone |
-| 8 | **Warum Gold wertvoll ist** | Ein Metall, das man kaum nutzen kann, ist seit 5000 Jahren Geld | Pharaonen, Goldrausch, Tresor – Zeitreise in Ebenen |
-| 9 | **Die Finanzkrise 2008** | Wie Hauskredite in Amerika die Welt fast zum Absturz brachten | Vorstadthäuser als Kartenhaus, Bankentürme, Sturm |
-| 10 | **Die Erfindung des Papiergelds** | Warum wir bedrucktem Papier vertrauen | Chinesischer Kaiserhof, Druckstöcke, Marco Polo |
+| 1 | Wie eine Familie halb New York kaufte | Johann Jakob Astor aus Walldorf: Pelzhandel → Ackerland nördlich der Stadt → Manhattan wächst darüber | Hafen 1800 in Öl, Segelschiff, Pelze, Stadtplan-Skizze, die sich mit Straßen füllt |
+| 2 | Warum McDonald's eigentlich ein Immobilienimperium ist | Ray Kroc / Harry Sonneborn: Grundstücke kaufen, an Franchisenehmer vermieten | Amerikanische Landstraße 1950er, Grundstücksparzellen als Skizzen (kein Markenlogo im Bild) |
+| 3 | Wie aus wertlosem Land Milliardenvermögen entstehen | Bodenwert entsteht durch die Stadt drumherum (Bahnlinien, Straßen) | Leere Wiese → Stadt wächst Ebene für Ebene |
+| 4 | Warum Grund und Boden so wertvoll ist | Boden ist nicht vermehrbar; Lage, Rente, Ricardo | Landschaftsgemälde, Grenzsteine, Vermesser-Skizzen |
+| 5 | Wem gehört eigentlich Deutschland? | Kirche, Adel, Staat, Konzerne, Fonds als Grundbesitzer | Deutschlandkarte als Ölgemälde, Besitzflächen als Skizzen |
+| 6 | Wie der Adel sein Vermögen über Jahrhunderte bewahrte | Erstgeburtsrecht, Fideikommiss, Wald und Boden statt Geld | Schloss, Ahnengalerie, Stammbaum-Skizze |
+| 7 | Warum die Banken niemals genug Geld haben | Teilreserve, Geldschöpfung durch Kredit | Tresorhalle, Geldscheine, die aus Kreditverträgen „wachsen" |
+| 8 | Was passiert, wenn alle gleichzeitig ihr Geld abheben? | Bankrun: 1931, Northern Rock 2007, SVB 2023 | Menschenschlange vor einer Bank im Regen |
+| 9 | Warum Inflation die Reichen reicher machen kann | Sachwerte und Schulden gewinnen, Erspartes verliert | Waage: Geldhaufen schrumpft, Haus wächst |
+| 10 | Warum die reichsten Menschen kaum Bargeld besitzen | Vermögen = Anteile, Immobilien, Kredite gegen Vermögen | Leeres Portemonnaie vor Firmentürmen |
+| 11 | Das schmutzige Geschäft mit dem Leerstand | Warum leere Gebäude sich trotzdem lohnen können | Leere Bürotürme in Nacht und Nebel |
+| 12 | Wie man früher ohne Einkommensteuer lebte | Staat finanziert über Zölle, Verbrauchssteuern; Einführung (Preußen 1891, USA 1913) | Zollstation, Kaufleute, Steuerbescheid als Skizze |
 
-Empfehlung für den Piloten: **1 (Tulpenmanie)** – die holländische Malerei des
-17. Jahrhunderts *ist* der Ölgemälde-Stil, die Geschichte ist kurz und spannend erzählbar,
-und das Thema („Blasen") passt zu aktuellen Börsenthemen. Alternativ **2**, weil die Bühne
-(Meer/Schiff/Wellen/Wolken) die Ebenen-Idee am klarsten zeigt.
+Empfehlung für den Piloten: **1 (Astor / New York)** – Familiensaga mit deutschem Bezug,
+das 19. Jahrhundert passt perfekt zum Ölgemälde-Stil, keine Markenrechte im Bild,
+und die Pointe („Er kaufte Land, bevor die Stadt dort war") ist zugleich die Brücke zu
+3, 4 und 5 (Reihe „Boden"). Alternative mit dem stärksten Klickpotenzial: **2 (McDonald's)**.

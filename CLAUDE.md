@@ -5,7 +5,7 @@ Sprache mit dem Nutzer: Deutsch.
 ## Neue Richtung (2026-12-03)
 Wirtschaftskanal mit Ölgemälde-Bühne in Ebenen, lange Videos + Shorts, Nutzer generiert
 Bilder selbst und schickt die Stimme als MP3: siehe `docs/KANAL_KONZEPT.md`.
-Pilotthema wird aus den 10 Vorschlägen dort gewählt.
+Pilotthema wird aus der Themenliste des Nutzers dort gewählt (12 Titel).
 
 ## Ziel (bisheriges Projekt)
 Wiederverwendbares Produktionssystem für YouTube Shorts im Stil von
