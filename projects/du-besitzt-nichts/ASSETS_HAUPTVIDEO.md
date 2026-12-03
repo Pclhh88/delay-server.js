@@ -1,4 +1,4 @@
-# Bilder für das Hauptvideo (Kapitel 2 bis Schluss)
+# (Ersetzt durch ASSETS_COLLAGE.md) Bilder für das Hauptvideo
 
 Wie bisher gilt:
 * Jedes Motiv einzeln generieren, als PNG mit transparentem oder rein weißem Hintergrund.
