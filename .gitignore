@@ -7,3 +7,5 @@ models/
 projects/*/output/*.wav
 projects/du-besitzt-nichts/output/test_filmfenster.mp4
 projects/du-besitzt-nichts/output/test_filmfenster_v2.mp4
+projects/du-besitzt-nichts/output/kapitel_*.mp4
+projects/du-besitzt-nichts/voice/*.mp3
