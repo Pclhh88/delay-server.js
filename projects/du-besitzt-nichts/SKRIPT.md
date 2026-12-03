@@ -1,4 +1,4 @@
-# „Du besitzt nichts" – Sprechertext v4
+# „Du besitzt nichts" – Sprechertext v5
 
 Kanal: Behind the Systems · Länge ca. 11–12 Min. · Stand: 2026-12-03
 
@@ -13,6 +13,7 @@ Kanal: Behind the Systems · Länge ca. 11–12 Min. · Stand: 2026-12-03
 * v4: Die Kapitel sind als Rückzugsgefecht verkettet: „Dann darf ich doch wenigstens …?"
   * Bei jedem Übergang kommt die Wortliste zurück. Das vorige Recht wird rot gestrichen, hinter dem nächsten erscheint ein rotes Fragezeichen.
   * Nach Kapitel 4 sind alle vier gestrichen.
+* v5: Staatskritik (§ 95a UrhG: Der Staat schützt das Schloss, nicht das Eigentum) und Systemforderung „Wer Kaufen sagt, muss Eigentum liefern".
 
 **Roter Faden:** Wer etwas besitzt, darf es **benutzen, reparieren, verkaufen und vererben**. Jedes Kapitel nimmt eines dieser Rechte und zeigt, wie es heute verschwindet. Die Kapitelüberschriften erscheinen als Bodoni-Wort im Bild und werden der Reihe nach rot durchgestrichen.
 
@@ -188,6 +189,10 @@ Nach „The Crew“ haben fast eins Komma drei Millionen Menschen in Europa die 
 
 Ein freiwilliger Kodex. Den schreibt also im Wesentlichen der Grundherr selbst.
 
+[BILD: Der E-Reader hinter einem roten Vorhängeschloss. Rot „§ 95a UrhG".]
+
+Und es ist noch schlimmer. Der Staat schaut nicht nur zu, er hilft sogar mit. Wenn du dein gekauftes E-Book mit Kopierschutz sichern willst, damit es dir niemand mehr wegnehmen kann, dann darfst du diesen Schutz in Deutschland nicht umgehen. Das verbietet das Urheberrechtsgesetz. Der Staat bewacht also nicht dein Eigentum. Er bewacht das Schloss daran.
+
 [BILD: Pinselstrich-Video, Werbefilm 60er. Die Maler-Figur zieht den Strich.]
 
 Und auch historisch lohnt sich ein genauer Blick. Als die Bauern in Preußen ab achtzehnhundertsieben persönlich frei wurden, bekamen sie ihr Land nicht geschenkt. Sie mussten es abbezahlen: mit einem Teil ihrer Felder, oder in Raten an staatliche Rentenbanken. Teils bis ins späte neunzehnte Jahrhundert. Freiheit gab es nicht von oben. Sie wurde bezahlt.
@@ -211,6 +216,12 @@ Dann hast du ein Lehen.
 [BILD: rot „Verträge hier kündigen"]
 
 Und ein Lehen kannst du heute kündigen. In Deutschland muss seit Juli zweitausendzweiundzwanzig jedes Online-Abo einen Kündigungsbutton haben. Fehlt er, darfst du fristlos kündigen. Kauf dort, wo es zählt, Dinge, die dir gehören. Und zahl für den Rest nur so lange, wie es sich für dich lohnt.
+
+[BILD: Weiße Fläche, Bodoni: „Kaufen heißt besitzen." Rot unterstreicht.]
+
+Und was müsste sich grundlegend ändern? Eigentlich nur ein einziges Prinzip: Wer „Kaufen“ auf den Knopf schreibt, muss Eigentum liefern. Was du bezahlt hast, darf dir niemand aus der Ferne abschalten. Und du darfst es reparieren, verkaufen und vererben, ohne jemanden um Erlaubnis zu fragen.
+
+Dafür braucht es keine neue Behörde und keinen freiwilligen Kodex. Es ist die älteste Aufgabe, die ein Staat überhaupt hat: Eigentum und Verträge schützen. Genau diesen einen Job macht er gerade nicht.
 
 [BILD: Gallery Zoom heraus. Danach die Spieluhr-Ballerina: Niemand zieht auf, sie bleibt stehen.]
 
@@ -256,6 +267,7 @@ Also: Wem gehört eigentlich das, was du jeden Tag benutzt?
 | (gestrichen in v3) Ida Auken 2016, WEF; kein Ziel des WEF | gesichert | [Wikipedia](https://en.wikipedia.org/wiki/You%27ll_own_nothing_and_be_happy), [Logically Facts](https://logicallyfacts.com/en/fact-check/false-a-2016-video-from-world-economic-forum-confirmed-that-it-would-have-people-own-nothing-and-keep-them-happy) |
 | Kündigungsbutton § 312k BGB seit 1.7.2022, sonst fristlos; automatische Verlängerung → monatlich kündbar (seit 1.3.2022) | gesichert | [§ 312k BGB](https://www.gesetze-im-internet.de/bgb/__312k.html), [Verbraucherzentrale](https://www.verbraucherzentrale.de/kuendigungsbutton) |
 | (gestrichen in v3) Kalifornien AB 2426, seit 1.1.2025 | gesichert | [Morgan Lewis](https://www.morganlewis.com/pubs/2024/10/california-becomes-first-state-to-pass-law-targeting-advertising-of-digital-media-licenses) |
+| Umgehung von Kopierschutz verboten (§ 95a UrhG), auch für die Privatkopie | gesichert | [§ 95a UrhG](https://www.gesetze-im-internet.de/urhg/__95a.html), [Uni Bremen](https://www.uni-bremen.de/urheberrecht/wissensplattform/4-sonderfall-kopien-zum-privaten-und-eigenen-gebrauch) |
 
 **Bewusst weggelassen, weil nicht belastbar belegt:**
 * der genaue Anteil der Mühle am Mahlgut
