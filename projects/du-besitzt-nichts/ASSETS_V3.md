@@ -247,3 +247,79 @@ Aus ASSETS_COLLAGE.md sind als Collage noch sinnvoll, weil es dort kein Video gi
 * C17 Adelsfrau dreht sich weg (Schluss)
 
 Die übrigen Collagen (Traktor, Mönch, Fitnessrad …) entfallen, dort laufen jetzt Videos.
+
+---
+
+## E. Zweites Bild: Vorher → Nachher (die Figur *tut* etwas)
+
+Statt nur einzukreisen, **passiert** etwas: Jede Figur bekommt ein zweites Bild, in dem sich genau eine Sache ändert. Im Schnitt male ich mit einem Pinselstrich vom ersten ins zweite Bild. Weil alles andere gleich bleibt, sieht es aus, als würde die Figur sich bewegen oder der Gegenstand sich verwandeln.
+
+**So geht's in ChatGPT:** Das fertige Bild hochladen und den Bearbeitungs-Prompt unten eingeben. Wichtig ist der erste Satz (*„Keep everything exactly the same …“*), damit Pose, Ausschnitt und Licht gleich bleiben. Danach wieder freistellen.
+
+| Nr. | Vorher (schon da) | Nachher (neu) | Moment im Skript |
+|---|---|---|---|
+| H1-B | Dame liest auf dem E-Reader | Bildschirm leer, sie ist fassungslos | „…verschwand das Buch von allen Geräten" |
+| H2-B | Dame lässt den Schlüssel baumeln | Sie drückt den Knopf, nichts passiert, sie ist genervt. Am Schlüssel hängt jetzt ein Münzschlitz | „Sitzheizung im Abo" |
+| H3-B | Bäuerin prüft den Schraubendreher | Schraubendreher ist mit Kette und Vorhängeschloss gesichert | „nur bei Vertragshändlern" |
+| H4-B | Mönch prüft die Patrone | Patrone fällt ihm aus den Fingern, ungläubiger Blick | „Patronen von Fremdherstellern abgewiesen" |
+| H6-B | Dame hält das Preisschild | Preisschild ist durchgerissen | „Verkaufen? Nicht ohne Erlaubnis" |
+| H7-A | *(neu: vorher)* USB-Stick sauber, sie lächelt | → H7 mit rotem Schmelzen (schon da) | „…kannst du nicht vererben" |
+| H8-A | *(neu: vorher)* Controller sauber, Junge strahlt | → H8 traurig mit Rot (schon da) | „Spiel abgeschaltet" |
+
+Bei H7 und H8 ist es umgekehrt: Das Bild mit Rot hast du schon, es fehlt das saubere **Vorher**. Der Übergang zeigt dann, wie das Rot über den Gegenstand läuft.
+
+H5 (Smartphone) braucht kein zweites Bild: Der Bildschirm ist schwarz, dort setze ich im Schnitt ein (z. B. das Mühlrad zur Bannmühle).
+
+**H1-B – E-Reader leer**
+```
+Edit this image. Keep everything exactly the same: the same woman, same pose, same framing, same lighting, same painting style, same transparent background. Change only this: the screen of the e-reader is now completely blank and empty, and her expression changes to quiet disbelief, eyebrows slightly raised, lips parted.
+```
+
+**H2-B – Schlüssel mit Münzschlitz**
+```
+Edit this image. Keep everything exactly the same: the same woman, same pose, same framing, same lighting, same painting style, same transparent background. Change only this: her thumb presses the button on the car key, and her smug smile turns into an annoyed, unimpressed look at the key. A small old-fashioned brass coin slot, like on a vintage parking meter, now hangs from the key ring, as a crisp photorealistic photo cutout with a thin white paper-cut edge, clearly not painted.
+```
+
+**H3-B – Schraubendreher angekettet**
+```
+Edit this image. Keep everything exactly the same: the same woman, same pose, same framing, same lighting, same painting style, same transparent background. Change only this: a short steel chain is now wrapped around the screwdriver and locked with a small steel padlock, both as crisp photorealistic photo cutouts with a thin white paper-cut edge, clearly not painted. Her frown becomes deeper and more irritated.
+```
+
+**H4-B – Patrone fällt**
+```
+Edit this image. Keep everything exactly the same: the same monk, same pose, same framing, same lighting, same painting style, same transparent background. Change only this: his fingers have just opened and the ink cartridge is falling, a little below his hand, slightly tilted. His expression changes to open-mouthed disbelief.
+```
+
+**H6-B – Preisschild zerrissen**
+```
+Edit this image. Keep everything exactly the same: the same woman, same pose, same framing, same lighting, same painting style, same transparent background. Change only this: the paper price tag is now torn in two halves, one half still on the string between her fingers, the other half falling. Her skeptical look becomes cool and disdainful.
+```
+
+**H7-A – USB-Stick sauber (vorher)**
+```
+Edit this image. Keep everything exactly the same: the same woman, same pose, same framing, same lighting, same painting style, same transparent background. Change only this: remove all red paint completely, the USB stick is clean, and she looks at it with a soft, fond smile.
+```
+
+**H8-A – Controller sauber (vorher)**
+```
+Edit this image. Keep everything exactly the same: the same boy, same pose, same framing, same lighting, same painting style, same transparent background. Change only this: remove all red paint completely, the controller is clean, and the boy is happy and absorbed in playing, with a bright excited smile.
+```
+
+### Gegenstände, die plötzlich auftauchen (Sticker)
+
+Kleine Fotoobjekte, die ich im Schnitt „einklebe" (mit kurzem Überschwinger), wenn das Skript eine neue Wendung bringt. Einzeln erzeugen, freigestellt.
+
+| Nr. | Gegenstand | Wo |
+|---|---|---|
+| G1 | Münzschlitz (alte Parkuhr) | Abo-Momente: BMW, Mercedes, „benutzen nur gegen Gebühr" |
+| G2 | Vorhängeschloss mit Kette | Reparieren, Kopierschutz, „Der Staat bewacht das Schloss" |
+| G3 | Lehensurkunde (Schriftrolle mit Wachssiegel) | Lizenz = Lehen |
+| G4 | Sanduhr aus Messing | Abo läuft ab, Spiel wird abgeschaltet |
+| G5 | Kassenbon, lang und eingerollt | „über 700 Euro im Jahr" |
+| G6 | Alter eiserner Schlüssel | Schluss: „Eigentum ist die Freiheit, Nein zu sagen" |
+
+**Grund-Prompt (Gegenstand austauschen):**
+```
+A crisp photorealistic studio product photograph of [GEGENSTAND], seen slightly from the front, soft studio light, subtle realistic shadow, cut out with a thin white paper-cut edge like a collage sticker. Isolated on a plain pure white background, no text, no letters, no numbers, no logos.
+```
+Einsetzen: G1 *an old-fashioned brass coin slot from a vintage parking meter* · G2 *a small steel padlock with a short steel chain* · G3 *a rolled parchment scroll tied with a cord and a red wax seal* · G4 *a small antique brass hourglass with sand running* · G5 *a long curled white paper till receipt (blank, no print)* · G6 *an antique wrought-iron key*
