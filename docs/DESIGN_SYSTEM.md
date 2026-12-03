@@ -1,0 +1,58 @@
+# Behind the Systems – Designsystem (Arbeitsstand)
+
+Grundlage: Briefing des Nutzers (mit ChatGPT erarbeitet, 2026-12-03) + Referenzbilder in
+`references/stil-behind-the-systems/`. Leitsatz: **The artwork is the canvas. The animated paint is the commentary.**
+
+## Stil
+Minimalist Animated Appropriation Art: freigestellte klassische Kunst (Ölporträts, Büsten,
+Kupferstiche, Schiffe, Karten, Münzen) auf viel weißem Raum, kommentiert durch animierte rote
+Übermalung; Swiss/Editorial-Typografie. Keine generischen KI-Szenen, keine Stock-Optik.
+
+## Farben
+| Name | Hex | Rolle |
+|---|---|---|
+| Canvas White | #FAFAF8 | Hintergrund |
+| Pure White | #FFFFFF | minimalistische Szenen |
+| Signature Red | #C51B15 | Übermalung, Markierung, Aussage |
+| Deep Black | #171717 | Typo, Kontrast, Drama |
+| Warm Stone | #C7B79E | historische Texturen |
+| Antique Gold | #B99A51 | dezente Akzente |
+Verteilung grob: 70 % Weiß, 15 % Schwarz, 10 % Papier/Gemälde, 5 % Rot.
+
+## Ebenen pro Szene
+01 Canvas · 02 Graphic Shapes · 03 Hero Artwork · 04 Supporting Assets · 05 Animated Paint ·
+06 Typography & Data · 07 Atmosphäre (Korn, Schatten). Alles einzeln animierbar.
+
+## Szenentypen
+A Hero Artwork · B Asymmetric Editorial · C Museum Gallery · D Contemporary Remix ·
+E Historical Comparison · F Kinetic Typography · G System Diagram · H Artwork Deconstruction ·
+I Dark Dramatic · J Continuous Canvas.
+
+## Rot als Erzähler
+Durchstreichen = Kritik/Widerspruch · Einkreisen = Fokus · Unterstreichen = Kernaussage ·
+Schreiben = Zahlen/Fakten · Verbinden = Zusammenhänge · Übermalen = Enthüllung/Übergang.
+Textur muss beim Zeichnen erhalten bleiben (Pinseltextur + animierte Maske), keine glatten Vektorlinien.
+
+## Typografie
+Bodoni Moda (Editorial: Jahreszahlen, Kapitel) · Inter (Information) · Pinsel-/Marker-Handschrift,
+Strich für Strich gezeichnet.
+
+## Übergänge
+Paint Wipe · Match Cut · Gallery Zoom · Paper Cut · Continuous Canvas · Ink Reveal · Object Split ·
+Typography Transition (Zahl als Maske).
+
+## Assets
+Modular, freigestellt (PNG/WebP transparent oder auf reinem Weiß). Nie ganze Szenen generieren,
+nie Text/Zahlen/Markierungen ins Bild brennen. Bevorzugt gemeinfreie Originale; KI ergänzt.
+Master-Prompt-Basis (Englisch):
+`High-end contemporary appropriation art, authentic classical oil painting aesthetic, isolated artwork cutout, visible traditional brushwork, subtle canvas texture, museum-quality, strong silhouette, restrained antique colors, clean plain white background, generous negative space, no typography, no text, no scenery behind the subject.`
+
+## Anmerkungen (Claude)
+* Kupferstiche/Radierungen auf weißem Papier sind die idealen Freisteller (sauber trennbar,
+  einheitlich) – sie sollten neben Ölporträts die Hauptquelle sein.
+* Übernutzte Motive meiden (David, Marc-Aurel-Büste, Denker, Mona Lisa): der „roter Balken über
+  den Augen"-Look ist auf Postern verbreitet; Eigenständigkeit kommt aus Bewegung, Wirtschaftsinhalt
+  und eher unbekannten Werken.
+* Augen-Durchstreichen nur bei historischen Personen/anonymen Figuren, nie bei lebenden Personen.
+* Technik: Umstieg auf Remotion (React/SVG) für Typografie, SVG-Pfade und Masken geplant;
+  der bestehende Python-Renderer bleibt für Analyse/Altprojekt.

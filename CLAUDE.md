@@ -3,9 +3,12 @@
 Sprache mit dem Nutzer: Deutsch.
 
 ## Neue Richtung (2026-12-03)
-Wirtschaftskanal mit Ölgemälde-Bühne in Ebenen, lange Videos + Shorts, Nutzer generiert
-Bilder selbst und schickt die Stimme als MP3: siehe `docs/KANAL_KONZEPT.md`.
-Pilotthema wird aus der Themenliste des Nutzers dort gewählt (12 Titel).
+Kanal „Behind the Systems": Wirtschaft/Macht/Technik, lange Videos + Shorts, Stil
+„Minimalist Animated Appropriation Art" (klassische Kunst freigestellt auf Weiß + animierte
+rote Übermalung): **`docs/DESIGN_SYSTEM.md`** (verbindlich), Referenzen in
+`references/stil-behind-the-systems/`. Verlauf/Themen: `docs/KANAL_KONZEPT.md`.
+Pilotthema-Kandidat: Tank & Rast (Autobahn-Monopol). Nutzer generiert Bilder selbst, Stimme als MP3.
+Stilentwürfe/Tests: `projects/stil-entwuerfe/`.
 
 ## Ziel (bisheriges Projekt)
 Wiederverwendbares Produktionssystem für YouTube Shorts im Stil von
