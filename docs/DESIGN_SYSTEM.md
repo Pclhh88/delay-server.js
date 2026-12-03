@@ -32,6 +32,9 @@ I Dark Dramatic · J Continuous Canvas.
 Durchstreichen = Kritik/Widerspruch · Einkreisen = Fokus · Unterstreichen = Kernaussage ·
 Schreiben = Zahlen/Fakten · Verbinden = Zusammenhänge · Übermalen = Enthüllung/Übergang.
 Textur muss beim Zeichnen erhalten bleiben (Pinseltextur + animierte Maske), keine glatten Vektorlinien.
+**Rot in KI-Bildern trocken, nie flüssig:** In generierten Bildern nur klare, matte Pinselstriche (Ring, Unterstrich, Pfeil, Hieb).
+Keine Tropfen, Spritzer oder glänzende Läufer, sonst wirkt es wie Blut bzw. Tatort (Nutzer-Feedback 2026-12-03).
+Das animierte Rot im Schnitt (inkl. Tropfen/Spritzer) ist davon nicht betroffen.
 
 ## Typografie
 Bodoni Moda (Editorial: Jahreszahlen, Kapitel) · Inter (Information) · Pinsel-/Marker-Handschrift,
