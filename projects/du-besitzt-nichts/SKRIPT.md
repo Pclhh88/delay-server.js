@@ -1,255 +1,217 @@
-# „Du besitzt nichts" – Sprechertext v1
+# „Du besitzt nichts" – Sprechertext v2
 
-Kanal: Behind the Systems · Länge ca. 11–12 Min. (≈ 1.650 Wörter bei ruhigem Tempo)
-Stand: 2026-12-03 · Fakten recherchiert, Quellen am Ende.
+Kanal: Behind the Systems · Länge ca. 11–12 Min. · Stand: 2026-12-03
 
-**Leseanleitung:**
-* Normaler Text wird gesprochen.
-* `[BILD: …]` sind Regieanweisungen, die nicht gesprochen werden.
-* `„…"` in Rot bedeutet: Die rote Farbe schreibt das ins Bild. Pro Szene gibt es höchstens eine solche Annotation.
-* `/` steht für eine kurze Pause, `//` für eine lange Pause.
+**Änderung gegenüber v1:**
+* Es gibt keinen Geschichtsblock mehr.
+* Jedes Kapitel folgt dem Muster **Heute → Damals → Heute**. Die Gegenwart steht immer am Anfang und am Ende, die Geschichte liefert nur den Namen für den Trick.
+* Die Bauernbefreiung steht jetzt am Schluss, als Antwort auf die Frage „Wie kommt man da wieder raus?".
 
-**Roter Faden des Videos:** Eigentum ist mehr als Benutzen. Wer etwas wirklich besitzt, hat **fünf Rechte**:
-1. **benutzen**
-2. **reparieren**
-3. **verkaufen**
-4. **verleihen**
-5. **vererben**
+**Roter Faden:** Wer etwas besitzt, darf es **benutzen, reparieren, verkaufen und vererben**. Jedes Kapitel nimmt eines dieser Rechte und zeigt, wie es heute verschwindet. Die Kapitelüberschriften erscheinen als Bodoni-Wort im Bild und werden der Reihe nach rot durchgestrichen.
 
-Der mittelalterliche Bauer hatte nur das erste. Kapitel für Kapitel verlieren wir heute die anderen vier wieder, und für jedes einzelne gab es im Mittelalter schon eine Abgabe mit eigenem Namen.
+**Format:**
+* Zeilen in `[…]` sind Bildanweisungen.
+* Überschriften mit `##` sind Kapitelnamen.
+* Alles andere ist Sprechertext, mit ausgeschriebenen Zahlen für ElevenLabs.
+* Der reine Sprechtext steht in `SPRECHERTEXT_ELEVENLABS.txt` und wird aus dieser Datei erzeugt.
 
 ---
 
 ## 0:00 – Cold Open
 
-[BILD: Der Gelehrte liest. Langsame Kamerafahrt.]
+[BILD: Der Gelehrte liest. Rot schreibt „17.07.2009". Farbe übermalt das Buch, ein E-Reader wird eingeklebt, „1984" wird rot gestrichen.]
 
-Am 17. Juli 2009 passiert auf Hunderttausenden Lesegeräten / etwas Seltsames.
+Am siebzehnten Juli zweitausendneun passiert auf Hunderttausenden Lesegeräten etwas Seltsames.
 
-[BILD: rot „17.07.2009"]
+Menschen schlagen ihr Buch auf, und es ist weg. Nicht verlegt. Nicht vom Nutzer gelöscht. Amazon hat es zurückgeholt. Aus der Ferne, über Nacht.
 
-Menschen schlagen ihr Buch auf, und es ist weg. / Nicht verlegt, nicht gelöscht vom Nutzer. Amazon hat es zurückgeholt, aus der Ferne, über Nacht.
+Der Grund war ein Rechteproblem. Ein Verlag hatte die E-Books verkauft, ohne die Rechte dafür zu haben. Amazon hat das Geld erstattet. Aber welches Buch war es?
 
-[BILD: Rote Farbe übermalt das Buch, und ein E-Reader wird in seine Hände geklebt. Auf dem Display steht „1984".]
+„Neunzehnhundertvierundachtzig“ von George Orwell.
 
-Der Grund war ein Rechteproblem. Ein Verlag hatte die E-Books verkauft, ohne die Rechte dafür zu haben. Amazon hat das Geld erstattet. / Aber welches Buch war es?
+Ausgerechnet.
 
-„1984" von George Orwell. // Ausgerechnet.
+Ein Schüler in Michigan verlor dabei nicht nur das Buch, sondern auch seine Notizen für den Unterricht. Er klagte. Amazon zahlte hundertfünfzigtausend Dollar und versprach, so etwas nicht wieder zu tun.
 
-[BILD: Das Display wird rot durchgestrichen.]
+Aber die eigentliche Frage blieb. Wenn jemand dir etwas wegnehmen kann, das du gekauft hast … hast du es dann überhaupt gekauft?
 
-Ein Schüler in Michigan verlor dabei nicht nur das Buch, sondern auch seine Notizen für den Unterricht. Er klagte. Amazon zahlte 150.000 Dollar und versprach, so etwas nicht wieder zu tun.
+## 0:50 – Das Versprechen des Videos
 
-Aber die eigentliche Frage blieb: / Wenn jemand dir etwas wegnehmen kann, das du gekauft hast, / hast du es dann überhaupt gekauft?
+[BILD: Weiße Fläche. In Bodoni erscheinen untereinander: benutzen · reparieren · verkaufen · vererben.]
 
-[BILD: Ink Reveal ins Mittelalter]
+Was heißt es eigentlich, etwas zu besitzen? Wenn dir etwas wirklich gehört, darfst du vier Dinge damit tun. Du darfst es benutzen. Du darfst es reparieren. Du darfst es verkaufen. Und du darfst es vererben.
 
-Die ehrliche Antwort ist: nein. Du hast es geliehen. / Und dieses System ist nicht neu. Es ist über tausend Jahre alt. Es hatte nur einen anderen Namen.
+In den nächsten Minuten schauen wir uns an, wie dir gerade jedes dieser vier Rechte abhandenkommt. Leise, in kleinen Beträgen, meistens im Kleingedruckten.
+
+[BILD: Der Grundherr erscheint rechts neben der Wortliste.]
+
+Und das Verrückte ist: Für jeden einzelnen dieser Tricks gab es schon im Mittelalter einen Namen. Denn das alles ist schon einmal passiert.
 
 [BILD: Titel „Du besitzt nichts."]
 
----
+## 1:30 – Was Amazon dir eigentlich verkauft
 
-## 1:00 – Kapitel 1: Geliehen
+[BILD: Der E-Reader. Rot unterstreicht im Kleingedruckten das Wort „Lizenz".]
 
-[BILD: Der Bauer läuft mit dem Kornsack zum Grundherrn.]
+Fangen wir mit dem Kindle an. Wenn du dort auf „Kaufen“ drückst, kaufst du rechtlich gesehen kein Buch. Du bekommst eine Lizenz: ein Nutzungsrecht, das an dein Konto gebunden ist und an die Bedingungen von Amazon.
 
-Stell dir einen Bauern im Mittelalter vor. Er bestellt ein Feld, er wohnt in einem Haus, er hält Vieh. / Aber nichts davon gehört ihm.
+[BILD: Ink Reveal. Der Bauer mit dem Sack, der Grundherr.]
 
-Das Land gehört einem Grundherrn, einem Adligen, einem Kloster oder einem Bischof. Der Bauer darf es nutzen. Ein Leben lang, oft sogar über Generationen. Aber er besitzt es nicht.
-
-Für dieses Verhältnis gab es ein Wort, das wir bis heute benutzen: / das **Lehen**.
+Im Mittelalter gab es genau dafür ein Wort. Ein Bauer bestellte ein Feld und wohnte in einem Haus, oft über Generationen. Aber das Land gehörte einem Grundherrn. Der Bauer durfte es nutzen, mehr nicht. Und dieses Nutzungsrecht hieß: Lehen.
 
 [BILD: rot „Lehen ← leihen"]
 
-Lehen kommt von **leihen**. Ursprünglich bedeutete es schlicht: etwas Geliehenes. Dasselbe Wort steckt in „Darlehen".
+Lehen kommt von leihen. Dasselbe Wort steckt in „Darlehen“.
 
-Und für das Leihen bezahlte man. Nicht einmal, sondern immer wieder.
+[BILD: Match Cut zurück auf den E-Reader.]
 
-Da war zuerst **der Zehnt**: ungefähr ein Zehntel der Ernte, für die Kirche oder den Grundherrn. Es gab den großen Zehnt auf Getreide und den kleinen auf Gemüse und Vieh. Ungefähr ein Zehntel, denn je nach Region lag die Abgabe darüber oder darunter.
+Was Amazon dir verkauft, ist also im Grunde ein Lehen. Und wer ein Lehen hat, der zahlt. Nicht einmal, sondern immer wieder. Schauen wir uns an, wofür.
 
-[BILD: roter Kreis um den Kornsack, „1/10"]
+## 2:30 – Recht eins: Benutzen
 
-Dazu kam der Grundzins. In manchen Regionen wurde er auf ein Drittel einer durchschnittlichen Ernte festgesetzt, egal wie die Ernte tatsächlich ausfiel. Dazu kamen Frondienste: Tage, an denen der Bauer nicht auf seinem eigenen Feld arbeitete, sondern auf dem des Herrn.
+[BILD: Wort „benutzen". Ein Auto als Produktfoto, rot „17 €/Monat".]
 
-Das klingt nach fernem Mittelalter. / Aber schau dir an, *wofür* sonst noch bezahlt wurde. Das ist der spannende Teil.
+BMW bot ab zweitausendzweiundzwanzig in mehreren Ländern die Sitzheizung im Abo an. In Deutschland für siebzehn Euro im Monat. Die Heizdrähte waren schon im Sitz eingebaut. Man bezahlte nur dafür, dass sie warm werden durften.
 
----
+Mercedes verkauft in den USA für seine Elektroautos mehr Leistung per Software. Etwa zwanzig Prozent mehr. Angekündigt war das zunächst für zwölfhundert Dollar im Jahr. Der Motor kann es längst. Aber nur gegen Gebühr.
 
-## 2:30 – Kapitel 2: Die vier verlorenen Rechte
+Du bezahlst also immer wieder dafür, etwas zu benutzen, das schon längst in deinem Besitz steht.
 
-[BILD: weiße Fläche, fünf Wörter in Bodoni untereinander: benutzen · reparieren · verkaufen · verleihen · vererben. Rot hakt „benutzen" ab und streicht die anderen vier nacheinander durch.]
+[BILD: Pinselstrich-Wipe ins Mittelalter. Roter Kreis um den Kornsack, „1/10".]
 
-Wer etwas wirklich besitzt, darf damit fünf Dinge tun: es benutzen, es reparieren oder verändern, es verkaufen, es verleihen und es vererben.
+Der mittelalterliche Bauer kannte das. Er zahlte den Zehnt: ungefähr ein Zehntel der Ernte, an die Kirche oder den Grundherrn, je nach Region auch mehr oder weniger. Dazu kam der Grundzins. In manchen Regionen wurde er auf ein Drittel einer durchschnittlichen Ernte festgesetzt, egal, wie die Ernte tatsächlich ausfiel. Und das jedes Jahr, für dasselbe Feld.
 
-Der Bauer durfte benutzen. / Für fast alles andere gab es eine Abgabe, und jede hatte einen eigenen Namen.
+[BILD: Match Cut Kornsack → Smartphone, „1/10" wird zu „62 €/Monat".]
 
-**Vererben.** Starb der Bauer, holte sich der Herr den **Todfall**. Oft war das das **Besthaupt**, also das beste Stück Vieh im Stall. Manchmal kam noch das beste Gewand dazu.
+Und heute? Deutsche Haushalte zahlen laut einer Studie inzwischen im Schnitt zweiundsechzig Euro im Monat für digitale Abos. Fast jeder fünfte Haushalt zahlt mehr als hundert Euro. Das sind über siebenhundert Euro im Jahr. Für Dinge, die dir am Ende alle nicht gehören.
 
-[BILD: rot „Besthaupt"]
+BMW hat die Sitzheizung nach Protesten im Herbst zweitausenddreiundzwanzig übrigens wieder zurückgenommen. Die Idee aber nicht. Bezahlfunktionen per Software gibt es weiter, nur eben bei Assistenzsystemen statt bei der Heizung.
 
-**Verkaufen oder übergeben.** Wechselte ein Hof den Inhaber, war eine Gebühr fällig. Sie hieß **Ehrschatz**, Handlohn oder lateinisch Laudemium. Ein Vertrag aus Oberschwaben von 1502 nennt fünf Prozent des Schätzwerts beim Verlassen des Hofs und zehn Prozent beim Antritt.
+## 4:15 – Recht zwei: Reparieren
 
-**Und selbst beim Benutzen** gab es Vorschriften, *wo*. Das war der **Bann**. Wer Korn hatte, durfte es nicht irgendwo mahlen, sondern nur in der Mühle des Herrn: der Bannmühle. Mahlzwang. Und die Mühle nahm ihren Anteil.
+[BILD: Wort „reparieren". Ein Traktor als Produktfoto oder Archivfilm im Pinselstrich.]
+
+Zweites Recht: reparieren. Also selbst entscheiden, wer an deinen Sachen schraubt und wo du Ersatz kaufst.
+
+Der Landmaschinenhersteller John Deere wurde zweitausendfünfundzwanzig von der US-Wettbewerbsbehörde verklagt. Der Vorwurf: Landwirte konnten wichtige Reparaturen an ihren eigenen Traktoren praktisch nur bei Vertragshändlern machen lassen.
+
+HP-Drucker haben über Firmware-Updates Patronen von Fremdherstellern abgewiesen. Und auf dem Smartphone läuft fast jeder Kauf in einer App über den Store des Herstellers. Lange war es üblich, dass dabei bis zu dreißig Prozent beim Store landen.
 
 [BILD: Pinselstrich-Video Mühlrad, daneben der Bauer. Rote Linien laufen von jedem Hof zu einer einzigen Mühle.]
 
-Merk dir diese drei Wörter: **Todfall**, **Ehrschatz** und **Bannmühle**. / Wir werden alle drei gleich wiedersehen, in moderner Form.
+Im Mittelalter hieß das: Bann. Wer Korn hatte, durfte es nicht irgendwo mahlen, sondern nur in der Mühle des Herrn, der Bannmühle. Mahlzwang. Und die Mühle nahm ihren Anteil. Andere Mühlen durften im Bezirk gar nicht erst betrieben werden.
 
----
+[BILD: Die roten Linien laufen jetzt von Smartphones zu einem einzigen Store-Symbol.]
 
-## 3:45 – Kapitel 3: Das kurze Zeitalter des Eigentums
+Ein App-Store funktioniert genauso. Es gibt eine Mühle, und alle Wege führen hinein. Und bei John Deere ist es sogar wörtlich: Bauern, die ihre Mühle nicht wählen dürfen. Man kann sich das nicht ausdenken.
 
-[BILD: Pinselstrich-Video, Werbefilm 50er/60er (Prelinger-Material). Daneben die Maler-Figur, die den Strich zieht.]
+## 5:45 – Recht drei: Verkaufen
 
-Dieses System endete nicht mit einer Revolution an einem einzigen Tag. Es wurde abbezahlt.
+[BILD: Wort „verkaufen". Fitnessrad als Produktfoto, rot „95 $".]
 
-In Preußen hob das **Oktoberedikt von 1807** die Erbuntertänigkeit auf. Die Bauern waren persönlich frei. / Ihr Land aber noch lange nicht.
+Drittes Recht: verkaufen. Wer zweitausendvierundzwanzig in den USA ein gebrauchtes Peloton-Fitnessrad gekauft hat, musste vor dem ersten Training fünfundneunzig Dollar Aktivierungsgebühr zahlen. Für ein Gerät, das schon jemand bezahlt hatte.
 
-Damit ein Bauer das Land bekam, das er bewirtschaftete, musste er den Herrn entschädigen. Nach dem Regulierungsedikt von 1811 geschah das oft mit Land: Ein Drittel bis die Hälfte seiner Fläche ging an den Gutsherrn.
+[BILD: Der Bauer übergibt einem anderen Bauern einen Schlüssel, der Grundherr hält die Hand dazwischen auf.]
 
-[BILD: rot „⅓ – ½"]
+Auch das ist alt. Wechselte im Mittelalter ein Hof den Inhaber, war eine Gebühr an den Herrn fällig. Sie hieß Ehrschatz oder Handlohn. Ein Vertrag aus Oberschwaben von fünfzehnhundertzwei nennt fünf Prozent des Schätzwerts beim Verlassen des Hofs, und zehn Prozent beim Antritt.
 
-Und 1850 kam das Gesetz zur Ablösung der Reallasten. Die alten Abgaben wurden in eine Geldsumme umgerechnet, etwa das 18- bis 20-Fache der jährlichen Last. Wer das nicht auf einmal zahlen konnte, zahlte in Raten an eine staatliche **Rentenbank**. Teils bis ins späte 19. Jahrhundert.
+[BILD: rot „Ehrschatz, 2024"]
 
-// Die Bauern haben ihre Freiheit also in Raten bezahlt.
+Peloton hat also den Ehrschatz wiederentdeckt.
 
-Aber danach begann etwas historisch Neues: Ganz normale Menschen besaßen Dinge. Ein Haus, ein Auto, einen Plattenschrank, ein Bücherregal. Und „kaufen" bedeutete etwas ganz Einfaches: / Es gehört dir. Du kannst es reparieren, verkaufen, verleihen, vererben. Und niemand kann es zurückholen.
+[BILD: Zurück zum E-Reader, rot „EuGH, 19.12.2019".]
 
-[BILD: Das Werbefilm-Video friert ein, und rote Farbe läuft von oben hinein.]
+Und bei digitalen Dingen ist Weiterverkaufen oft gar nicht erst erlaubt. Der Europäische Gerichtshof hat im Dezember zweitausendneunzehn entschieden: Ein gebrauchtes E-Book darf ohne Erlaubnis des Rechteinhabers nicht weiterverkauft werden. Ein gebrauchtes Buch kannst du auf jedem Flohmarkt verkaufen. Ein gebrauchtes E-Book nicht.
 
-Im Rückblick waren das vielleicht nur ein paar Generationen.
+## 7:00 – Recht vier: Vererben
 
----
+[BILD: Wort „vererben". Bücherregal neben E-Reader.]
 
-## 5:00 – Kapitel 4: Die Rückkehr
+Viertes Recht: vererben. Dein Bücherregal kannst du deinen Kindern hinterlassen. Deine Kindle-Bibliothek in aller Regel nicht, denn die Lizenz ist an dein Konto gebunden. Und seit Februar zweitausendfünfundzwanzig kann man gekaufte Kindle-Bücher nicht einmal mehr über die Webseite herunterladen und per USB sichern. Amazon hat die Funktion abgeschaltet.
 
-[BILD: Der Grundherr, dem eine moderne Schlüsselkarte umgehängt wird. Rote Annotationen.]
+[BILD: Der Grundherr, im Stall ein Rind mit rotem Kreis.]
 
-Kommen wir zurück zu den drei Wörtern.
+Im Mittelalter hieß das: Todfall. Starb der Bauer, holte sich der Herr seinen Anteil am Nachlass. Oft war das das Besthaupt, also das beste Stück Vieh im Stall.
 
-**Erstens: der Todfall, also das Vererben.** Digitale Bücher, Filme und Spiele werden in aller Regel nicht verkauft, sondern lizenziert. Die Nutzungsbedingungen der großen Plattformen erlauben normalerweise nicht, diese Lizenz weiterzugeben.
+[BILD: Spieluhr-Ballerina, sie wird langsamer und bleibt stehen.]
 
-Und Weiterverkaufen? Hier hat der Europäische Gerichtshof 2019 entschieden: Ein „gebrauchtes" E-Book darf ohne Erlaubnis des Rechteinhabers nicht weiterverkauft werden.
+Aber heute geht es sogar noch weiter. Der Grundherr nahm sich etwas, wenn du gestorben bist. Heute kann es passieren, während du lebst.
 
-[BILD: rot „EuGH, 19.12.2019"]
+Spotify hat im Dezember zweitausendvierundzwanzig sein Autogerät „Car Thing“ komplett abgeschaltet. Das Gerät war gekauft. Es funktionierte. Und danach nicht mehr.
 
-Bei Software sieht das anders aus. Seit 2012 dürfen gebrauchte Softwarelizenzen unter Bedingungen weiterverkauft werden. Bei Büchern, Musik und Filmen gilt diese Freiheit aber nicht. Dein Bücherregal kannst du deinen Kindern vererben. / Deine Kindle-Bibliothek in aller Regel nicht.
+Und dann ist da „The Crew“, ein Rennspiel von Ubisoft. Im März zweitausendvierundzwanzig wurden die Server abgeschaltet. Kurz danach verschwand das Spiel bei vielen Käufern aus der Bibliothek. Die Lizenz wurde entzogen.
 
-Und seit Februar 2025 kann man gekaufte Kindle-Bücher nicht einmal mehr über die Webseite herunterladen und per USB sichern. Amazon hat die Funktion abgeschaltet.
+[BILD: rot zurück zum Anfang: „17.07.2009".]
 
-**Zweitens: der Ehrschatz, die Gebühr beim Besitzerwechsel.** Wer 2024 in den USA ein gebrauchtes Peloton-Fitnessrad gekauft hat, musste vor dem ersten Training **95 Dollar „Aktivierungsgebühr"** zahlen. Für ein Gerät, das schon jemand bezahlt hatte.
+Genau wie neunzehnhundertvierundachtzig auf dem Kindle. Nur dass es diesmal nicht einzelne Bücher sind, sondern ganze Produkte.
 
-[BILD: rot „95 $"]
+## 8:30 – Warum Firmen das lieben
 
-Ehrschatz, 2024.
+[BILD: Kinetic Typography auf Weiß. Eine einzelne Zahl gegen eine wachsende Strichliste.]
 
-**Drittens: die Bannmühle.** Wo du mahlen, also reparieren, nachfüllen oder einkaufen darfst, bestimmt der Herr.
+Warum machen Unternehmen das? Nicht aus Bosheit. Sondern aus Mathematik.
 
-Der Landmaschinenhersteller John Deere wurde 2025 von der US-Wettbewerbsbehörde verklagt, weil Landwirte wichtige Reparaturen an ihren eigenen Traktoren praktisch nur bei Vertragshändlern machen lassen konnten. / Landwirte. Mit Traktoren. Ein Bauer, der seine Mühle nicht wählen darf. Man kann sich das nicht ausdenken.
+Ein einmaliger Verkauf ist ein Ereignis. Ein Abo ist ein Strom. Und Börsen und Investoren lieben Ströme, weil man sie vorhersagen kann. Softwarefirmen mit Abo-Umsätzen wurden zeitweise mit etwa dem Doppelten ihres Umsatzes bewertet wie klassische Softwarefirmen mit Einmalverkäufen. Wer vom Verkäufer zum Vermieter wird, ist an der Börse plötzlich mehr wert. Mit denselben Kunden. Und demselben Produkt.
 
-HP-Drucker haben über Firmware-Updates Patronen von Fremdherstellern abgewiesen. Und mittlerweile bietet HP in den USA Drucker im Abo an, bei denen der Drucker dir gar nicht mehr gehört.
+Adobe hat zweitausenddreizehn vorgemacht, wie das geht: Photoshop und Co. gab es ab da nur noch im Abo. Später verklagten US-Behörden Adobe wegen versteckter Kündigungsgebühren. Adobe weist die Vorwürfe zurück, hat sich aber auf einen Vergleich über insgesamt hundertfünfzig Millionen Dollar eingelassen.
 
-Und auf dem Smartphone geht fast jeder Kauf in einer App über den Store des Herstellers. Lange war es üblich, dass dabei bis zu 30 Prozent beim Store landen. / Eine Mühle für das digitale Zeitalter.
+[BILD: Kurz der Grundherr, rot „planbar".]
 
-[BILD: Match Cut Kornsack → Smartphone, „1/10" wird gestrichen und durch „30 %" ersetzt.]
+Ein Grundherr hätte das sofort verstanden. Der Zehnt war nichts anderes: eine Einnahme, die jedes Jahr wiederkommt, egal, was passiert.
 
----
+Und das Geniale am Abo ist nicht der Preis. Es ist das Vergessen. Ein Kauf ist eine Entscheidung. Ein Abo ist eine Entscheidung, die man nur einmal trifft und dann jeden Monat bezahlt.
 
-## 6:45 – Kapitel 5: Wenn der Herr das Licht ausmacht
+## 9:30 – Der faire Vergleich
 
-[BILD: Spieluhr-Ballerina oder Pinselstrich-Video, die Bewegung wird langsamer und bleibt stehen.]
+[BILD: Artwork Deconstruction: Bauer und Smartphone-Nutzer nebeneinander, rot sortiert in „gleich" und „anders".]
 
-Und dann gibt es Fälle, in denen nicht nur eine Gebühr kommt. Das Ding funktioniert einfach nicht mehr.
+Ist das also wirklich Feudalismus? Hier muss man ehrlich sein.
 
-BMW bot ab 2022 in mehreren Ländern die Sitzheizung im Abo an, in Deutschland für **17 Euro im Monat**. Die Heizdrähte waren schon im Sitz eingebaut. Man bezahlte nur dafür, dass sie warm werden durften.
+Der griechische Ökonom Yanis Varoufakis sagt in seinem Buch von zweitausenddreiundzwanzig: Ja. Er nennt es Technofeudalismus. Plattformen wie Amazon oder Apple würden keine Gewinne mehr im klassischen Sinn machen, sondern Renten kassieren. Eine Abgabe für den Zugang zu ihrem Land. Nur dass dieses Land jetzt eine Cloud ist.
 
-[BILD: rot „17 €/Monat"]
+Viele Ökonomen halten das für übertrieben. Mieten und Gebühren gab es im Kapitalismus schon immer. Und vor allem: Du bist kein Leibeigener. Du kannst kündigen. Du kannst wechseln. Und ein Abo kann ein richtig guter Deal sein. Für den Preis eines Albums im Jahr neunzehnhundertfünfundneunzig hörst du heute einen Monat lang fast die gesamte Musik der Welt.
 
-Nach Protesten hat BMW das im Herbst 2023 zurückgenommen. Man habe die Akzeptanz falsch eingeschätzt. / Bezahlfunktionen per Software gibt es aber weiter, nur bei Assistenzsystemen statt bei der Heizung.
+Und der Satz „You'll own nothing and be happy“? Der ist kein geheimer Plan. Er geht auf einen Zukunfts-Essay der dänischen Politikerin Ida Auken von zweitausendsechzehn zurück. Ein Gedankenexperiment, das das Weltwirtschaftsforum später verbreitet hat.
 
-Mercedes verkauft in den USA für seine Elektroautos mehr Leistung per Software: etwa 20 Prozent mehr. Angekündigt war das zunächst für **1.200 Dollar im Jahr**, inzwischen gibt es Monats-, Jahres- und Lebenszeit-Preise. Der Motor kann es längst, aber nur gegen Gebühr.
-
-Spotify hat im Dezember 2024 sein Autogerät „Car Thing" komplett abgeschaltet. Das Gerät war gekauft und funktionierte. Danach lief es nicht mehr. Immerhin gab es nach Protesten Geld zurück.
-
-Und dann ist da **„The Crew"**, ein Rennspiel von Ubisoft. Im März 2024 wurden die Server abgeschaltet. Kurz danach verschwand das Spiel bei vielen Käufern auch aus der Bibliothek, weil die Lizenz entzogen wurde.
-
-Daraus entstand eine europäische Bürgerinitiative: „Stop Destroying Videogames". Sie sammelte **1.294.188** gültige Unterschriften.
-
-[BILD: Die Zahl baut sich als rote Strichliste auf.]
-
-Die EU-Kommission hat im Juni 2026 geantwortet. Ein Gesetz, das Spiele spielbar halten muss, sei derzeit nicht verhältnismäßig. Stattdessen soll die Branche bis Ende 2026 einen freiwilligen Verhaltenskodex ausarbeiten. // Ein freiwilliger Kodex. Den schreibt also im Wesentlichen der Grundherr selbst.
-
----
-
-## 8:15 – Kapitel 6: Warum Firmen das lieben
-
-[BILD: Die Zahlen wachsen Strich für Strich, Kinetic Typography auf Weiß.]
-
-Warum machen Unternehmen das? Nicht aus Bosheit, sondern aus Mathematik.
-
-Ein einmaliger Verkauf ist ein Ereignis. Ein Abo ist ein **Strom**. Börsen und Investoren lieben Ströme, weil man sie vorhersagen kann. Softwarefirmen mit Abo-Umsätzen wurden zeitweise mit etwa dem **Doppelten** des Umsatzes bewertet wie klassische Softwarefirmen mit Einmalverkäufen. Wer vom Verkäufer zum Vermieter wird, ist an der Börse plötzlich mehr wert. Mit denselben Kunden und demselben Produkt.
-
-Adobe hat 2013 vorgemacht, wie das geht: Photoshop und Co. gab es ab da nur noch im Abo. Später verklagten US-Behörden Adobe wegen versteckter Kündigungsgebühren. Adobe weist die Vorwürfe zurück, hat sich aber auf einen Vergleich über insgesamt 150 Millionen Dollar eingelassen.
-
-Und für uns? Deutsche Haushalte zahlen laut einer Studie inzwischen im Schnitt **62 Euro im Monat** für digitale Abos. Fast jeder fünfte Haushalt zahlt mehr als 100 Euro.
-
-[BILD: rot „62 € × 12 = 744 €"]
-
-Das sind 744 Euro im Jahr, für Dinge, die dir am Ende alle nicht gehören.
-
-Das Geniale am Abo ist dabei nicht der Preis. Es ist das **Vergessen**. Ein Kauf ist eine Entscheidung. Ein Abo ist eine Entscheidung, die man nur einmal trifft und dann jeden Monat bezahlt.
-
----
-
-## 9:30 – Kapitel 7: Der faire Vergleich
-
-[BILD: Artwork Deconstruction: Bauer und Smartphone-Nutzer nebeneinander. Rot sortiert in „gleich" und „anders".]
-
-Ist das also wirklich Feudalismus? / Hier muss man ehrlich sein.
-
-Der griechische Ökonom Yanis Varoufakis sagt in seinem Buch von 2023: ja. Er nennt es **Technofeudalismus**. Plattformen wie Amazon oder Apple würden keine Gewinne mehr im klassischen Sinn machen, sondern **Renten** kassieren: eine Abgabe für den Zugang zu ihrem Land, nur dass dieses Land jetzt eine Cloud ist.
-
-Viele Ökonomen halten das für übertrieben. Mieten und Gebühren gab es im Kapitalismus schon immer. Und vor allem: **Du bist kein Leibeigener.** Du kannst kündigen. Du kannst wechseln. Und ein Abo kann ein richtig guter Deal sein. Für den Preis eines Albums im Jahr 1995 hörst du heute einen Monat lang fast die gesamte Musik der Welt.
-
-Und der Satz „You'll own nothing and be happy"? Der ist kein geheimer Plan. Er geht auf einen Zukunfts-Essay der dänischen Politikerin Ida Auken von 2016 zurück, ein Gedankenexperiment, das das Weltwirtschaftsforum später verbreitet hat. Selbst dieser Text beschreibt den Verlust von Privatsphäre ausdrücklich als Problem.
-
-Das Problem ist also nicht das Abo. // Das Problem ist ein **Kauf, der in Wahrheit Leihe ist**, und ein Verkäufer, der die Regeln ändern kann, *nachdem* du bezahlt hast.
+Das Problem ist also nicht das Abo. Das Problem ist ein Kauf, der in Wahrheit eine Leihe ist. Und ein Verkäufer, der die Regeln ändern kann, nachdem du bezahlt hast.
 
 Genau das konnte ein Grundherr auch.
 
----
+## 10:30 – Wie man da rauskommt
 
-## 10:30 – Kapitel 8: Was du tun kannst
+[BILD: Pinselstrich-Video, Werbefilm 60er. Die Maler-Figur zieht den Strich.]
 
-[BILD: Ruhige Szene. Der Bauer, diesmal ohne Sack. Rote Haken.]
+Und wie ist das Lehenssystem damals eigentlich zu Ende gegangen? Nicht durch Kündigung. Sondern durch Gesetze.
 
-Ein paar Dinge haben sich schon bewegt.
+In Preußen wurden die Bauern ab achtzehnhundertsieben persönlich frei. Ihr Land mussten sie trotzdem abbezahlen: mit einem Teil ihrer Felder, oder in Raten an staatliche Rentenbanken. Teils bis ins späte neunzehnte Jahrhundert. Aber danach begann etwas historisch Neues: Ganz normale Menschen besaßen Dinge. Und „kaufen“ hieß: Es gehört dir.
 
-In Deutschland gibt es seit dem **1. Juli 2022** den **Kündigungsbutton**. Wer online ein Abo verkauft, muss eine gut sichtbare Schaltfläche „Verträge hier kündigen" anbieten. Fehlt sie, darfst du **jederzeit fristlos** kündigen. Und Verträge, die sich nach der Mindestlaufzeit automatisch verlängern, sind seit März 2022 danach monatlich kündbar.
+[BILD: Das Video friert ein. Match Cut auf einen Bildschirm mit „Verträge hier kündigen".]
 
-In Kalifornien dürfen Händler seit 2025 bei digitalen Inhalten nicht mehr einfach „Kaufen" auf den Knopf schreiben. Sie müssen klar sagen, dass man nur eine **widerrufbare Lizenz** bekommt.
+Und auch heute sind es Gesetze, die etwas bewegen. In Deutschland gibt es seit dem ersten Juli zweitausendzweiundzwanzig den Kündigungsbutton. Wer online ein Abo verkauft, muss eine gut sichtbare Schaltfläche anbieten: „Verträge hier kündigen“. Fehlt sie, darfst du jederzeit fristlos kündigen.
 
-Und für dich selbst:
+In Kalifornien dürfen Händler seit zweitausendfünfundzwanzig bei digitalen Inhalten nicht mehr einfach „Kaufen“ auf den Knopf schreiben. Sie müssen klar sagen, dass man nur eine widerrufbare Lizenz bekommt.
 
-* Einmal im Jahr alle Abos auf einen Zettel schreiben.
-* Und bei Dingen, die dir wirklich wichtig sind, Bücher, Musik, Fotos, Werkzeug, fragen: / Kann ich das reparieren, verkaufen, verleihen, vererben?
+[BILD: Rote Strichliste baut sich auf, „1.294.188".]
 
-Wenn die Antwort viermal Nein ist, dann hast du es nicht gekauft. // Dann hast du ein Lehen.
+Und nach „The Crew“ haben fast eins Komma drei Millionen Menschen in Europa die Bürgerinitiative „Stop Destroying Videogames“ unterschrieben. Die EU-Kommission hat im Juni zweitausendsechsundzwanzig geantwortet: vorerst kein Gesetz, stattdessen soll die Branche einen freiwilligen Verhaltenskodex ausarbeiten. Ein freiwilliger Kodex. Den schreibt also im Wesentlichen der Grundherr selbst.
 
----
+## 11:30 – Schluss
 
-## 11:15 – Schluss
+[BILD: Die vier Wörter vom Anfang. Bei jeder Frage hakt Rot ab oder streicht durch.]
 
-[BILD: Gallery Zoom heraus. Bauer, Grundherr, Gelehrter, Smartphone und E-Reader stehen zusammen auf weißer Fläche. Danach die Spieluhr-Ballerina: Niemand zieht auf, sie bleibt stehen.]
+Du musst nicht auf Brüssel warten. Nimm dir das Ding, das dir am wichtigsten ist. Deine Fotos, deine Musik, dein Auto, deine Bücher. Und stell dir vier Fragen. Kann ich es benutzen, ohne immer wieder zu zahlen? Kann ich es reparieren? Kann ich es verkaufen? Kann ich es vererben?
 
-Die Bauern im 19. Jahrhundert haben teuer dafür bezahlt, dass ihnen etwas wirklich gehört. In Raten, über Jahrzehnte.
+Wenn die Antwort viermal Nein ist, dann hast du es nicht gekauft.
 
-Wir geben dieses Recht gerade zurück. Nicht auf einmal, sondern in kleinen monatlichen Beträgen. Und meistens, ohne es zu merken.
+Dann hast du ein Lehen.
 
-Also: // Wem gehört eigentlich das, was du jeden Tag benutzt?
+[BILD: Gallery Zoom heraus. Danach die Spieluhr-Ballerina: Niemand zieht auf, sie bleibt stehen.]
 
-[BILD: „BEHIND THE SYSTEMS". Teaser zum nächsten Video.]
+Die Bauern haben damals über Generationen dafür bezahlt, dass ihnen etwas wirklich gehört. Wir geben dieses Recht gerade zurück. In kleinen monatlichen Beträgen. Und meistens, ohne es zu merken.
+
+Also: Wem gehört eigentlich das, was du jeden Tag benutzt?
+
+[BILD: „BEHIND THE SYSTEMS"]
 
 ---
 
