@@ -31,6 +31,18 @@ Stand: 2026-12-03. Entscheidungen des Nutzers:
    gleiche Lichtrichtung, gleiche Farbpalette), damit alles wie aus einer Hand wirkt.
 4. Upload → Freistellen → Ebenen-Timeline → Rendern mit der MP3 des Nutzers.
 
+## Stilrichtung NEU: „Übermalte Klassik" (Nutzer-Vorschlag, in Prüfung)
+
+Altered/Defaced Classical Art + Minimalismus: Gemälde alter Meister (gemeinfrei oder
+KI im Stil), übermalt mit Spraydose, Marker, Preisschildern; dazu sehr reduzierte Flächen
+und Typografie. Pilotthema bleibt Tank & Rast (Autobahn-Monopol).
+* Passt inhaltlich: Gemälde = Macht/Reichtum, Übermalen = Entlarven („wer verdient daran").
+* Regeln (Vorschlag): Gemälde + max. 1 Signalfarbe + Schwarz/Weiß; viel leere Fläche; ein
+  Gedanke pro Bild; Übermalung animiert Strich für Strich; ausgeschnittene Figuren bewegen sich.
+* Bildquellen: gemeinfreie Gemälde (Museen mit Open Access: Rijksmuseum, Met, NGA, AIC –
+  in dieser Umgebung gesperrt, Nutzer lädt herunter) oder KI im Altmeister-Stil.
+* Miniatur-Testszene (`projects/autobahn-test/PROMPTS.md`) damit vorerst zurückgestellt.
+
 ## Stilrichtung (Stand 2026-12-03, in Klärung)
 
 Favorit des Nutzers: **Miniaturwelt / Diorama** (Referenz: KI-Diorama einer 1950er-Vorstadt,
