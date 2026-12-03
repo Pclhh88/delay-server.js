@@ -44,6 +44,27 @@ goldenes Seitenlicht, Tilt-Shift, Modellautos). Vorschläge dazu:
 * Idee: eine feste fiktive Modellstadt, die über alle Videos wiederkehrt (wiederverwendbare Assets).
 * Marken (McDonald's, IKEA): Name im Titel ok, keine Logos/Markenoptik im Bild.
 
+## Themen-Kriterium (Nutzer, 2026-12-03)
+
+Jedes Video muss einen von zwei Gedanken auslösen:
+**„Das betrifft mich"** oder **„Darüber habe ich nie nachgedacht – will ich wissen"**.
+Schwerpunkt Immobilien (gut als Miniatur darstellbar), sonst Wirtschaft mit guter Monetarisierung.
+
+| Titel | Auslöser | Miniatur-Idee |
+|---|---|---|
+| **Wohin deine Miete wirklich fließt** (Pilot-Empfehlung) | betrifft mich + nie nachgedacht | Eine Münze verlässt die Wohnung und reist durch die Modellstadt: Vermieter, Bank, Grundsteuer, Fonds, Anleger |
+| Warum sich Normalverdiener kein Haus mehr leisten können | betrifft mich | Gleiches Haus 1980 vs. heute, Gehaltsstapel vs. Preisstapel |
+| Kaufen oder mieten? Die Rechnung, die dir keiner zeigt | betrifft mich | Zwei Nachbarhäuser, zwei Leben im Zeitraffer |
+| Warum Neubauten so teuer sind | betrifft mich | Baustelle, jeder Kostenblock als Klotz, der aufs Haus gestapelt wird |
+| Was die Bank an deinem Kredit wirklich verdient | betrifft mich | Haus, an dem eine Schnur zur Bank führt, Zinsmünzen rollen |
+| Wem gehört die Wohnung, in der du lebst? | betrifft mich + nie nachgedacht | Mietshausblock, Eigentümerfähnchen: Privat, Konzern, Fonds, Kirche |
+| Wem gehört der Boden unter deinem Haus? (Erbbaurecht) | nie nachgedacht | Haus wird angehoben, darunter gehört der Boden jemand anderem |
+| Warum McDonald's ein Immobilienimperium ist | nie nachgedacht | 1950er-Landstraße, Grundstück abgesteckt |
+| Warum Innenstädte leer stehen, obwohl die Mieten hoch bleiben | nie nachgedacht | Einkaufsstraße, Lichter gehen aus, Preisschilder bleiben |
+| Wie ein Flughafen Geld verdient | nie nachgedacht | Modellflughafen |
+| Warum Tankstellen kaum am Benzin verdienen | nie nachgedacht | Tankstelle im Cutaway, Geld fließt in den Shop |
+| Wie eine Immobilienblase platzt | beides | Preisfähnchen steigen, Häuser kippen wie Dominosteine |
+
 ## Themen Runde 3 (Nutzer, für Miniaturstil)
 
 | Thema | Eignung Miniatur | Kernidee fürs Bild |
