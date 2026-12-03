@@ -23,7 +23,7 @@ A 17th-century Dutch scholar in dark clothes, seen from the waist up in three-qu
 
 **2. E-Reader**
 ```
-A modern generic e-book reader device without any logo, slightly angled, painted as if by an old master in oil, as a still-life object. High-end contemporary appropriation art, authentic classical oil painting aesthetic, historically inspired fine art, isolated artwork cutout, visible traditional brushwork, subtle authentic canvas texture, museum-quality, strong visual silhouette, restrained antique colors, transparent background (or plain pure white background), generous negative space, no typography, no text, no numbers, no scenery behind the subject, no frame.
+A modern generic e-book reader device in matte black, slightly angled, screen showing a blank light grey page. Clean contemporary studio product photography, single isolated object, photorealistic, soft even studio light, subtle natural shadow, sharp focus, neutral colors, transparent background (or plain pure white background), no logo, no text.
 ```
 
 **3. Bauer**
@@ -43,7 +43,7 @@ A single heavy linen grain sack, tied at the top, standing upright, painted as a
 
 **6. Smartphone**
 ```
-A modern generic smartphone without any logo, screen dark, slightly angled, painted as if by an old master in oil, as a still-life object. High-end contemporary appropriation art, authentic classical oil painting aesthetic, historically inspired fine art, isolated artwork cutout, visible traditional brushwork, subtle authentic canvas texture, museum-quality, strong visual silhouette, restrained antique colors, transparent background (or plain pure white background), generous negative space, no typography, no text, no numbers, no scenery behind the subject, no frame.
+A modern generic smartphone, slightly angled, screen turned off and black. Clean contemporary studio product photography, single isolated object, photorealistic, soft even studio light, subtle natural shadow, sharp focus, neutral colors, transparent background (or plain pure white background), no logo, no text.
 ```
 
 **7. Pinselstriche**

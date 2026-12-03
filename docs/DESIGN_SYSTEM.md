@@ -47,6 +47,25 @@ nie Text/Zahlen/Markierungen ins Bild brennen. Bevorzugt gemeinfreie Originale; 
 Master-Prompt-Basis (Englisch):
 `High-end contemporary appropriation art, authentic classical oil painting aesthetic, isolated artwork cutout, visible traditional brushwork, subtle canvas texture, museum-quality, strong silhouette, restrained antique colors, clean plain white background, generous negative space, no typography, no text, no scenery behind the subject.`
 
+## Materialkontrast (Ergänzung des Nutzers, verbindlich)
+Nicht alles im Ölgemälde-Look. Der Kontrast der Materialien erzeugt die Appropriation-Art-Ästhetik:
+| Motiv | Material |
+|---|---|
+| Historische Figuren | echte Altmeister-Ölmalerei |
+| Historische Architektur | klassische Gemälde, Kupferstiche, Archivillustrationen |
+| Moderne Gegenstände | saubere, zeitgenössische Produktfotografie, freigestellt – **nie auf alt getrimmt** |
+| Skulpturen | echter Marmor/Stein |
+| Grafische Elemente | flache, kräftige geometrische Formen |
+| Übermalung | expressive rote Acrylstriche |
+| Typografie | Editorial-Design |
+| Daten | Swiss Design |
+Jede Szene = zeitgenössische Kunstcollage, kein animiertes historisches Gemälde. Kontrast,
+Hierarchie, Weißraum und bewusste Komposition gehen vor Einheitlichkeit. Rot, Zahlen, Pfeile,
+Notizen und Geometrie entstehen programmatisch.
+
+Prompt-Basis moderne Objekte:
+`Clean contemporary studio product photography, single isolated object, photorealistic, soft even studio light, subtle natural shadow, sharp focus, neutral colors, transparent background (or plain pure white background), no logo, no text.`
+
 ## Anmerkungen (Claude)
 * Kupferstiche/Radierungen auf weißem Papier sind die idealen Freisteller (sauber trennbar,
   einheitlich) – sie sollten neben Ölporträts die Hauptquelle sein.
