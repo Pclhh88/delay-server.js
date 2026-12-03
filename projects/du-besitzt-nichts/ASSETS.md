@@ -51,3 +51,14 @@ A modern generic smartphone, slightly angled, screen turned off and black. Clean
 Six separate bold strokes of red acrylic paint (color #C51B15) on pure white background: one long horizontal dry-brush stroke, one short thick stroke, one hand-painted circle, one arrow, one underline, one paint splatter. Visible bristle texture, realistic paint, flat top view, strokes not touching each other. Pure white background, high resolution, no text.
 ```
 
+
+## Nachtrag: Figur für das Pinselstrich-Video
+
+Idee: Die Figur malt den Pinselstrich selbst. Der Strich, in dem das Video läuft, beginnt an ihrer Pinselspitze
+und wird im Takt ihrer Armbewegung „gemalt".
+
+**8. Maler mit ausgestrecktem Pinsel**
+```
+A 17th-century old master painter in a dark coat with a white collar, waist-up, three-quarter view facing right, his right arm fully extended to the right holding a long paintbrush horizontally at shoulder height, as if drawing a single broad brushstroke through the air, focused calm expression, a wooden palette in his left hand. High-end contemporary appropriation art, authentic classical oil painting aesthetic, historically inspired fine art, isolated artwork cutout, visible traditional brushwork, subtle authentic canvas texture, museum-quality, strong visual silhouette, restrained antique colors, transparent background (or plain pure white background), generous negative space on the right side, no canvas or easel, no typography, no text, no numbers, no scenery behind the subject, no frame.
+```
+Wichtig: Der Pinsel zeigt nach rechts ins Leere und ist vollständig sichtbar, die Spitze darf nicht abgeschnitten sein.
