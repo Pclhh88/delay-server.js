@@ -40,7 +40,7 @@ def swap_mask(t):
         place(m,img,(a[0]+b[0])/2,(a[1]+b[1])/2,1.0,1.0,-math.degrees(math.atan2(b[1]-a[1],b[0]-a[0])))
     return np.clip(m[...,0:1]*1.15,0,1)
 KEY=(H2X+430*HS,H2Y+555*HS)
-TX_BEN=bodoni('Benutzen',132,600); TX_Q=hand('?',230); TX_EINS=bodoni('RECHT EINS',34,500)
+TX_BEN=hand('Benutzen',150); TX_Q=hand('?',230); TX_EINS=hand('Recht eins',64)
 # Leinwand aus roten Pinselstrichen links neben der Figur, darin erscheint das Video
 BX0,BX1,BY0,BY1=70,1050,190,760; BW,BH=BX1-BX0,BY1-BY0
 CANV=[((30,240),(1090,225),175,133.00),((1090,350),(30,365),175,133.22),((30,475),(1090,462),175,133.44),
@@ -60,7 +60,7 @@ VX0_,VX1_,VY0_,VY1_=0,1120,120,830                                              
 CORE=np.clip((cv2.GaussianBlur(CANV_FULL,(0,0),12)[...,None]-0.38)/0.22,0,1)
 _jr=cv2.GaussianBlur(np.random.default_rng(9).normal(0,1,(H,1)).astype(np.float32),(0,0),20); _jr=(_jr/np.abs(_jr).max())
 XX=np.arange(W)[None,:].astype(np.float32)
-NOTE=hand('17 € im Monat',92); TX_BMW=bodoni('BMW · 2022',40,500)
+NOTE=hand('17 € im Monat',92); TX_BMW=hand('BMW · 2022',64)
 def scene(t):  # eine durchgehende Szene, t global
     F=np.ones((H,W,3),np.float32)*PAPER+pap
     # Figur: Vorher→Nachher bei „oder?", dann rückt sie nach rechts und macht Platz

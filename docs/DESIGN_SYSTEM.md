@@ -39,6 +39,7 @@ Das animierte Rot im Schnitt (inkl. Tropfen/Spritzer) ist davon nicht betroffen.
 ## Typografie
 Bodoni Moda (Editorial: Jahreszahlen, Kapitel) · Inter (Information) · Pinsel-/Marker-Handschrift,
 Strich für Strich gezeichnet.
+**Einblendungen im Video einheitlich in roter Pinsel-Handschrift** (Caveat Brush, Pinseltextur), keine Mischung mit schwarzer Bodoni (Nutzer-Feedback 2026-12-03). Bodoni/Inter bleiben für Titelkarten/Thumbnails.
 
 ## Übergänge
 Paint Wipe · Match Cut · Gallery Zoom · Paper Cut · Continuous Canvas · Ink Reveal · Object Split ·
