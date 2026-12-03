@@ -1,4 +1,4 @@
-# „Du besitzt nichts" – Sprechertext v2
+# „Du besitzt nichts" – Sprechertext v3
 
 Kanal: Behind the Systems · Länge ca. 11–12 Min. · Stand: 2026-12-03
 
@@ -6,6 +6,10 @@ Kanal: Behind the Systems · Länge ca. 11–12 Min. · Stand: 2026-12-03
 * Es gibt keinen Geschichtsblock mehr.
 * Jedes Kapitel folgt dem Muster **Heute → Damals → Heute**. Die Gegenwart steht immer am Anfang und am Ende, die Geschichte liefert nur den Namen für den Trick.
 * Die Bauernbefreiung steht jetzt am Schluss, als Antwort auf die Frage „Wie kommt man da wieder raus?".
+* v3: Kein Beschwichtigungs-Kapitel mehr, Varoufakis und Auken sind gestrichen.
+  * Der Unterschied zum Bauern („Du kannst Nein sagen") kommt nur noch einmal am Ende, als Ermächtigung.
+  * Haltung: Eigentum als Freiheit, Entscheidung beim Einzelnen statt beim Staat.
+  * Beleg dafür: BMW hat zurückgezogen, weil die Kunden nicht mitgemacht haben, nicht wegen eines Gesetzes.
 
 **Roter Faden:** Wer etwas besitzt, darf es **benutzen, reparieren, verkaufen und vererben**. Jedes Kapitel nimmt eines dieser Rechte und zeigt, wie es heute verschwindet. Die Kapitelüberschriften erscheinen als Bodoni-Wort im Bild und werden der Reihe nach rot durchgestrichen.
 
@@ -85,8 +89,6 @@ Der mittelalterliche Bauer kannte das. Er zahlte den Zehnt: ungefähr ein Zehnte
 
 Und heute? Deutsche Haushalte zahlen laut einer Studie inzwischen im Schnitt zweiundsechzig Euro im Monat für digitale Abos. Fast jeder fünfte Haushalt zahlt mehr als hundert Euro. Das sind über siebenhundert Euro im Jahr. Für Dinge, die dir am Ende alle nicht gehören.
 
-BMW hat die Sitzheizung nach Protesten im Herbst zweitausenddreiundzwanzig übrigens wieder zurückgenommen. Die Idee aber nicht. Bezahlfunktionen per Software gibt es weiter, nur eben bei Assistenzsystemen statt bei der Heizung.
-
 ## 4:15 – Recht zwei: Reparieren
 
 [BILD: Wort „reparieren". Ein Traktor als Produktfoto oder Archivfilm im Pinselstrich.]
@@ -161,53 +163,47 @@ Ein Grundherr hätte das sofort verstanden. Der Zehnt war nichts anderes: eine E
 
 Und das Geniale am Abo ist nicht der Preis. Es ist das Vergessen. Ein Kauf ist eine Entscheidung. Ein Abo ist eine Entscheidung, die man nur einmal trifft und dann jeden Monat bezahlt.
 
-## 9:30 – Der faire Vergleich
+## 9:30 – Wer dich da rausholt
 
-[BILD: Artwork Deconstruction: Bauer und Smartphone-Nutzer nebeneinander, rot sortiert in „gleich" und „anders".]
+[BILD: Der Bauer, dahinter ein riesiges Siegel mit Paragrafenzeichen. Rot fragt „wer?"]
 
-Ist das also wirklich Feudalismus? Hier muss man ehrlich sein.
-
-Der griechische Ökonom Yanis Varoufakis sagt in seinem Buch von zweitausenddreiundzwanzig: Ja. Er nennt es Technofeudalismus. Plattformen wie Amazon oder Apple würden keine Gewinne mehr im klassischen Sinn machen, sondern Renten kassieren. Eine Abgabe für den Zugang zu ihrem Land. Nur dass dieses Land jetzt eine Cloud ist.
-
-Viele Ökonomen halten das für übertrieben. Mieten und Gebühren gab es im Kapitalismus schon immer. Und vor allem: Du bist kein Leibeigener. Du kannst kündigen. Du kannst wechseln. Und ein Abo kann ein richtig guter Deal sein. Für den Preis eines Albums im Jahr neunzehnhundertfünfundneunzig hörst du heute einen Monat lang fast die gesamte Musik der Welt.
-
-Und der Satz „You'll own nothing and be happy“? Der ist kein geheimer Plan. Er geht auf einen Zukunfts-Essay der dänischen Politikerin Ida Auken von zweitausendsechzehn zurück. Ein Gedankenexperiment, das das Weltwirtschaftsforum später verbreitet hat.
-
-Das Problem ist also nicht das Abo. Das Problem ist ein Kauf, der in Wahrheit eine Leihe ist. Und ein Verkäufer, der die Regeln ändern kann, nachdem du bezahlt hast.
-
-Genau das konnte ein Grundherr auch.
-
-## 10:30 – Wie man da rauskommt
-
-[BILD: Pinselstrich-Video, Werbefilm 60er. Die Maler-Figur zieht den Strich.]
-
-Und wie ist das Lehenssystem damals eigentlich zu Ende gegangen? Nicht durch Kündigung. Sondern durch Gesetze.
-
-In Preußen wurden die Bauern ab achtzehnhundertsieben persönlich frei. Ihr Land mussten sie trotzdem abbezahlen: mit einem Teil ihrer Felder, oder in Raten an staatliche Rentenbanken. Teils bis ins späte neunzehnte Jahrhundert. Aber danach begann etwas historisch Neues: Ganz normale Menschen besaßen Dinge. Und „kaufen“ hieß: Es gehört dir.
-
-[BILD: Das Video friert ein. Match Cut auf einen Bildschirm mit „Verträge hier kündigen".]
-
-Und auch heute sind es Gesetze, die etwas bewegen. In Deutschland gibt es seit dem ersten Juli zweitausendzweiundzwanzig den Kündigungsbutton. Wer online ein Abo verkauft, muss eine gut sichtbare Schaltfläche anbieten: „Verträge hier kündigen“. Fehlt sie, darfst du jederzeit fristlos kündigen.
-
-In Kalifornien dürfen Händler seit zweitausendfünfundzwanzig bei digitalen Inhalten nicht mehr einfach „Kaufen“ auf den Knopf schreiben. Sie müssen klar sagen, dass man nur eine widerrufbare Lizenz bekommt.
+Und wer holt dich da raus? Die naheliegende Antwort wäre: der Staat. Schauen wir, wie gut das funktioniert.
 
 [BILD: Rote Strichliste baut sich auf, „1.294.188".]
 
-Und nach „The Crew“ haben fast eins Komma drei Millionen Menschen in Europa die Bürgerinitiative „Stop Destroying Videogames“ unterschrieben. Die EU-Kommission hat im Juni zweitausendsechsundzwanzig geantwortet: vorerst kein Gesetz, stattdessen soll die Branche einen freiwilligen Verhaltenskodex ausarbeiten. Ein freiwilliger Kodex. Den schreibt also im Wesentlichen der Grundherr selbst.
+Nach „The Crew“ haben fast eins Komma drei Millionen Menschen in Europa die Bürgerinitiative „Stop Destroying Videogames“ unterschrieben. Die EU-Kommission hat im Juni zweitausendsechsundzwanzig geantwortet: vorerst kein Gesetz. Stattdessen soll die Branche einen freiwilligen Verhaltenskodex ausarbeiten.
 
-## 11:30 – Schluss
+Ein freiwilliger Kodex. Den schreibt also im Wesentlichen der Grundherr selbst.
+
+[BILD: Pinselstrich-Video, Werbefilm 60er. Die Maler-Figur zieht den Strich.]
+
+Und auch historisch lohnt sich ein genauer Blick. Als die Bauern in Preußen ab achtzehnhundertsieben persönlich frei wurden, bekamen sie ihr Land nicht geschenkt. Sie mussten es abbezahlen: mit einem Teil ihrer Felder, oder in Raten an staatliche Rentenbanken. Teils bis ins späte neunzehnte Jahrhundert. Freiheit gab es nicht von oben. Sie wurde bezahlt.
+
+[BILD: Das Video friert ein. Zurück zum Auto, „17 €/Monat" wird rot durchgestrichen.]
+
+Und jetzt der Fall, der wirklich etwas verändert hat. BMW hat die Sitzheizung im Abo im Herbst zweitausenddreiundzwanzig wieder abgeschafft. Nicht wegen eines Gesetzes. Sondern weil die Kunden nicht mitgemacht haben. Die Akzeptanz sei zu gering gewesen, sagte der Vorstand.
+
+Das ist der eine große Unterschied zum Bauern im Mittelalter. Er konnte nicht Nein sagen. Du kannst es.
+
+## 10:30 – Schluss
 
 [BILD: Die vier Wörter vom Anfang. Bei jeder Frage hakt Rot ab oder streicht durch.]
 
-Du musst nicht auf Brüssel warten. Nimm dir das Ding, das dir am wichtigsten ist. Deine Fotos, deine Musik, dein Auto, deine Bücher. Und stell dir vier Fragen. Kann ich es benutzen, ohne immer wieder zu zahlen? Kann ich es reparieren? Kann ich es verkaufen? Kann ich es vererben?
+Also nimm dir das Ding, das dir am wichtigsten ist. Deine Fotos, deine Musik, dein Auto, deine Bücher. Und stell dir vier Fragen. Kann ich es benutzen, ohne immer wieder zu zahlen? Kann ich es reparieren? Kann ich es verkaufen? Kann ich es vererben?
 
 Wenn die Antwort viermal Nein ist, dann hast du es nicht gekauft.
 
 Dann hast du ein Lehen.
 
+[BILD: rot „Verträge hier kündigen"]
+
+Und ein Lehen kannst du heute kündigen. In Deutschland muss seit Juli zweitausendzweiundzwanzig jedes Online-Abo einen Kündigungsbutton haben. Fehlt er, darfst du fristlos kündigen. Kauf dort, wo es zählt, Dinge, die dir gehören. Und zahl für den Rest nur so lange, wie es sich für dich lohnt.
+
 [BILD: Gallery Zoom heraus. Danach die Spieluhr-Ballerina: Niemand zieht auf, sie bleibt stehen.]
 
-Die Bauern haben damals über Generationen dafür bezahlt, dass ihnen etwas wirklich gehört. Wir geben dieses Recht gerade zurück. In kleinen monatlichen Beträgen. Und meistens, ohne es zu merken.
+Die Bauern haben über Generationen dafür bezahlt, dass ihnen etwas wirklich gehört. Denn Eigentum ist nicht einfach ein Besitz. Es ist die Freiheit, Nein zu sagen.
+
+Wir geben dieses Recht gerade zurück. In kleinen monatlichen Beträgen. Und meistens, ohne es zu merken.
 
 Also: Wem gehört eigentlich das, was du jeden Tag benutzt?
 
@@ -243,10 +239,10 @@ Also: Wem gehört eigentlich das, was du jeden Tag benutzt?
 | Abo-Firmen höher bewertet (SaaS ≈ 6,5× vs. klassisch ≈ 3× Umsatz) | Branchenwerte, daher „zeitweise" und „etwa" | [IAM Media](https://www.iam-media.com/valuation/churn-king-how-saas-business-models-affect-software-company-valuations), [Chen, Columbia 2023](https://business.columbia.edu/sites/default/files-efs/imce-uploads/ADP/2023-2024/Yue_Chen_ADP_Nov07.pdf) |
 | Adobe: 2013 nur noch Abo; 2024 Klage von DOJ/FTC; Vergleich 75 Mio. $ Strafe + 75 Mio. $ Leistungen | gesichert; gerichtliche Bestätigung vor Upload prüfen | [US-Justizministerium](https://www.justice.gov/opa/pr/adobe-agrees-150-million-settlement-and-injunction-resolve-alleged-violations-restore-online) |
 | Haushalte 62 €/Monat für digitale Abos, 19 % > 100 € (BearingPoint Submix 2026) | gesichert | [cio.de](https://www.cio.de/article/4183937/deutsche-geben-mehr-fur-digitale-abos-aus.html), [Presseportal](https://presseportal.de/pm/68073/6292106) |
-| Varoufakis, „Technofeudalism" (2023): Cloud-Renten; Kritik daran | gesichert | [Foreign Policy](https://foreignpolicy.com/2024/06/08/are-we-really-toiling-in-amazons-fields/) |
-| Ida Auken 2016, WEF; kein Ziel des WEF | gesichert | [Wikipedia](https://en.wikipedia.org/wiki/You%27ll_own_nothing_and_be_happy), [Logically Facts](https://logicallyfacts.com/en/fact-check/false-a-2016-video-from-world-economic-forum-confirmed-that-it-would-have-people-own-nothing-and-keep-them-happy) |
+| (gestrichen in v3) Varoufakis, „Technofeudalism" (2023): Cloud-Renten; Kritik daran | gesichert | [Foreign Policy](https://foreignpolicy.com/2024/06/08/are-we-really-toiling-in-amazons-fields/) |
+| (gestrichen in v3) Ida Auken 2016, WEF; kein Ziel des WEF | gesichert | [Wikipedia](https://en.wikipedia.org/wiki/You%27ll_own_nothing_and_be_happy), [Logically Facts](https://logicallyfacts.com/en/fact-check/false-a-2016-video-from-world-economic-forum-confirmed-that-it-would-have-people-own-nothing-and-keep-them-happy) |
 | Kündigungsbutton § 312k BGB seit 1.7.2022, sonst fristlos; automatische Verlängerung → monatlich kündbar (seit 1.3.2022) | gesichert | [§ 312k BGB](https://www.gesetze-im-internet.de/bgb/__312k.html), [Verbraucherzentrale](https://www.verbraucherzentrale.de/kuendigungsbutton) |
-| Kalifornien AB 2426, seit 1.1.2025 | gesichert | [Morgan Lewis](https://www.morganlewis.com/pubs/2024/10/california-becomes-first-state-to-pass-law-targeting-advertising-of-digital-media-licenses) |
+| (gestrichen in v3) Kalifornien AB 2426, seit 1.1.2025 | gesichert | [Morgan Lewis](https://www.morganlewis.com/pubs/2024/10/california-becomes-first-state-to-pass-law-targeting-advertising-of-digital-media-licenses) |
 
 **Bewusst weggelassen, weil nicht belastbar belegt:**
 * der genaue Anteil der Mühle am Mahlgut
