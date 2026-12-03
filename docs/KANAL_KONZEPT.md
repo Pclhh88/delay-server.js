@@ -31,6 +31,25 @@ Stand: 2026-12-03. Entscheidungen des Nutzers:
    gleiche Lichtrichtung, gleiche Farbpalette), damit alles wie aus einer Hand wirkt.
 4. Upload → Freistellen → Ebenen-Timeline → Rendern mit der MP3 des Nutzers.
 
+## Themen für Video 1 „Behind the Systems" (2026-12-03)
+
+Prinzip: historische Wurzel (klassische Kunst) + heutige Betroffenheit (Titel). Fakten vor Skript prüfen.
+
+| # | Titel | Historischer Anker | Heute |
+|---|---|---|---|
+| 1 | Du besitzt nichts – wie der Feudalismus als Abo zurückkommt | Lehnswesen, Zehnt, Pacht | Abos für Software, Autos, Heizung, Musik |
+| 2 | Vier Konzerne entscheiden, was dein Essen kostet | Kornwucher, Brotunruhen | Edeka, Rewe, Schwarz, Aldi (~85 % Marktanteil lt. Kartellamt 2014) |
+| 3 | Die Zollburgen der Autobahn | Rheinzölle (z. B. Burg Pfalzgrafenstein) | Tank & Rast |
+| 4 | Dein Kontostand ist nur ein Versprechen | Londoner Goldschmiede, Bankscheine 17. Jh. | Geldschöpfung, Bankrun SVB 2023 |
+| 5 | Jetzt kaufen, später zahlen – der Trick der Nähmaschine | Singer-Ratenkauf 1850er | Klarna, PayPal Später Zahlen |
+| 6 | Payback ist kein Geschenk | Rabattmarken um 1900, Rabattgesetz bis 2001 | Kundendaten als Ware |
+| 7 | Warum dein Geld schrumpft – und wer zuerst profitiert | Römische Münzverschlechterung (Denar) | Inflation, Cantillon-Effekt |
+| 8 | Dein Handy ist ein Spielautomat | Glücksspiel, Skinner-Box | Aufmerksamkeitsökonomie, Apps |
+| 9 | Warum Versicherungen fast immer gewinnen | Lloyd's Kaffeehaus 1688 | Prämien, Kleingedrucktes |
+| 10 | Wenn Firmen mächtiger werden als Staaten | Ostindien-Kompanie | Tech-Konzerne |
+
+Empfehlung: 1 (kanalprägend, betrifft alle, international übertragbar), dann 2 und 3.
+
 ## Stilrichtung NEU: „Übermalte Klassik" (Nutzer-Vorschlag, in Prüfung)
 
 Altered/Defaced Classical Art + Minimalismus: Gemälde alter Meister (gemeinfrei oder
