@@ -84,43 +84,43 @@ A beautiful 18th-century noblewoman in a silver-grey silk gown with a pearl neck
 
 ---
 
-## D. Figur interagiert mit dem Videofenster (drei Formen)
+## D. Figur interagiert mit dem Videofenster (jedes Mal eine andere Form)
 
-Damit nicht jedes Video im selben Bilderrahmen läuft, wechseln drei Fensterformen:
+Jedes Video bekommt ein **eigenes, künstlerisches Fenster**. Der goldene Rahmen kommt nur **ein einziges Mal** vor (F1). Zwei Arten:
 
-* **Rahmen:** Die KI malt Figur und goldenen Rahmen mit grüner Fläche. Ich stanze das Video ins Grün. Gut, wenn die Figur den Rahmen **anfasst** (anlehnen, schrauben, draufsitzen).
-* **Pinselstrich:** Die KI malt **nur die Figur**, mit Pinsel oder Fächer, der ins leere Weiß zeigt. Den Strich male ich im Schnitt **live** aus der Pinselspitze, das Video erscheint darin.
-* **Kreis:** Entweder ein runder Gegenstand mit grüner Fläche (Lupe) oder die Figur blickt ins leere Weiß, und ich setze dort den Kreis mit rotem Rand ein (wie im Filmfenster-Test).
+* **Fenster aus dem Schnitt (Pinselstrich, Kreis):** Die KI malt **nur die Figur**, die ins leere Weiß zeigt oder blickt. Den Strich oder Kreis male ich im Schnitt **live**, das Video erscheint darin. Zwei Drittel des Bildes bleiben leer weiß, kein Grün nötig.
+* **Fenster als Gegenstand (Riss, Lupe, Preisschild, Seifenblase, Spiegel):** Die KI malt Figur und Gegenstand. Die Fläche, in der das Video laufen soll, ist **knallgrün**.
+
+Die **rote Übermalung** (Hiebe, Tropfen, Kreise, Handnotizen) kommt bei allen im Schnitt dazu, synchron zur Stimme. Die KI malt hier **kein Rot** (Ausnahme: Farbe an der Pinselspitze in F9).
 
 **Wichtig:**
-* Das Grün muss eine **gleichmäßige, flache Fläche** sein. Wenn die KI Muster oder Schatten hineinmalt, nachschieben: *„Make the green area perfectly flat pure #00FF00, nothing painted on it."*
-* Rahmen und Lupe **frontal**, nicht schräg.
-* Bei Pinselstrich und Kreis aus dem Schnitt: Die Figur steht an einer Seite, **zwei Drittel des Bildes bleiben leer weiß**. Kein Grün nötig.
-* Alle Figuren sind **ganz** zu sehen (stehend, kniend, sitzend), weil die Körperhaltung die Interaktion trägt. Die Figuren aus Abschnitt A bleiben Brustbilder.
+* Das Grün muss eine **gleichmäßige, flache Fläche** sein. Sonst nachschieben: *„Make the green area perfectly flat pure #00FF00, nothing painted on it."*
+* Grüne Fläche **frontal**, nicht schräg.
+* Alle Figuren sind **ganz** zu sehen. Die Figuren aus Abschnitt A bleiben Brustbilder.
 
-| Nr. | Form | Motiv | Stelle im Skript |
+| Nr. | Fenster | Motiv | Stelle im Skript |
 |---|---|---|---|
-| F1 | Rahmen | Adelsfrau lehnt am Rahmen ✅ fertig | BMW-Sitzheizung (Clip V2) |
-| F2 | Rahmen | Bäuerin schraubt am Rahmen | John Deere / Reparieren (Clip V5) |
-| F3 | Kreis (Lupe) | Mönch hält eine große Lupe, Video in der Linse | HP-Patronen (Clip V6) |
-| F4 | Pinselstrich | Adelsfrau zieht mit dem Fächer den Strich | App-Store / Bannmühle (Clip V7) |
-| F5 | Rahmen | Preisschild hängt am Rahmen | Peloton / Verkaufen (Clip V8) |
-| F6 | Rahmen | Junge sitzt auf dem Rahmen | The Crew / Car Thing (Clip V10) |
+| F1 | Rahmen (einziger!) | Adelsfrau lehnt am Rahmen ✅ fertig | BMW-Sitzheizung (Clip V2) |
+| F2 | Riss im Papier | Bäuerin bricht das Bild mit dem Schraubenschlüssel auf | John Deere / Reparieren (Clip V5) |
+| F3 | Lupe | Mönch hält eine große Lupe, Video in der Linse | HP-Patronen (Clip V6) |
+| F4 | Pinselstrich (Schnitt) | Adelsfrau zieht mit dem Fächer den Strich | App-Store / Bannmühle (Clip V7) |
+| F5 | Preisschild | Adelsfrau hält ein riesiges Preisschild, Video darauf | Peloton / Verkaufen (Clip V8) |
+| F6 | Seifenblase | Junge pustet eine Seifenblase, das Spiel darin, dann platzt sie | The Crew / Car Thing (Clip V10) |
 | F7 | Kreis (Schnitt) | Bäuerin blickt in den Kreis | Mühle / Zehnt (Clip Mühlrad) |
-| F8 | Rahmen | Adelsfrau wendet sich ab | Schluss (Clip V11 Ballerina) |
-| F9 | Pinselstrich | Maler malt den Strich, darin der Werbefilm | Bauernbefreiung (Clip V12 Werbefilm) |
+| F8 | Handspiegel | Adelsfrau hält den Spiegel weg und wendet sich ab | Schluss (Clip V11 Ballerina) |
+| F9 | Pinselstrich (Schnitt) | Maler malt den Strich, darin der Werbefilm | Bauernbefreiung (Clip V12 Werbefilm) |
 
-**F1 – Adelsfrau lehnt am Rahmen**
+**F1 – Adelsfrau lehnt am Rahmen (Rahmen, fertig)**
 ```
 A beautiful 18th-century aristocratic lady in a soft sky-blue silk gown with a powdered updo, full figure standing at the right side of a large ornate gilded picture frame, leaning her elbow casually on the frame's right edge and looking into the frame with a curious, slightly amused expression. Contemporary appropriation art in authentic classical old master oil painting style, visible traditional brushwork, subtle canvas texture, soft natural light, elegant restrained colors, no red clothing. The large ornate antique gilded baroque picture frame is in landscape format (about 16:9), roughly as tall as the figure's shoulders, and seen straight from the front, not tilted, not in perspective. The opening inside the frame is filled with one perfectly flat, uniform, pure bright green color (#00FF00): completely even, no texture, no shading, no gradient, no reflections, nothing painted on it. The figure may touch or overlap the frame's border but covers only a small part of the green area. Isolated on a plain pure white background, generous space around, museum-quality, no text, no letters, no numbers, no logos, no scenery.
 ```
 
-**F2 – Bäuerin schraubt am Rahmen**
+**F2 – Bäuerin bricht das Bild auf (Riss im Papier)**
 ```
-A beautiful young medieval peasant woman in a simple linen dress and a pale headscarf, kneeling at the bottom left corner of a large ornate gilded picture frame, tightening a bolt on the corner of the frame with a large modern steel wrench. The wrench is a crisp photorealistic photo cutout pasted in with a thin white paper-cut edge, clearly not painted. Contemporary appropriation art in authentic classical old master oil painting style, visible traditional brushwork, subtle canvas texture, soft natural light, elegant restrained colors, no red clothing. The large ornate antique gilded baroque picture frame is in landscape format (about 16:9), roughly as tall as the figure's shoulders, and seen straight from the front, not tilted, not in perspective. The opening inside the frame is filled with one perfectly flat, uniform, pure bright green color (#00FF00): completely even, no texture, no shading, no gradient, no reflections, nothing painted on it. The figure may touch or overlap the frame's border but covers only a small part of the green area. Isolated on a plain pure white background, generous space around, museum-quality, no text, no letters, no numbers, no logos, no scenery.
+A beautiful young medieval peasant woman in a simple linen dress and a pale headscarf, full figure kneeling at the left side of the image, prying open a large jagged tear in the white paper background with a big modern steel wrench, as if breaking the picture open. The wrench is a crisp photorealistic photo cutout with a thin white paper-cut edge, clearly not painted. The tear is large, landscape-shaped (about 16:9), roughly as tall as the kneeling woman, with ragged torn paper edges curling slightly outward and showing a thin paper thickness. Through the tear only one perfectly flat, uniform, pure bright green color (#00FF00): completely even, no texture, no shading, no gradient, no reflections, nothing painted on it is visible. Contemporary appropriation art in authentic classical old master oil painting style, visible traditional brushwork, subtle canvas texture, soft natural light, elegant restrained colors, no red clothing. Isolated on a plain pure white background, museum-quality, no text, no letters, no numbers, no logos, no scenery.
 ```
 
-**F3 – Mönch mit Lupe (Kreis)**
+**F3 – Mönch mit Lupe (Lupe)**
 ```
 A medieval monk scribe in a brown habit, full figure standing at the left side of the image, holding up a large round antique magnifying glass with a brass rim and a wooden handle at arm's length toward the viewer, peering through it with a frown; in his other hand a small modern ink cartridge as a crisp photorealistic photo cutout with a thin white paper-cut edge, clearly not painted. The lens is big, about one third of the image height, seen straight from the front, perfectly round. The glass of the lens is filled with one perfectly flat, uniform, pure bright green color (#00FF00): completely even, no texture, no shading, no gradient, no reflections, nothing painted on it. Contemporary appropriation art in authentic classical old master oil painting style, visible traditional brushwork, subtle canvas texture, soft natural light, elegant restrained colors, no red clothing. Isolated on a plain pure white background, museum-quality, no text, no letters, no numbers, no logos, no scenery.
 ```
@@ -130,14 +130,14 @@ A medieval monk scribe in a brown habit, full figure standing at the left side o
 A graceful young Renaissance noblewoman in a deep emerald green velvet gown with gold embroidery and a pearl headband, full figure standing at the right side of the image, her arm stretched out to the left holding a closed folding fan like a pointer, as if drawing a line through the air into the empty space, calm knowing expression, looking at the viewer. The left two thirds of the image are completely empty white space. Contemporary appropriation art in authentic classical old master oil painting style, visible traditional brushwork, subtle canvas texture, soft natural light, elegant restrained colors, no red clothing. Isolated on a plain pure white background, museum-quality, no text, no letters, no numbers, no logos, no scenery.
 ```
 
-**F5 – Preisschild hängt am Rahmen**
+**F5 – Adelsfrau mit Preisschild (Preisschild)**
 ```
-A beautiful noblewoman of the 1630s in a dark navy silk gown with a wide white lace collar, full figure standing at the right side of a large ornate gilded picture frame, tying a small blank white paper price tag on a string to the frame's upper right corner, skeptical expression. Contemporary appropriation art in authentic classical old master oil painting style, visible traditional brushwork, subtle canvas texture, soft natural light, elegant restrained colors, no red clothing. The large ornate antique gilded baroque picture frame is in landscape format (about 16:9), roughly as tall as the figure's shoulders, and seen straight from the front, not tilted, not in perspective. The opening inside the frame is filled with one perfectly flat, uniform, pure bright green color (#00FF00): completely even, no texture, no shading, no gradient, no reflections, nothing painted on it. The figure may touch or overlap the frame's border but covers only a small part of the green area. Isolated on a plain pure white background, generous space around, museum-quality, no text, no letters, no numbers, no logos, no scenery.
+A beautiful noblewoman of the 1630s in a dark navy silk gown with a wide white lace collar, full figure standing at the right side of the image, holding up beside her a huge old-fashioned paper price tag on a string, the tag as big as her upper body, landscape-shaped with a cut corner and a punched hole with a string loop, held straight to the viewer. The whole surface of the tag is one perfectly flat, uniform, pure bright green color (#00FF00): completely even, no texture, no shading, no gradient, no reflections, nothing painted on it. The tag has a thin cream paper edge. Skeptical expression, looking at the viewer. Contemporary appropriation art in authentic classical old master oil painting style, visible traditional brushwork, subtle canvas texture, soft natural light, elegant restrained colors, no red clothing. Isolated on a plain pure white background, museum-quality, no text, no letters, no numbers, no logos, no scenery.
 ```
 
-**F6 – Junge sitzt auf dem Rahmen**
+**F6 – Junge mit Seifenblase (Seifenblase)**
 ```
-A young noble boy around ten years old in a 17th-century pale blue satin suit with a lace collar, full figure sitting on the bottom edge of a large ornate gilded picture frame with his legs dangling down in front, turning around to look sadly into the frame. Contemporary appropriation art in authentic classical old master oil painting style, visible traditional brushwork, subtle canvas texture, soft natural light, elegant restrained colors, no red clothing. The large ornate antique gilded baroque picture frame is in landscape format (about 16:9), roughly as tall as the figure's shoulders, and seen straight from the front, not tilted, not in perspective. The opening inside the frame is filled with one perfectly flat, uniform, pure bright green color (#00FF00): completely even, no texture, no shading, no gradient, no reflections, nothing painted on it. The figure may touch or overlap the frame's border but covers only a small part of the green area. Isolated on a plain pure white background, generous space around, museum-quality, no text, no letters, no numbers, no logos, no scenery.
+A young noble boy around ten years old in a 17th-century pale blue satin suit with a lace collar, full figure standing at the left side of the image, blowing through a small clay pipe a very large round soap bubble that floats beside him, the bubble as tall as the boy, perfectly round, seen straight on. The inside of the bubble is one perfectly flat, uniform, pure bright green color (#00FF00): completely even, no texture, no shading, no gradient, no reflections, nothing painted on it, with only a thin iridescent rim. Wonder and slight sadness on his face. Contemporary appropriation art in authentic classical old master oil painting style, visible traditional brushwork, subtle canvas texture, soft natural light, elegant restrained colors, no red clothing. Isolated on a plain pure white background, museum-quality, no text, no letters, no numbers, no logos, no scenery.
 ```
 
 **F7 – Bäuerin blickt in den Kreis (Kreis aus dem Schnitt)**
@@ -145,9 +145,9 @@ A young noble boy around ten years old in a 17th-century pale blue satin suit wi
 A beautiful young medieval peasant woman in a simple linen dress holding a bundle of wheat ears, full figure standing at the left side of the image, turned toward the right and looking into the empty space with quiet, tired dignity. The right two thirds of the image are completely empty white space. Contemporary appropriation art in authentic classical old master oil painting style, visible traditional brushwork, subtle canvas texture, soft natural light, elegant restrained colors, no red clothing. Isolated on a plain pure white background, museum-quality, no text, no letters, no numbers, no logos, no scenery.
 ```
 
-**F8 – Adelsfrau wendet sich ab**
+**F8 – Adelsfrau wendet sich vom Spiegel ab (Handspiegel)**
 ```
-A beautiful 18th-century noblewoman in a silver-grey silk gown with a pearl necklace, full figure standing at the right side of a large ornate gilded picture frame, turning away from it with her chin raised in proud refusal, one hand resting lightly on the frame. Contemporary appropriation art in authentic classical old master oil painting style, visible traditional brushwork, subtle canvas texture, soft natural light, elegant restrained colors, no red clothing. The large ornate antique gilded baroque picture frame is in landscape format (about 16:9), roughly as tall as the figure's shoulders, and seen straight from the front, not tilted, not in perspective. The opening inside the frame is filled with one perfectly flat, uniform, pure bright green color (#00FF00): completely even, no texture, no shading, no gradient, no reflections, nothing painted on it. The figure may touch or overlap the frame's border but covers only a small part of the green area. Isolated on a plain pure white background, generous space around, museum-quality, no text, no letters, no numbers, no logos, no scenery.
+A beautiful 18th-century noblewoman in a silver-grey silk gown with a pearl necklace, full figure standing at the right side of the image, holding out at arm's length a large antique silver hand mirror with an oval glass and an ornate handle, turning her face away from it with her chin raised in proud refusal. The mirror is big, about one third of the image height, the oval glass facing the viewer straight on. The glass is one perfectly flat, uniform, pure bright green color (#00FF00): completely even, no texture, no shading, no gradient, no reflections, nothing painted on it. Contemporary appropriation art in authentic classical old master oil painting style, visible traditional brushwork, subtle canvas texture, soft natural light, elegant restrained colors, no red clothing. Isolated on a plain pure white background, museum-quality, no text, no letters, no numbers, no logos, no scenery.
 ```
 
 **F9 – Maler malt den Strich (Pinselstrich)**
