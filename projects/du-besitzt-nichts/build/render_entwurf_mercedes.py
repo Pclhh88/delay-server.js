@@ -12,7 +12,7 @@ from render_rahmen_test import W,H,FPS,prog,eo,eio,place,stroke,sweep,wipe,hand,
 B=os.path.dirname(os.path.abspath(__file__)); A=os.path.join(B,'..','assets'); OUT=os.path.join(B,'..','output')
 T0,T1=145.6,166.0; DUR=T1-T0
 CLIP=R.clip or os.path.join(B,'..','clips','v2_bmw.mp4'); PLATZHALTER=R.clip is None
-CLIP_OFS,CLIP_SPD=(0.0,0.6) if PLATZHALTER else (0.0,1.0)
+CLIP_OFS,CLIP_SPD=(0.0,0.6) if PLATZHALTER else (0.0,0.95)
 cap=cv2.VideoCapture(CLIP)
 def vframe(t):
     cap.set(cv2.CAP_PROP_POS_MSEC,t*1000); ok,f=cap.read()
@@ -65,7 +65,7 @@ def cover_box(f):
     h,w=f.shape[:2]; s=max(BW/w,BH/h); f=cv2.resize(f,(int(w*s)+1,int(h*s)+1),interpolation=cv2.INTER_AREA)
     y=(f.shape[0]-BH)//2; x=(f.shape[1]-BW)//2; return f[y:y+BH,x:x+BW]
 
-TX_MB=hand('Mercedes · USA',64); TX_20=hand('+20 %',120); TX_1200=hand('1.200 $ im Jahr',88)
+TX_20=hand('+20 % Leistung',100); TX_1200=hand('1.200 $ pro Jahr',88)
 def scene(t):
     F=np.ones((H,W,3),np.float32)*PAPER+pap
     # rote Leinwand + Video (hinter der Figur)
@@ -83,10 +83,8 @@ def scene(t):
     place(F,SHD,cx+6,cy+12,1.0); place(F,PRI,cx,cy,1.0)
     px,py=km(*PIV); place(F,LOCKIMG,px,py,1.0,1.0,swing(t))
     # rote Notizen
-    p=prog(t,146.6,147.2)
-    if p>0: place(F,wipe(TX_MB,eo(p)),70+TX_MB.shape[1]/2,95,1.0)                     # „Mercedes … in den USA"
     p=prog(t,151.1,151.7)
-    if p>0: place(F,wipe(TX_20,p,0.06,0.02),890,150,1.0)                               # „etwa 20 Prozent mehr"
+    if p>0: place(F,wipe(TX_20,p,0.06,0.02),1010,140,1.0)                               # „etwa 20 Prozent mehr"
     p=prog(t,154.4,155.4)
     if p>0: place(F,wipe(TX_1200,p,0.06,0.02),1010,285,1.0)                             # „1200 Dollar im Jahr"
     stroke(F,'unterstrich',790,345,1230,340,36,eo(prog(t,155.4,155.9)),0.9)

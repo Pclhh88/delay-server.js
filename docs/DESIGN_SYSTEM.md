@@ -41,6 +41,8 @@ Bodoni Moda (Editorial: Jahreszahlen, Kapitel) · Inter (Information) · Pinsel-
 Strich für Strich gezeichnet.
 **Einblendungen im Video einheitlich in roter Pinsel-Handschrift** (Caveat Brush, Pinseltextur), keine Mischung mit schwarzer Bodoni (Nutzer-Feedback 2026-12-03). Bodoni/Inter bleiben für Titelkarten/Thumbnails.
 
+**Weniger Text, dafür selbsterklärend** (Nutzer-Feedback 2026-12-04): höchstens 1–2 Notizen pro Szene. Jede Notiz nennt, *worauf* sich die Zahl bezieht („+20 % Leistung“, „Sitzheizung: 17 € / Monat“), statt nur die Zahl. Keine Metadaten wie Land oder Jahr („Mercedes · USA“, „BMW · 2022“) – das sagt die Stimme, das Bild zeigt die Marke. Pfeil *oder* Kreis, nicht beides auf dasselbe Ziel.
+
 ## Übergänge
 Paint Wipe · Match Cut · Gallery Zoom · Paper Cut · Continuous Canvas · Ink Reveal · Object Split ·
 Typography Transition (Zahl als Maske).

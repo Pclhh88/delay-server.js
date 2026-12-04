@@ -61,7 +61,7 @@ VX0_,VX1_,VY0_,VY1_=0,1120,120,830                                              
 CORE=np.clip((cv2.GaussianBlur(CANV_FULL,(0,0),12)[...,None]-0.38)/0.22,0,1)
 _jr=cv2.GaussianBlur(np.random.default_rng(9).normal(0,1,(H,1)).astype(np.float32),(0,0),20); _jr=(_jr/np.abs(_jr).max())
 XX=np.arange(W)[None,:].astype(np.float32)
-NOTE=hand('17 € im Monat',92); TX_BMW=hand('BMW · 2022',64)
+NOTE=hand('Sitzheizung: 17 € / Monat',88)
 def scene(t):  # eine durchgehende Szene, t global
     F=np.ones((H,W,3),np.float32)*PAPER+pap
     # Figur: Vorher→Nachher bei „oder?", dann rückt sie nach rechts und macht Platz
@@ -99,14 +99,11 @@ def scene(t):  # eine durchgehende Szene, t global
             va=(core*r)[VY0_:VY1_,VX0_:VX1_]
             v=gradeb(cover_box(vframe((CLIP_OFS+CLIP_SPD*max(0,t-REV0)) if R.clip else max(0,t-REV0))))
             reg=F[VY0_:VY1_,VX0_:VX1_]; reg[:]=reg*(1-va)+v*va
-    p=prog(t,133.5,134.0)
-    if p>0: place(F,wipe(TX_BMW,eo(p)),BX0+40+TX_BMW.shape[1]/2,BY1+70,1.0)
     p=prog(t,137.6,138.6)                                                                    # „17 Euro im Monat"
-    if p>0: place(F,wipe(NOTE,p,0.06,0.02),700,BY1+90,0.9)
-    stroke(F,'unterstrich',560,BY1+140,850,BY1+135,34,eo(prog(t,138.6,139.1)),0.9)
+    if p>0: place(F,wipe(NOTE,p,0.06,0.02),560,BY1+90,0.9)
+    stroke(F,'unterstrich',560-0.45*NOTE.shape[1]+20,BY1+140,560+0.45*NOTE.shape[1]-20,BY1+135,34,eo(prog(t,138.6,139.1)),0.9)
     p=prog(t,140.3,141.0)                                                                    # „Heizdrähte"
     if p>0: place(F,sweep(BR['kreis'],eo(p)),590,630,0.60,0.95*(1-prog(t,142.2,142.6)),-8)        # Kreis auf dem Sitz, weg bevor die Kamera schwenkt
-    stroke(F,'pfeil',700,BY1+30,610,640,46,eo(prog(t,143.4,143.9)),0.92)                    # „warm werden durften"
     z1=1+0.045*eio(prog(t,T0,132.7))*(1-eio(prog(t,132.7,133.4))); z2=0.03*eio(prog(t,133.4,T1))
     z=z1+z2; c=(KEY[0],KEY[1]) if t<133.0 else (W*0.45,H*0.45)
     Mz=np.float32([[z,0,c[0]*(1-z)],[0,z,c[1]*(1-z)]])
