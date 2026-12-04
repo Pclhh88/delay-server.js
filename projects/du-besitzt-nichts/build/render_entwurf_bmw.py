@@ -46,7 +46,7 @@ BX0,BX1,BY0,BY1=70,1050,190,760; BW,BH=BX1-BX0,BY1-BY0
 CANV=[((30,240),(1090,225),175,133.00),((1090,350),(30,365),175,133.22),((30,475),(1090,462),175,133.44),
       ((1090,590),(30,600),175,133.66),((30,712),(1090,700),170,133.88)]
 REV0,REV1=134.30,135.00
-CLIP_OFS=5.0                                                                          # Start im Clip: Tür/Display, bei „Heizdrähte“ die Sitze
+CLIP_OFS,CLIP_SPD=11.0,0.6                                                            # nur Sitze: ab 11 s im Clip, leicht verlangsamt (bis 18 s)
 def strokes_mask(t,lst,gain=1.15):
     m=np.zeros((H,W,3),np.float32)
     for (a,b,th,st) in lst:
@@ -97,7 +97,7 @@ def scene(t):  # eine durchgehende Szene, t global
             core=CORE if cm is CANV_FULL else np.clip((cv2.GaussianBlur(cm,(0,0),12)[...,None]-0.38)/0.22,0,1)
             r=np.clip((rv*(VX1_+400)-200-XX+_jr*50)/90,0,1)[...,None]
             va=(core*r)[VY0_:VY1_,VX0_:VX1_]
-            v=gradeb(cover_box(vframe((CLIP_OFS if R.clip else 0)+max(0,t-REV0))))
+            v=gradeb(cover_box(vframe((CLIP_OFS+CLIP_SPD*max(0,t-REV0)) if R.clip else max(0,t-REV0))))
             reg=F[VY0_:VY1_,VX0_:VX1_]; reg[:]=reg*(1-va)+v*va
     p=prog(t,133.5,134.0)
     if p>0: place(F,wipe(TX_BMW,eo(p)),BX0+40+TX_BMW.shape[1]/2,BY1+70,1.0)
@@ -105,7 +105,7 @@ def scene(t):  # eine durchgehende Szene, t global
     if p>0: place(F,wipe(NOTE,p,0.06,0.02),700,BY1+90,0.9)
     stroke(F,'unterstrich',560,BY1+140,850,BY1+135,34,eo(prog(t,138.6,139.1)),0.9)
     p=prog(t,140.3,141.0)                                                                    # „Heizdrähte"
-    if p>0: place(F,sweep(BR['kreis'],eo(p)),700,430,0.62,0.95*(1-prog(t,142.2,142.6)),-8)        # Kreis auf dem Sitz, weg bevor die Kamera schwenkt
+    if p>0: place(F,sweep(BR['kreis'],eo(p)),590,630,0.60,0.95*(1-prog(t,142.2,142.6)),-8)        # Kreis auf dem Sitz, weg bevor die Kamera schwenkt
     stroke(F,'pfeil',700,BY1+30,610,640,46,eo(prog(t,143.4,143.9)),0.92)                    # „warm werden durften"
     z1=1+0.045*eio(prog(t,T0,132.7))*(1-eio(prog(t,132.7,133.4))); z2=0.03*eio(prog(t,133.4,T1))
     z=z1+z2; c=(KEY[0],KEY[1]) if t<133.0 else (W*0.45,H*0.45)
