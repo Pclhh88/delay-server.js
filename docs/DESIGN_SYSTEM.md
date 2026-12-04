@@ -36,6 +36,26 @@ Textur muss beim Zeichnen erhalten bleiben (Pinseltextur + animierte Maske), kei
 Keine Tropfen, Spritzer oder glänzende Läufer, sonst wirkt es wie Blut bzw. Tatort (Nutzer-Feedback 2026-12-03).
 Das animierte Rot im Schnitt (inkl. Tropfen/Spritzer) ist davon nicht betroffen.
 
+## Abwechslung (Nutzer-Feedback 2026-12-04, verbindlich)
+Bisher sah fast jede Szene gleich aus: Ölfigur rechts/links + roter Augenbalken + rote Pinsel-Leinwand mit Video + Handschrift.
+Referenzen dazu: `references/stil-behind-the-systems/abwechslung_01–16.png`.
+Jede Szene wählt aus jeder Spalte einen Baustein. **Zwei aufeinanderfolgende Szenen dürfen höchstens einen Baustein teilen.**
+
+| Material der Figur | Rot-Element | Komposition | Video-Einbindung |
+|---|---|---|---|
+| Ölgemälde | Pinselstrich / Augenbalken | Figur + Fenster daneben | Pinsel-Leinwand |
+| Marmorbüste (grau, S/W) | flache rote Kreisscheibe hinter der Figur | Maßstabsspiel (riesiger Kopf, winzige Figuren) | Kreisscheibe als Fenster |
+| Kupferstich / Schraffur | Vollfläche Rot (Hintergrund) | Fragment/Schnitt (Gesicht aufgeschnitten, Kopf als Bildschirm) | Kopf/Objekt als Bildschirm |
+| S/W-Foto-Ausschnitt | Neon-/Linienzug (glühende Linie) | Typo-Bühne (riesige Zahl/Wort als Bild) | Rechteck auf Rotfläche |
+| Drahtfigur / Strichzeichnung | Band, das Elemente verbindet | Vollformat Rot, weiße Figur | kein Video |
+| | Raster, Schraffurfläche, Kreuze | Winzige Figur auf großer leerer Fläche | |
+
+Weitere Regeln:
+* Roter Augenbalken nur bei ca. jeder dritten Figur, nicht als Standard.
+* Rote Vollflächen sind erlaubt (Kapitelwechsel, „heute"-Momente), auch Weiß auf Rot.
+* Typo-Bühnen-Szenen dürfen große Satzschrift statt Handschrift verwenden – dann aber die ganze Szene, nicht gemischt.
+* Bewegung variieren: Pendeln, Aufklappen, Herausschneiden, Wachsen/Schrumpfen, Linien, die sich ziehen – nicht immer nur Pinsel-Wischen.
+
 ## Typografie
 Bodoni Moda (Editorial: Jahreszahlen, Kapitel) · Inter (Information) · Pinsel-/Marker-Handschrift,
 Strich für Strich gezeichnet.
