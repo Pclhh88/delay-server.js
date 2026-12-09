@@ -147,6 +147,20 @@ const Artwork: React.FC<{ scene: ArtworkScene; t: number; film: FilmT; assets: A
     <AbsoluteFill style={{ background: scene.matte ?? '#000', overflow: 'hidden' }}>
       {plane('base', scene.asset, 0)}
       {scene.layers?.filter((l) => assets[l.asset] && !assets[l.asset].missing).map((l, i) => plane(`l${i}`, l.asset, l.depth, l.show))}
+      {scene.overlays?.map((o, i) => {
+        const a = assets[o.asset];
+        if (!a || a.missing) return null;
+        const op = o.opacity ? interpolate(t, o.opacity.map((k) => k[0]), o.opacity.map((k) => k[1]), clamp) : 1;
+        if (op <= 0) return null;
+        const ow = o.w * W * (1 + (o.grow ?? 0) * t), oh = ow * (a.height / a.width);
+        const cx = (o.x + (o.drift?.[0] ?? 0) * t) * W, cy = (o.y + (o.drift?.[1] ?? 0) * t) * H;
+        return (
+          <Img key={`o${i}`} src={src(film, film.assets[o.asset].file)} style={{
+            position: 'absolute', left: 0, top: 0, width: ow, height: oh, opacity: op, transformOrigin: '0 0',
+            transform: `translate(${base.tx + (cx + (o.flip ? ow : -ow) / 2) * base.s}px, ${base.ty + (cy - oh / 2) * base.s}px) scale(${o.flip ? -base.s : base.s}, ${base.s})`,
+          }} />
+        );
+      })}
       {info.missing ? <Missing id={scene.asset} brief={film.assets[scene.asset]?.brief} /> : null}
       {scene.marks ? <Marks marks={scene.marks} t={t} map={(x, y) => [base.tx + x * W * base.s, base.ty + y * H * base.s]} /> : null}
     </AbsoluteFill>

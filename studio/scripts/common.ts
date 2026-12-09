@@ -32,7 +32,7 @@ export function loadRights(slug: string): Rights {
 export function usedFiles(film: Film) {
   const dir = filmDir(film.slug);
   const used = new Set<string>();
-  for (const s of film.scenes) if (s.kind === 'artwork') { used.add(s.asset); s.layers?.forEach((l) => used.add(l.asset)); }
+  for (const s of film.scenes) if (s.kind === 'artwork') { used.add(s.asset); s.layers?.forEach((l) => used.add(l.asset)); s.overlays?.forEach((o) => used.add(o.asset)); }
   const images = [...used].map((id) => {
     const file = film.assets[id]?.file ?? `(unbekannte Asset-ID ${id})`;
     const abs = path.join(dir, file);

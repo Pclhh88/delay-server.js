@@ -79,10 +79,27 @@ export type ArtworkScene = SceneBase & {
    *  depth 0 = Bildebene, 0.1–0.3 = leicht davor. show = [ein, aus] in s relativ zur Szene
    *  (weiche Blende von 0,8 s), z. B. damit sich ein Bild Teil für Teil zusammensetzt. */
   layers?: { asset: string; depth: number; show?: [number, number?] }[];
+  /** Frei platzierte Collage-Ebenen (z. B. gezeichneter Rauch als transparentes PNG). Liegen in
+   *  Bildkoordinaten des Grundbildes und bewegen sich mit der Kamera. */
+  overlays?: Overlay[];
   camera?: CameraKey[];
   marks?: Mark[];
   /** Farbe außerhalb des Bildes, falls der Ausschnitt breiter ist als das Bild. */
   matte?: string;
+};
+
+export type Overlay = {
+  asset: string;
+  /** Mitte (Anteil von Breite/Höhe des Grundbildes) und Breite (Anteil der Grundbildbreite). */
+  x: number; y: number; w: number;
+  /** Deckkraft-Hüllkurve [t relativ zur Szene (s), 0..1], dazwischen linear. Standard: 1. */
+  opacity?: [number, number][];
+  /** Langsames Treiben: Verschiebung pro Sekunde (Anteile des Grundbildes). */
+  drift?: [number, number];
+  /** Langsames Wachsen: relative Vergrößerung pro Sekunde (z. B. 0.01). */
+  grow?: number;
+  /** Spiegeln, damit dieselbe Zeichnung mehrfach verwendet werden kann. */
+  flip?: boolean;
 };
 
 export type TypeScene = SceneBase & { kind: 'type'; background: string };
