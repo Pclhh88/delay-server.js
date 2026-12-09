@@ -123,7 +123,7 @@ const Artwork: React.FC<{ scene: ArtworkScene; t: number; film: FilmT; assets: A
   const origin = scene.camera?.[0]?.frame ?? f;
   const base = toTransform(f, W, H, VW, VH);
 
-  const plane = (key: string, assetId: string, depth: number, show?: [number, number?]) => {
+  const plane = (key: string, assetId: string, depth: number, show?: [number, number?], fade = LAYER_FADE) => {
     const tr = depth ? toTransform(parallax(f, origin, depth), W, H, VW, VH) : base;
     const a = assets[assetId];
     const style: React.CSSProperties = {
@@ -132,8 +132,8 @@ const Artwork: React.FC<{ scene: ArtworkScene; t: number; film: FilmT; assets: A
     };
     if (show) {
       const [a0, a1] = show;
-      let o = interpolate(t, [a0, a0 + LAYER_FADE], [0, 1], clamp);
-      if (a1 !== undefined) o = Math.min(o, interpolate(t, [a1, a1 + LAYER_FADE], [1, 0], clamp));
+      let o = interpolate(t, [a0, a0 + fade], [0, 1], clamp);
+      if (a1 != null) o = Math.min(o, interpolate(t, [a1, a1 + fade], [1, 0], clamp));
       if (o <= 0) return null;
       style.opacity = o;
     }
@@ -146,7 +146,7 @@ const Artwork: React.FC<{ scene: ArtworkScene; t: number; film: FilmT; assets: A
   return (
     <AbsoluteFill style={{ background: scene.matte ?? '#000', overflow: 'hidden' }}>
       {plane('base', scene.asset, 0)}
-      {scene.layers?.filter((l) => assets[l.asset] && !assets[l.asset].missing).map((l, i) => plane(`l${i}`, l.asset, l.depth, l.show))}
+      {scene.layers?.filter((l) => assets[l.asset] && !assets[l.asset].missing).map((l, i) => plane(`l${i}`, l.asset, l.depth, l.show, l.fade))}
       {scene.overlays?.map((o, i) => {
         const a = assets[o.asset];
         if (!a || a.missing) return null;

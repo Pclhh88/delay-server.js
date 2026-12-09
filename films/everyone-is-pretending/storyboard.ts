@@ -21,6 +21,9 @@ const LIGHT = '#EDE6D9';
 const DIM = '#8C877E';
 
 /** Pixelmaße der gelieferten Fundstücke (für die Abzug-Darstellung). */
+/** Beginn der Rauchraum-Einstellung. */
+const R0 = T.upto(0);
+
 const SIZE: Record<string, [number, number]> = {
   babymasken: [1147, 860], ball: [1286, 860], dinner_familie: [2515, 1737], dinner_weiss: [2541, 1647],
   disco_bank: [1200, 800], familie_rund: [1024, 695], flasche: [1273, 860], kissen: [1024, 1280],
@@ -36,7 +39,7 @@ const print = (id: string, frac = 0.8): number => {
 const P = (id: string, frac = 0.8): Framing => ({ x: 0.5, y: 0.5, w: print(id, frac) });
 
 /** Ruhiges Heranholen eines Abzugs: frac a → b über die ganze Szene. */
-const push = (id: string, dur: number, a = 0.8, b = 0.86, hold = 0): CameraKey[] => [
+const push = (id: string, dur: number, a = 0.8, b = 0.82, hold = 0): CameraKey[] => [
   { t: 0, frame: P(id, a) },
   ...(hold ? [{ t: hold, frame: P(id, a) }] : []),
   { t: dur, frame: P(id, b), curve: 'drift' as const },
@@ -82,14 +85,15 @@ const assets: Film['assets'] = {
 
   // --- Schlüsselbilder (fehlen noch) ---
   r03: fund('03_raum', 'png', 'Drei junge Männer schreiben, Lüftungsgitter an der Wand (Grundbild Rauchraum).'),
-  r05: fund('05_blick', 'png', 'Derselbe Raum, der vordere Mann blickt auf.'),
+  r05: fund('05_blick', 'png', 'Derselbe Raum, der vordere Mann blickt auf (Collage, gleiche Pixelmaße wie 03).'),
+  r08: fund('08_husten', 'png', 'Derselbe Raum, zwei husten (Collage, gleiche Pixelmaße wie 03).'),
+  rauch_papier: fund('rauch_papier', 'png', 'Rauch als Collage aus Zeitungsstreifen (Fraktur).'),
   rauch1: fund('rauch1', 'png', 'Rauch: dünne Fäden'),
   rauch2: fund('rauch2', 'png', 'Rauch: Schwaden'),
   rauch3: fund('rauch3', 'png', 'Rauch: dicht'),
   rauch4: fund('rauch4', 'png', 'Rauch: graue Wand'),
   rauch_zeichnung: fund('rauch_zeichnung', 'png', 'Rauch als Bleistiftzeichnung'),
   n01: need('01.jpg', '01 · New Yorker Universitätsgebäude um 1968, menschenleer, Dämmerung.'),
-  n08: need('08.jpg', '08 · Jemand reibt sich die Augen / Hand vors Gesicht, schreibt weiter.'),
   n09: need('09.jpg', '09 · Beobachtungsraum mit Einwegspiegel, Psychologie-Labor.'),
   n11: need('11.jpg', '11 · Labor/Technikraum der 60er mit Dampf oder Nebel.'),
   n12: need('12.jpg', '12 · Rätselhafte Laborapparatur, Gasflaschen, Schläuche.'),
@@ -134,53 +138,31 @@ const scenes: Scene[] = [
       uppercase: true, tracking: 0.12, color: LIGHT, t: 0.4, appear: 'fade' }],
   },
   {
-    id: 'p02-raum', kind: 'artwork', asset: 'r03', until: T.upto(1),
-    label: 'Rauchraum', note: 'Halbnah auf den vorderen Mann, bei „Neben ihm zwei andere …" Schnitt in die Totale.',
+    id: 'p02-raum', kind: 'artwork', asset: 'r03', until: T.upto(6),
+    label: 'Rauchraum – EINE Einstellung',
+    note: 'Eine durchgehende, sehr langsame Kamerafahrt über die ganze Szene. Bildwechsel (Aufblicken, Husten) '
+      + 'nur als passgenaue Ebenen, Rauch als Papier-Collage aus dem Gitter.',
     camera: [
-      { t: 0, frame: { x: 0.36, y: 0.56, w: 0.84 } },
-      { t: T.within(1, 0.62) - T.upto(0), frame: { x: 0.34, y: 0.56, w: 0.8 }, curve: 'drift' },
-      { t: T.within(1, 0.62) - T.upto(0) + 0.05, frame: { x: 0.5, y: 0.5, w: 1 }, curve: 'cut' },
+      { t: 0, frame: { x: 0.5, y: 0.5, w: 1 } },
+      { t: T.upto(6) - R0, frame: { x: 0.44, y: 0.47, w: 0.86 }, curve: 'drift' },
     ],
-  },
-  {
-    id: 'p03-gitter', kind: 'artwork', asset: 'r03', until: T.upto(2),
-    note: 'Ruhig zum Gitter. Dünne Rauchfäden treten aus und treiben in den Raum.',
-    camera: [{ t: 0, frame: { x: 0.5, y: 0.5, w: 1 } }, { t: 6, frame: { x: 0.36, y: 0.38, w: 0.84 }, curve: 'drift' }],
+    layers: [
+      // „Der junge Mann bemerkt ihn. Er schaut zu den anderen beiden." → bis „Sie schreiben weiter."
+      { asset: 'r05', depth: 0, show: [T.at(3) - R0 - 0.1, T.at(4) - R0 - 0.2], fade: 0.25 },
+      // „Die drei husten …"
+      { asset: 'r08', depth: 0, show: [T.within(6, 0.42) - R0], fade: 0.25 },
+    ],
     overlays: [
-      { asset: 'rauch1', x: 0.22, y: 0.16, w: 0.22, opacity: [[0.6, 0], [2.5, 1]], drift: [0.01, 0.004], grow: 0.06 },
-      { asset: 'rauch2', x: 0.3, y: 0.2, w: 0.3, opacity: [[1.5, 0], [5, 0.85]], drift: [0.014, 0.006], grow: 0.08 },
+      // Rauch dringt aus dem Gitter (oben links) und zieht in den Raum
+      { asset: 'rauch_papier', x: 0.24, y: 0.17, w: 0.24, opacity: [[T.at(2) - R0 + 1.2, 0], [T.at(2) - R0 + 3.5, 1]],
+        drift: [0.006, 0.0015], grow: 0.035 },
+      { asset: 'rauch_papier', x: 0.42, y: 0.3, w: 0.4, flip: true, opacity: [[T.at(4) - R0, 0], [T.at(6) - R0, 0.9]],
+        drift: [0.003, 0.002], grow: 0.02 },
+      // „bis die Luft im ganzen Raum grau ist"
+      { asset: 'rauch4', x: 0.5, y: 0.5, w: 1.3, opacity: [[T.at(6) - R0, 0], [T.within(6, 0.4) - R0, 0.5]], grow: 0.005 },
+      { asset: 'rauch_papier', x: 0.62, y: 0.7, w: 0.75, opacity: [[T.at(6) - R0 + 0.5, 0], [T.within(6, 0.4) - R0, 0.6]],
+        drift: [-0.003, 0.001], grow: 0.01 },
     ],
-  },
-  {
-    id: 'p04-blick', kind: 'artwork', asset: 'r05', until: T.upto(3),
-    note: '„Der junge Mann bemerkt ihn. Er schaut zu den anderen beiden."',
-    camera: [{ t: 0, frame: { x: 0.5, y: 0.5, w: 1 } }, { t: 5, frame: { x: 0.4, y: 0.45, w: 0.86 }, curve: 'drift' }],
-    overlays: [{ asset: 'rauch2', x: 0.4, y: 0.24, w: 0.48, opacity: [[0, 0.8]], drift: [0.01, 0.004], grow: 0.04 }],
-  },
-  {
-    id: 'p05-weiter', kind: 'artwork', asset: 'r03', until: T.upto(5),
-    note: '„Sie schreiben weiter. Also schreibt er auch weiter." Harter Schnitt: er schaut wieder aufs Blatt. Dann 0,8 s Stille.',
-    camera: [{ t: 0, frame: { x: 0.4, y: 0.45, w: 0.86 } }],
-    overlays: [
-      { asset: 'rauch2', x: 0.45, y: 0.26, w: 0.62, opacity: [[0, 0.8]], drift: [0.008, 0.004], grow: 0.03 },
-      { asset: 'rauch3', x: 0.55, y: 0.3, w: 0.8, opacity: [[0, 0], [3.5, 0.35]], drift: [-0.004, 0.003], grow: 0.02 },
-    ],
-  },
-  {
-    id: 'p06-grau', kind: 'artwork', asset: 'r03', until: T.within(6, 0.45), in: { type: 'dissolve', dur: 0.8 },
-    note: '„Der Rauch wird dichter, bis die Luft im ganzen Raum grau ist." Rauch füllt die Totale.',
-    camera: [{ t: 0, frame: { x: 0.5, y: 0.5, w: 1 } }, { t: 6, frame: { x: 0.5, y: 0.5, w: 0.94 } }],
-    overlays: [
-      { asset: 'rauch2', x: 0.5, y: 0.35, w: 0.9, opacity: [[0, 0.45], [3, 0.6]], drift: [-0.004, 0.002], grow: 0.015 },
-      { asset: 'rauch3', x: 0.45, y: 0.6, w: 1.0, opacity: [[0, 0], [3, 0.55]], drift: [0.005, -0.003], grow: 0.015 },
-      { asset: 'rauch4', x: 0.55, y: 0.5, w: 1.25, opacity: [[1.5, 0], [5, 0.55]], drift: [-0.003, 0], grow: 0.01 },
-    ],
-  },
-  {
-    id: 'p06b-husten', kind: 'artwork', asset: 'n08', until: T.upto(6),
-    note: 'Fundfoto 08: Hand vor den Augen, schreibt weiter.',
-    camera: [{ t: 0, frame: { x: 0.5, y: 0.5, w: 1 } }, { t: 6, frame: { x: 0.5, y: 0.5, w: 0.92 } }],
-    overlays: [{ asset: 'rauch4', x: 0.5, y: 0.5, w: 1.3, opacity: [[0, 0.4]], drift: [0.004, 0], grow: 0.01 }],
   },
   {
     id: 'p06c-spiegel', kind: 'artwork', asset: 'n09', until: T.upto(7), in: { type: 'dissolve', dur: 1.0 },
@@ -212,7 +194,7 @@ const scenes: Scene[] = [
     id: 'p08c-leer', kind: 'artwork', asset: 'n13', until: T.upto(10),
     note: '„Keiner sagte: Ich bin sitzen geblieben …" Der leere Raum, Restrauch.',
     camera: [{ t: 0, frame: { x: 0.5, y: 0.5, w: 1 } }],
-    overlays: [{ asset: 'rauch1', x: 0.5, y: 0.35, w: 0.6, opacity: [[0, 0.4], [5, 0.2]], drift: [0.005, -0.002], grow: 0.02 }],
+    overlays: [{ asset: 'rauch_papier', x: 0.5, y: 0.3, w: 0.5, opacity: [[0, 0.6], [5, 0.3]], drift: [0.003, 0], grow: 0.01 }],
   },
   {
     id: 'p09-drei', kind: 'type', background: MATTE, until: T.upto(12), grain: 0.05,
@@ -361,7 +343,7 @@ const scenes: Scene[] = [
     camera: push('schweinemasken', T.upto(37) - T.upto(36), 0.8, 0.85),
   },
   {
-    overlays: [{ asset: 'rauch_zeichnung', x: 0.5, y: 0.45, w: 1.0, opacity: [[0, 0], [2, 0.35]], drift: [-0.002, 0], grow: 0.005 }],
+    overlays: [{ asset: 'rauch_papier', x: 0.45, y: 0.22, w: 0.6, opacity: [[0, 0], [2, 0.7]], drift: [0.002, 0], grow: 0.005 }],
     id: 'iii05-dreieck', kind: 'artwork', asset: 'r03', until: T.upto(38), in: { type: 'fromBlack', dur: 0.8 },
     label: 'Rückblende / Diagramm', note: 'Zuschauer, Vorbild, Kontrolleur: Blicklinien zwischen den drei Köpfen.',
     camera: [{ t: 0, frame: { x: 0.5, y: 0.5, w: 1 } }, { t: 16, frame: { x: 0.5, y: 0.5, w: 0.92 } }],

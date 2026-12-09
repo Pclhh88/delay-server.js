@@ -78,7 +78,7 @@ export type ArtworkScene = SceneBase & {
   /** Passgenaue freigestellte Ebenen (gleiche Pixelmaße wie `asset`) für kontrollierte Parallaxe.
    *  depth 0 = Bildebene, 0.1–0.3 = leicht davor. show = [ein, aus] in s relativ zur Szene
    *  (weiche Blende von 0,8 s), z. B. damit sich ein Bild Teil für Teil zusammensetzt. */
-  layers?: { asset: string; depth: number; show?: [number, number?] }[];
+  layers?: { asset: string; depth: number; show?: [number, number?]; /** Blendendauer (s), Standard 0,8. */ fade?: number }[];
   /** Frei platzierte Collage-Ebenen (z. B. gezeichneter Rauch als transparentes PNG). Liegen in
    *  Bildkoordinaten des Grundbildes und bewegen sich mit der Kamera. */
   overlays?: Overlay[];
