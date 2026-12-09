@@ -4,3 +4,6 @@
 
 # Fundstücke mit ungeklärten Rechten: Repo ist öffentlich -> nicht einchecken
 */assets/fund/
+
+# Sprecheraufnahme: nicht ins öffentliche Repo (Nutzer entscheidet)
+*/audio/*.mp3
