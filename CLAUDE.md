@@ -7,14 +7,21 @@ Wiederverwendbares Produktionssystem für YouTube Shorts im Stil von
 `references/Bundeswehr-Kennzeichen.mp4` (nicht nur ein einzelnes Video).
 Phasen: 1 Analyse → 2 Rekonstruktion → 3 Abgleich → 4 Template → 5 „Neues Video über: …".
 
-## Neue Linie (ab Dez. 2026): Kunst-Videoessay-Studio (16:9)
-* Master Briefing 01 (Redaktion) + 02 (Art Direction) vom Nutzer → Antwort/Konzept:
-  `docs/STUDIO_KONZEPT.md` (Remotion + TS, Kamera als Bildausschnitte, Wortanker,
-  Restraint-Check, Asset-Anforderungen an ChatGPT, Prototyp-Storyboard
-  „Everyone Is Pretending to Be Normal").
-* Noch **keine Implementierung** – erst nach Abstimmung der offenen Punkte (Abschnitt 8).
-* Die Shorts-Stilregeln (`docs/STYLE_GUIDE.md`: Punch-Zooms, Pop-ins, Buzzer) gelten
-  ausdrücklich **nicht** für das Studio.
+## PRIORITÄT: Kunst-Videoessay-Studio (16:9, Deutsch, 24 fps)
+* Briefings 01/02 → Konzept `docs/STUDIO_KONZEPT.md`. Entscheidungen des Nutzers (Dez. 2026):
+  Shorts-Projekt getrennt, Studio hat Vorrang · Sprache Deutsch · Stimme liefert der Nutzer als
+  MP3 (keine TTS), Schnitt richtet sich nach ihr · 24 fps · Schriften für Experimente: Instrument
+  Serif, Inter Tight, IBM Plex Mono · Remotion-Lizenz klärt der Nutzer.
+* Bildrichtung: Eerie Found Photography, Uncanny Normality, Social Awkwardness, Deadpan
+  Surrealism, Fotomontage, absurde Wissenschaftsillustration. ChatGPT recherchiert/wählt/generiert
+  Bilder, Nutzer liefert sie; Claude inszeniert (Schnitt, Timing, Kamera, Typo, Ton, Rendering).
+  Fehlt ein Bild → Anforderung formulieren, kein Ersatzbild.
+* Technik: `studio/` (Remotion, siehe `studio/README.md`), Filme in `films/<slug>/`.
+  Testfilm: `films/everyone-is-pretending/` (SKRIPT.md, BILDER.md, storyboard.ts, rights.json).
+  Stand: Kern läuft (Render, Check, Kontaktabzug, Pausen-Erkennung); **noch keine echten Bilder
+  und keine Stimme** – Zeiten im Storyboard sind Schätzungen.
+* Kein Template-Ausbau, keine Automatisierung, bevor der Testfilm überzeugt.
+* Die Shorts-Stilregeln (`docs/STYLE_GUIDE.md`) gelten **nicht** für das Studio.
 
 ## Stand Shorts-System
 * Phasen 1–3 **komplett erledigt** (ganzes Video, 0–50,5 s), siehe

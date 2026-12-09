@@ -1,0 +1,4 @@
+{
+  "_hinweis": "Ein Eintrag pro Datei in assets/ und audio/. status: eigen | gemeinfrei | lizenziert | ungeklärt. Ohne Eintrag oder mit 'ungeklärt' verweigert `npm run render -- --publish` das Rendering.",
+  "audio/voice.mp3": { "status": "eigen", "quelle": "Sprecheraufnahme des Nutzers", "notiz": "" }
+}
