@@ -178,10 +178,7 @@ Noch zu prüfen: Wortlaut des Vonnegut-Zitats am Original; Formulierung „in de
   - verstörende Konsequenz (Durchsetzung ungeteilter Normen, Gefängnis ohne Erbauer, Number 12)
   - Erkenntnis (die gespielte Rolle wird geglaubt, Maske wird Gesicht, inneres Publikum)
   - offene Frage
-- **Wissenschaft verdichtet:**
-  - Vier Studien bleiben, jede trägt genau einen neuen Gedanken: Unterschätzen, Rauch, Durchsetzen, Verinnerlichen.
-  - Prozentzahlen, Universitätsnamen und Fachbegriffe sind weitgehend gestrichen.
-  - Goffmans Vorder- und Hinterbühne ist entfallen, weil „Rohfassung und Premiere“ denselben Gedanken trägt.
+- **Wissenschaft verdichtet:** drei Studien (Unterschätzen, Rauch, Verinnerlichen). Das Weinexperiment ist gestrichen; die Kaiser-Passage führt jetzt über den Applaus als gegenseitigen Beweis zur Aufrechterhaltung der Rollen.
 - **Fiktion als Gedankenexperiment:** Die drei Twilight-Zone-Folgen tragen je einen Schritt der Argumentation: Normal ist relativ, Konformität geschieht aus Fürsorge, die Maske wird zum Gesicht. „The Masks“ wird bewusst gegen die eigene Moral gelesen.
-- **Fakt und Frage getrennt:** Der Satz „Bis hierhin lässt sich vieles beobachten und messen. Was jetzt kommt, ist eine Frage.“ markiert den Übergang vom Befund zur Philosophie.
+- **Haltung:** selbstbewusste Erzählerstimme. Fakten (Experimente, Filmhandlungen) stimmen, Deutungen werden ohne Absicherung zugespitzt.
 - **Erhalten:** alle sieben Kerngedanken und die festen Sätze (Rohfassung und Premiere, Jeder kopiert, Gefängnis und Gitter, Maske und Sehen, Publikum zieht ein, Gesicht aus Masken, Schlussfrage). Kein Fazit, keine Selbsthilfe-Botschaft, kein Outro.
