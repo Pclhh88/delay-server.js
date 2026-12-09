@@ -1,5 +1,8 @@
 # Bildanfrage – ganzes Video (8–9 Minuten)
 
+> Hinweis: Das Skript beginnt jetzt mit dem verrauchten Raum (k2_01 bis k2_04 rücken an den Anfang),
+> die Karte „Das Merkwürdige daran?" entfällt. Die Bildliste unten gilt sonst weiter.
+
 Zum Kopieren an ChatGPT. Ablage: `films/everyone-is-pretending/assets/` unter den
 angegebenen Dateinamen; Quelle/Rechte in `rights.json`.
 
