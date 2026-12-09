@@ -20,7 +20,7 @@ Phasen: 1 Analyse → 2 Rekonstruktion → 3 Abgleich → 4 Template → 5 „Ne
   Testfilm: `films/everyone-is-pretending/` (SKRIPT.md, BILDER.md, storyboard.ts, rights.json).
   **Zielformat: ganzes Video 8–9 Minuten** (kein Kurz-Prototyp mehr – Nutzer will direkt das
   fertige Video sehen). SKRIPT.md = volles Skript (5 Kapitel + Prolog/Schluss, Quellen zu prüfen),
-  BILDER.md = ~50 Bilder. storyboard.ts deckt bisher nur den Prolog ab → nach Lieferung von
+  BILDER.md = Briefing: feste Schlüsselbilder (key_*) + offene Sequenzen (Found Photography zuerst, Fundstücke dürfen Motive ersetzen; Bilder müssen den Text nicht wörtlich zeigen). storyboard.ts deckt bisher nur den Prolog ab → nach Lieferung von
   voice.mp3 + Bildern auf das ganze Video ausbauen (Zeiten aus `npm run pauses`).
 * Kein Template-Ausbau, keine Automatisierung über das hinaus, was dieses Video braucht.
 * Die Shorts-Stilregeln (`docs/STYLE_GUIDE.md`) gelten **nicht** für das Studio.
