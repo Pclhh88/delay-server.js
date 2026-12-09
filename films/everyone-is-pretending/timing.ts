@@ -15,8 +15,23 @@ const WPS = 2.45;   // geschätzte Wörter pro Sekunde
 const GAP = 0.55;   // geschätzte Absatzpause in der TTS-Datei
 const LEAD = 0.4;   // Stille am Anfang der Datei
 
-/** Gemessene [Beginn, Ende] je Absatz in voice.mp3 (s). null = schätzen. */
-export const MEASURED: [number, number][] | null = null;
+/** Gemessene [Beginn, Ende] je Absatz in voice.mp3 (s), null = schätzen.
+ *  Gemessen 2026-12-09: Whisper-Transkript je Sprechabschnitt (Stille ≥ 0,25 s), an den Text
+ *  angeglichen; vier Absatzgrenzen ohne lange Pause über kurze Stillen (≥ 0,08 s) gesetzt. */
+export const MEASURED: [number, number][] | null = [
+  [0.0, 2.32], [2.74, 11.55], [12.09, 16.86], [17.38, 20.71], [20.86, 21.98],
+  [22.34, 23.93], [24.35, 34.91], [35.45, 43.37], [43.91, 54.85], [55.35, 66.25],
+  [66.67, 70.89], [71.5, 76.44], [76.83, 81.4], [81.71, 90.17], [90.8, 94.23],
+  [94.57, 108.77], [109.22, 112.26], [112.72, 125.06], [125.76, 130.1], [130.42, 140.18],
+  [140.59, 147.05], [147.78, 166.3], [166.81, 171.75], [172.3, 182.85], [183.23, 188.38],
+  [188.95, 200.33], [200.96, 208.75], [209.28, 219.85], [220.33, 229.9], [230.36, 236.18],
+  [236.67, 241.25], [241.75, 251.47], [252.02, 263.7], [264.11, 272.36], [272.76, 290.63],
+  [290.88, 293.24], [293.71, 305.97], [306.43, 315.91], [316.15, 331.06], [331.56, 340.28],
+  [340.79, 351.33], [351.62, 356.71], [357.54, 363.38], [363.75, 375.65], [376.05, 379.98],
+  [380.8, 394.8], [395.27, 400.67], [401.5, 409.62], [410.15, 419.1], [419.45, 424.93],
+  [425.83, 430.52], [430.88, 431.24], [431.75, 441.6], [441.94, 454.1], [454.43, 459.35],
+  [460.29, 470.77], [471.01, 484.33], [484.88, 493.76], [494.39, 504.1], [504.68, 509.65],
+];
 
 /** Zusätzliche Stille im Film nach Absatz i (s). */
 export const PAUSE_AFTER: Record<number, number> = {
