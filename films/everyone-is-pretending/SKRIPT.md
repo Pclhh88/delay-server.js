@@ -1,21 +1,29 @@
-# Alle tun nur so, als wären sie normal – Skript v2 (Mystery-Essay)
+# Alle tun nur so, als wären sie normal – Skript v3 (Endfassung Sprechertext)
 
 Neue Ausrichtung (Dez. 2026): Einstieg mit dem Foto der Feier, Bilder und Filmszenen als Teil der
-Argumentation, Wissenschaft als Fundament statt Hauptattraktion. Vorfassung: `SKRIPT_v1.md`.
-Etwa 1294 Wörter, bei ruhigem Tempo etwa 8:40 Minuten Sprechzeit (Messwert v1: 2,49 Wörter/s).
+Argumentation, Wissenschaft als Fundament statt Hauptattraktion. Vorfassungen: `SKRIPT_v1.md`, v2 in der Git-Historie. v3: neuer Einstieg (Gedankenexperiment), Weinexperiment gestrichen, Ensor benannt, Twilight-Zone-Passagen vertrauen dem Bild, selbstbewusste Erzählerstimme.
+Etwa 1250 Wörter, bei ruhigem Tempo etwa 8:20 Minuten Sprechzeit (Messwert v1: 2,49 Wörter/s).
 
 ## Sprechertext (für ElevenLabs)
 
 ```
 Schau dir dieses Bild an.
 
-Fünf Erwachsene auf einer Feier. Festlich gekleidet. Blumen, Schmuck, ein sorgfältig eingerichtetes Wohnzimmer. Und jeder von ihnen hält das Gesicht eines Kindes vor sein eigenes.
+Irgendetwas daran stimmt nicht. Aber je länger man es betrachtet, desto weniger seltsam erscheint es.
 
-Nach ein paar Sekunden wirkt das kaum noch seltsam. Nicht, weil es normal wäre. Sondern weil alle es tun.
+Fünf Erwachsene auf einer Feier. Festlich gekleidet. Blumen, Schmuck, ein sorgfältig eingerichtetes Wohnzimmer.
 
-Wäre nur einer von ihnen maskiert, würde er uns sofort auffallen. So aber wäre vermutlich der Einzige ohne Maske derjenige, der hier nicht hingehört. Ein belgischer Maler hat sich vor über hundert Jahren genau so gemalt: als einziges echtes Gesicht in einer Menge aus Masken.
+Und kein einziges erwachsenes Gesicht.
 
-Woher wissen diese Menschen, was auf dieser Feier normal ist? Vermutlich von den anderen.
+Stell dir vor, du betrittst diesen Raum. Und jemand reicht dir ebenfalls ein Gesicht.
+
+Würdest du fragen, warum? Oder würdest du es einfach vor dein eigenes halten?
+
+Die meisten von uns würden es halten. Nicht aus Überzeugung. Sondern weil in diesem Raum der Einzige ohne Maske derjenige wäre, der nicht dazugehört.
+
+Achtzehnhundertneunundneunzig malte James Ensor sich selbst, umringt von Masken. Er ist der Einzige mit einem eigenen Gesicht. Und in diesem Gedränge ist er es, der fremd wirkt.
+
+Woher wissen all diese Menschen, was normal ist? Von den anderen.
 
 Und was, wenn es keiner von ihnen weiß?
 
@@ -23,7 +31,7 @@ Du kennst diesen Moment. Du betrittst einen Raum voller Fremder, und für ein pa
 
 Wir lesen die Regeln aus den Gesichtern der anderen ab.
 
-Neunzehnhundertsechzig erzählte eine Fernsehserie namens The Twilight Zone von einer Frau, deren Gesicht unter Verbänden liegt. Sie wurde operiert, damit sie endlich aussieht wie alle anderen. Als die Verbände fallen, sehen wir ein Gesicht, das wir schön nennen würden. Die Ärzte erschrecken. Dann zeigt die Kamera ihre Gesichter. Und es sind Gesichter, die wir als entstellt empfinden würden.
+Neunzehnhundertsechzig erzählte The Twilight Zone von einer Frau, die sich operieren lässt, um endlich auszusehen wie alle anderen. Was unter ihren Verbänden zum Vorschein kommt, muss man nicht erklären. Man muss nur sehen, wie die anderen darauf reagieren.
 
 Normal ist kein Merkmal eines Gesichts. Es ist eine Übereinkunft zwischen vielen.
 
@@ -35,7 +43,7 @@ Alle anderen kennst du nur von außen. Du siehst, wie sie lächeln. Wie sicher s
 
 Du vergleichst also dein Inneres mit dem Äußeren der anderen. Deine Rohfassung mit ihrer Premiere.
 
-Psychologen haben Studierende gefragt, wie oft ihre Kommilitonen traurig oder einsam sind. Sie schätzten deutlich zu niedrig. Solche Gefühle zeigt man nicht, also sieht man sie bei anderen kaum. Und wer das Leid der anderen stärker unterschätzte, fühlte sich selbst einsamer.
+Psychologen haben Studierende gefragt, wie oft ihre Kommilitonen traurig oder einsam sind. Sie schätzten deutlich zu niedrig. Solche Gefühle zeigt man nicht, also sieht man sie bei anderen kaum. Und je stärker jemand das Leid der anderen unterschätzte, desto einsamer fühlte er sich selbst.
 
 Jeder hielt sich für die Ausnahme. In einer Gruppe, die nur aus Ausnahmen bestand.
 
@@ -45,9 +53,9 @@ Die beiden anderen gehörten zum Experiment. Aber selbst wenn drei ahnungslose T
 
 Die Geschichte dazu ist fast zweihundert Jahre alt. Ein Kaiser zieht in Kleidern durch die Stadt, die angeblich nur Kluge sehen können. Niemand sieht etwas. Und jeder schweigt, weil er glaubt, der Einzige zu sein. Wir erinnern uns meistens an das Kind, das ausspricht, dass der Kaiser nichts anhat. Weniger an die Menge davor. Eine ganze Stadt, die dasselbe sieht, nämlich nichts, und gemeinsam applaudiert.
 
-Man könnte meinen, es genügt einer, der die Wahrheit ausspricht. In einem Experiment probierten Menschen Wein, der in Wahrheit aus derselben Flasche stammte. Die meisten schlossen sich dem Urteil der Mehrheit an. Und wer das getan hatte, urteilte danach besonders hart über den Einzigen, der richtig lag. Vor allem dann, wenn andere zusahen.
+Dabei applaudiert die Menge nicht nur aus Angst, sich zu blamieren. Jeder Applaus ist auch ein Beweis für die anderen. Wer klatscht, zeigt seinem Nachbarn, dass die Kleider existieren. Und der Nachbar klatscht zurück.
 
-Wer eine Rolle nur spielt, möchte nicht, dass man es ihm ansieht. Und nichts wirkt überzeugender, als die Rolle bei anderen durchzusetzen.
+Wer eine Rolle nur spielt, achtet besonders streng darauf, dass alle anderen sie auch spielen.
 
 Sieh dir die Feier noch einmal an. Jeder dieser Menschen ist Zuschauer, weil er die anderen beobachtet. Er ist Vorbild, weil die anderen ihn beobachten. Und er ist, ohne es zu wollen, Teil des Drucks, der alle in ihren Rollen hält.
 
@@ -57,13 +65,13 @@ So kann ein System Druck ausüben, ohne dass irgendjemand es steuert. Keine Zent
 
 Ein Gefängnis, das niemand gebaut hat. Und in dem trotzdem jeder die Gitter poliert.
 
-Vier Jahre nach der Frau mit den Verbänden zeigte The Twilight Zone eine Zukunft, in der dieses Gefängnis vollendet ist. Mit neunzehn wählt dort jeder Mensch aus einer kleinen Zahl von Modellen ein neues Gesicht und einen neuen Körper. Eine junge Frau will das nicht. Sie will bleiben, wie sie ist. Ihre Umgebung reagiert nicht mit Strenge, sondern mit Sorge.
+Vier Jahre nach der Frau mit den Verbänden zeigte The Twilight Zone eine Zukunft, in der dieses Gefängnis vollendet ist. Mit neunzehn wählt dort jeder Mensch aus wenigen Modellen ein neues Gesicht und einen neuen Körper. Eine junge Frau will bleiben, wie sie ist. Niemand droht ihr. Alle machen sich Sorgen um sie.
 
-Am Ende kommt sie aus der Verwandlung mit demselben Gesicht wie ihre Freundin. Und sie ist glücklich darüber.
+Am Ende trägt sie das Gesicht ihrer Freundin.
 
 Was von dieser Folge bleibt, ist nicht die Verwandlung. Es ist ihr Lächeln danach.
 
-Die Wirklichkeit arbeitet langsamer. Aber vielleicht nicht anders. Anfang der Neunzigerjahre fragten Forscher Studierende einer amerikanischen Universität, wie wohl sie sich mit dem vielen Trinken auf dem Campus fühlten. Die meisten fühlten sich unwohler, als sie es den anderen zutrauten. Jeder kannte seine eigenen Zweifel. Bei den anderen sah er nur die Partys.
+Die Wirklichkeit arbeitet langsamer. Aber nicht anders. Anfang der Neunzigerjahre fragten Forscher Studierende einer amerikanischen Universität, wie wohl sie sich mit dem vielen Trinken auf dem Campus fühlten. Die meisten fühlten sich unwohler, als sie es den anderen zutrauten. Jeder kannte seine eigenen Zweifel. Bei den anderen sah er nur die Partys.
 
 Im Laufe des Semesters verschob sich etwas. Bei den Männern hatten sich die privaten Einstellungen der Norm angenähert, die sie bei den anderen vermuteten. Einer Norm, die es so nie gegeben hatte.
 
@@ -71,11 +79,11 @@ Sie hatten nicht nur mitgespielt. Sie hatten begonnen, es zu glauben.
 
 Jean-Paul Sartre beschrieb einen Kellner in einem Pariser Café. Seine Bewegungen sind eine Spur zu schnell, seine Verbeugung eine Spur zu tief. Er spielt, ein Kellner zu sein. Aber was, wenn er das jeden Tag tut, zwanzig Jahre lang? Ab wann spielt er nicht mehr?
 
-Der Schriftsteller Kurt Vonnegut hat es einmal so gesagt: Wir sind, was wir vorgeben zu sein. Also sollten wir sehr vorsichtig sein mit dem, was wir vorgeben.
+Kurt Vonnegut hat die Antwort in einem Satz gegeben: Wir sind, was wir vorgeben zu sein. Also sollten wir sehr vorsichtig sein mit dem, was wir vorgeben.
 
-In einer späten Folge der Twilight Zone versammelt ein sterbender, reicher Mann in der Nacht des Karnevals seine Erben. Sie sollen bis Mitternacht Masken tragen, die er für sie ausgesucht hat. Verzerrte, hässliche Gesichter. Um Mitternacht stirbt er. Und als die Erben die Masken abnehmen, haben ihre eigenen Gesichter die Form der Masken angenommen.
+In einer späten Folge der Twilight Zone verlangt ein sterbender Mann von seinen Erben, in der Nacht des Karnevals Masken zu tragen. Um Mitternacht nehmen sie sie ab. Und ihre Gesichter sind nicht mehr dieselben.
 
-Die Folge legt nahe, dass die Masken nur gezeigt haben, was ohnehin in diesen Menschen war. Vielleicht ist es umgekehrt. Vielleicht ist ein Gesicht das, was übrig bleibt, wenn man eine Maske lange genug trägt.
+Die Folge erzählt das als Strafe, als hätten die Masken nur gezeigt, was ohnehin in diesen Menschen war. Doch eigentlich ist es umgekehrt. Ein Gesicht ist das, was übrig bleibt, wenn man eine Maske lange genug trägt.
 
 Irgendwann ist die Maske nicht mehr etwas, das du trägst. Sondern etwas, mit dem du siehst.
 
@@ -89,15 +97,15 @@ Ein amerikanischer Philosoph nannte das vor fast hundert Jahren den generalisier
 
 Das Publikum geht nicht nach Hause, wenn die Vorstellung endet. Es zieht bei dir ein.
 
-Bis hierhin lässt sich vieles beobachten und messen. Was jetzt kommt, ist eine Frage.
+Vielleicht denkst du jetzt, du müsstest einfach aufhören, eine Rolle zu spielen. Die Maske abnehmen. Und darunter liegt dein wahres Ich und wartet.
 
-Vielleicht denkst du, du müsstest einfach aufhören, eine Rolle zu spielen. Die Maske abnehmen. Und darunter liegt dein wahres Ich und wartet.
-
-Aber deine Sprache hast du von anderen Menschen. Deine Vorstellung von Schönheit. Dein Gefühl dafür, was richtig ist. Die Art, wie du lachst. Selbst viele deiner intimsten Wünsche sind in Begegnungen mit anderen entstanden.
+Aber deine Sprache hast du von anderen Menschen. Deine Vorstellung von Schönheit. Dein Gefühl dafür, was richtig ist. Die Art, wie du lachst. Selbst deine intimsten Wünsche sind in Begegnungen mit anderen entstanden.
 
 Noch bevor du sprechen konntest, hast du dich in Gesichtern gesehen, die dich anschauten. Sie haben dir gezeigt, wer du bist, lange bevor du es selbst wissen konntest.
 
-Schau dir die Feier vom Anfang noch einmal an. Erwachsene, die Kindergesichter vor ihre eigenen halten.
+Schau dir die Feier vom Anfang noch einmal an. Das Bild hat sich nicht verändert. Erwachsene, die Kindergesichter vor ihre eigenen halten.
+
+Am Anfang sah es aus, als würden sie ihr Gesicht verstecken. Jetzt sieht es aus, als würden sie zeigen, woraus es gemacht ist.
 
 Vielleicht gibt es hinter all diesen Masken kein ursprüngliches Gesicht, das darauf wartet, entdeckt zu werden. Vielleicht ist das Gesicht selbst aus den Masken entstanden.
 
@@ -111,7 +119,6 @@ Wenn du all diese Einflüsse entfernen würdest, wer genau wäre dann noch übri
 | Studierende unterschätzen Traurigkeit und Einsamkeit der anderen; stärkeres Unterschätzen geht mit mehr Einsamkeit einher | Befund (korrelativ) | Jordan, A. H., Monin, B., Dweck, C. S., Lovett, B. J., John, O. P. & Gross, J. J. (2011). Misery has more company than people think. *Personality and Social Psychology Bulletin*, 37(1), 120–135. |
 | Rauch-Experiment; mit drei ahnungslosen Teilnehmern meldete nur in 38 % der Gruppen jemand den Rauch (im Beobachtungszeitraum von 6 Minuten) | Befund | Latané, B. & Darley, J. M. (1968). Group inhibition of bystander intervention in emergencies. *Journal of Personality and Social Psychology*, 10(3), 215–221. |
 | „Viele denken insgeheim dasselbe, jeder glaubt, allein zu sein“ (pluralistische Ignoranz, im Text nicht benannt) | Theorie | Katz, D. & Allport, F. H. (1931). *Students' Attitudes*. Syracuse; Miller, D. T. & McFarland, C. (1987). *JPSP*, 53(2), 298–305. |
-| Wein aus derselben Flasche; Konformisten bewerten den Abweichler schlechter, besonders öffentlich | Befund | Willer, R., Kuwabara, K. & Macy, M. W. (2009). The false enforcement of unpopular norms. *American Journal of Sociology*, 115(2), 451–490. |
 | Trinkkultur; die Männer verschieben ihre privaten Einstellungen im Semester zur vermuteten Norm, die Frauen nicht | Befund | Prentice, D. A. & Miller, D. T. (1993). Pluralistic ignorance and alcohol use on campus. *Journal of Personality and Social Psychology*, 64(2), 243–256. |
 | Kellner, der spielt, ein Kellner zu sein | Philosophie | Sartre, J.-P. (1943). *L'Être et le néant*, Teil I, Kap. 2 („La mauvaise foi“). |
 | Generalisierter Anderer, innerer Beobachter | Theorie | Mead, G. H. (1934). *Mind, Self, and Society*. University of Chicago Press. |
@@ -119,7 +126,7 @@ Wenn du all diese Einflüsse entfernen würdest, wer genau wäre dann noch übri
 | „Noch bevor du sprechen konntest, hast du dich in Gesichtern gesehen …“ | Theorie / Deutung | Winnicott, D. W. (1967). Mirror-role of mother and family in child development. In *Playing and Reality* (1971). |
 | „Wir sind, was wir vorgeben zu sein …“ | Zitat | Vonnegut, K. (1961/1966). *Mother Night*, Einleitung zur Ausgabe 1966: „We are what we pretend to be, so we must be careful about what we pretend to be.“ |
 | Des Kaisers neue Kleider | Literatur | Andersen, H. C. (1837). *Keiserens nye Klæder*. |
-| „Vielleicht ist das Gesicht selbst aus den Masken entstanden“, Schlussfrage | Gedankenexperiment | eigene Deutung, kein Befund (im Text markiert: „Was jetzt kommt, ist eine Frage.“) |
+| „Wer eine Rolle nur spielt, achtet besonders streng darauf …“, Applaus als Beweis, „Ein Gesicht ist das, was übrig bleibt …“, Schluss | essayistische These | eigene Deutung (angeregt u. a. von Willer, Kuwabara & Macy 2009, *AJS* 115(2)) |
 
 Noch zu prüfen: Wortlaut des Vonnegut-Zitats am Original; Formulierung „in den meisten Gruppen niemand“ (gilt für das 6-Minuten-Fenster).
 
