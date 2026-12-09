@@ -1,106 +1,81 @@
-# „Alle tun nur so, als wären sie normal" – Sprechertext (Endfassung für ElevenLabs)
+# Alle tun nur so, als wären sie normal – Skript v2 (Mystery-Essay)
 
-Der Block unten ist reiner Sprechertext und kann unverändert in ElevenLabs eingefügt werden.
-1.267 Wörter ≈ 8:15–8:45 bei ElevenLabs-typischem ruhigem Tempo (ca. 145–155 Wörter/min).
+Neue Ausrichtung (Dez. 2026): Einstieg mit dem Foto der Feier, Bilder und Filmszenen als Teil der
+Argumentation, Wissenschaft als Fundament statt Hauptattraktion. Vorfassung: `SKRIPT_v1.md`.
+Etwa 1294 Wörter, bei ruhigem Tempo etwa 8:40 Minuten Sprechzeit (Messwert v1: 2,49 Wörter/s).
 
-```text
-New York, Ende der Sechzigerjahre.
+## Sprechertext (für ElevenLabs)
 
-Ein junger Mann sitzt in einem Raum der Columbia University und füllt einen Fragebogen aus. Neben ihm zwei andere Studenten. Niemand spricht.
+```
+Schau dir dieses Bild an.
 
-Nach einigen Minuten dringt durch ein Lüftungsgitter in der Wand dünner, weißer Rauch.
+Fünf Erwachsene auf einer Feier. Festlich gekleidet. Blumen, Schmuck, ein sorgfältig eingerichtetes Wohnzimmer. Und jeder von ihnen hält das Gesicht eines Kindes vor sein eigenes.
 
-Der junge Mann bemerkt ihn. Er schaut zu den anderen beiden.
+Nach ein paar Sekunden wirkt das kaum noch seltsam. Nicht, weil es normal wäre. Sondern weil alle es tun.
 
-Sie schreiben weiter.
+Wäre nur einer von ihnen maskiert, würde er uns sofort auffallen. So aber wäre vermutlich der Einzige ohne Maske derjenige, der hier nicht hingehört. Ein belgischer Maler hat sich vor über hundert Jahren genau so gemalt: als einziges echtes Gesicht in einer Menge aus Masken.
 
-Also schreibt er auch weiter.
+Woher wissen diese Menschen, was auf dieser Feier normal ist? Vermutlich von den anderen.
 
-Der Rauch wird dichter, bis die Luft im ganzen Raum grau ist. Die drei husten, reiben sich die Augen, wedeln den Rauch von ihren Blättern. Und beantworten weiter Fragen.
+Und was, wenn es keiner von ihnen weiß?
 
-Was er nicht weiß: Die beiden anderen gehören zum Experiment. Sie sollen den Rauch ignorieren. Untersucht wird nur er.
+Du kennst diesen Moment. Du betrittst einen Raum voller Fremder, und für ein paar Sekunden tust du nichts, außer zu beobachten. Wie laut man hier spricht. Wann man lacht. Wie nah man beieinandersteht. Erst dann bewegst du dich.
 
-Wer allein im Raum saß, meldete den Rauch in drei von vier Fällen. Saßen die beiden ruhigen Eingeweihten dabei, stand von zehn Teilnehmern nur einer auf und sagte Bescheid.
+Wir lesen die Regeln aus den Gesichtern der anderen ab.
 
-Später hatten viele eine Erklärung. Dampf aus der Klimaanlage. Nebel aus einem Labor. Zwei vermuteten ein Wahrheitsgas, das sie dazu bringen sollte, ehrlich zu antworten.
+Neunzehnhundertsechzig erzählte eine Fernsehserie namens The Twilight Zone von einer Frau, deren Gesicht unter Verbänden liegt. Sie wurde operiert, damit sie endlich aussieht wie alle anderen. Als die Verbände fallen, sehen wir ein Gesicht, das wir schön nennen würden. Die Ärzte erschrecken. Dann zeigt die Kamera ihre Gesichter. Und es sind Gesichter, die wir als entstellt empfinden würden.
 
-Keiner sagte: Ich bin sitzen geblieben, weil die anderen sitzen geblieben sind.
+Normal ist kein Merkmal eines Gesichts. Es ist eine Übereinkunft zwischen vielen.
 
-Es gab noch eine dritte Variante. Drei echte Teilnehmer, keine Eingeweihten.
+Nur hat diese Übereinkunft einen blinden Fleck. Die Gesichter der anderen zeigen nicht, was in ihnen vorgeht. Sie zeigen nur, was sie für angemessen halten.
 
-In weniger als vier von zehn dieser Gruppen meldete überhaupt jemand den Rauch.
-
-Jeder schaute zu den anderen und sah ruhige Gesichter. Und hinter jedem dieser ruhigen Gesichter saß jemand, der genau dasselbe tat.
-
-Stell dir jetzt einen größeren Raum vor. Hundert Menschen.
-
-Jeder von ihnen hat das Gefühl, irgendwie anders zu sein als die anderen. Also beobachten sie einander. Wie die anderen sprechen. Wann sie lachen. Worüber man sich aufregt. Und jeder passt sich an, nur ein kleines bisschen.
-
-Nach einer Weile verhalten sich alle vollkommen normal.
-
-Und vielleicht ist in diesem Raum kein einziger Mensch, der sich so fühlt, wie er sich verhält. Hundert Menschen imitieren etwas, das keiner von ihnen ist. Und jeder hält die anderen für das Original.
-
-Du kennst dich von innen. Deine Zweifel. Die Gedanken um drei Uhr nachts.
+Dich selbst kennst du von innen. Deine Zweifel. Die Sätze, die du dir vorher zurechtlegst. Die Gedanken um drei Uhr nachts.
 
 Alle anderen kennst du nur von außen. Du siehst, wie sie lächeln. Wie sicher sie in Besprechungen nicken. Wie selbstverständlich sie wissen, wann man auf einer Party lacht.
 
 Du vergleichst also dein Inneres mit dem Äußeren der anderen. Deine Rohfassung mit ihrer Premiere.
 
-In mehreren Studien sollten Studierende schätzen, wie oft ihre Kommilitonen traurig oder einsam waren. Sie schätzten deutlich zu niedrig. Solche Gefühle behält man für sich, also sieht man sie bei anderen kaum. Und wer das Leid der anderen am stärksten unterschätzte, fühlte sich selbst am einsamsten.
+Psychologen haben Studierende gefragt, wie oft ihre Kommilitonen traurig oder einsam sind. Sie schätzten deutlich zu niedrig. Solche Gefühle zeigt man nicht, also sieht man sie bei anderen kaum. Und wer das Leid der anderen stärker unterschätzte, fühlte sich selbst einsamer.
 
 Jeder hielt sich für die Ausnahme. In einer Gruppe, die nur aus Ausnahmen bestand.
 
-Ein Soziologe beschrieb den Alltag einmal als Theater mit Vorderbühne und Hinterbühne. Von uns selbst kennen wir beide. Von den anderen sehen wir fast nur die Vorderbühne.
+Ende der Sechzigerjahre sitzt ein junger Mann in einem kleinen, nüchternen Raum und füllt einen Fragebogen aus. Durch ein Lüftungsgitter dringt Rauch. Er schaut zu den anderen beiden. Sie schreiben weiter. Also schreibt er auch weiter.
 
-Und so sitzt jeder im Publikum und denkt: Die anderen spielen gar nicht. Die sind wirklich so.
+Die beiden anderen gehörten zum Experiment. Aber selbst wenn drei ahnungslose Teilnehmer zusammensaßen, meldete in den meisten Gruppen niemand den Rauch. Jeder schaute zu den anderen und sah ruhige Gesichter. Und hinter jedem dieser ruhigen Gesichter saß jemand, der genau dasselbe tat.
 
-Die Sozialpsychologie nennt das, was im verrauchten Raum geschah, pluralistische Ignoranz. Viele Menschen denken insgeheim ähnlich, aber jeder glaubt, mit seiner Meinung allein zu sein.
+Die Geschichte dazu ist fast zweihundert Jahre alt. Ein Kaiser zieht in Kleidern durch die Stadt, die angeblich nur Kluge sehen können. Niemand sieht etwas. Und jeder schweigt, weil er glaubt, der Einzige zu sein. Wir erinnern uns meistens an das Kind, das ausspricht, dass der Kaiser nichts anhat. Weniger an die Menge davor. Eine ganze Stadt, die dasselbe sieht, nämlich nichts, und gemeinsam applaudiert.
 
-Nicht jede Norm entsteht so. Viele teilen wir wirklich. Aber manche bestehen nur, weil jeder sie bei den anderen vermutet.
+Man könnte meinen, es genügt einer, der die Wahrheit ausspricht. In einem Experiment probierten Menschen Wein, der in Wahrheit aus derselben Flasche stammte. Die meisten schlossen sich dem Urteil der Mehrheit an. Und wer das getan hatte, urteilte danach besonders hart über den Einzigen, der richtig lag. Vor allem dann, wenn andere zusahen.
 
-Anfang der Neunzigerjahre fragten Forscher in Princeton Studierende, wie wohl sie sich mit dem vielen Trinken auf dem Campus fühlten. Und wie wohl sich der durchschnittliche Student damit fühle.
+Wer eine Rolle nur spielt, möchte nicht, dass man es ihm ansieht. Und nichts wirkt überzeugender, als die Rolle bei anderen durchzusetzen.
 
-Die meisten fühlten sich selbst deutlich unwohler, als sie es den anderen zutrauten. Jeder kannte seine eigenen Zweifel. Bei den anderen sah er nur die Partys.
-
-Eine ganze Universität hielt eine Trinkkultur am Leben, die jeder für die Kultur der anderen hielt.
+Sieh dir die Feier noch einmal an. Jeder dieser Menschen ist Zuschauer, weil er die anderen beobachtet. Er ist Vorbild, weil die anderen ihn beobachten. Und er ist, ohne es zu wollen, Teil des Drucks, der alle in ihren Rollen hält.
 
 Jeder kopiert. Und jeder ist gleichzeitig die Vorlage für alle anderen.
-
-Hans Christian Andersen hat diese Geschichte schon 1837 erzählt. Niemand sieht die Kleider des Kaisers. Aber jeder glaubt, er sei der Einzige.
-
-Wir erinnern uns meistens an das Kind, das ausspricht, dass der Kaiser nichts anhat. Weniger an die Menge davor. Eine ganze Stadt, die dasselbe sieht, nämlich nichts, und gemeinsam applaudiert.
-
-Man könnte meinen, es genügt einer, der es ausspricht. Ein Experiment aus dem Jahr 2009 legt nahe, dass es so einfach nicht ist.
-
-Die Teilnehmer bewerteten drei Weinproben. Sie wussten nicht, dass alle aus derselben Flasche stammten und eine mit Essig versetzt war. Vorher sahen sie die Urteile anderer Verkoster. Die meisten lobten eine Probe und verrissen eine andere, die genau gleich war. Nur einer urteilte richtig.
-
-Viele Teilnehmer schlossen sich der Mehrheit an.
-
-Danach sollten sie einschätzen, wie viel dieser eine Abweichler von Wein verstand. Je stärker sich jemand selbst angepasst hatte, desto schlechter beurteilte er ihn. Vor allem dann, wenn das Urteil öffentlich war.
-
-Die Forscher vermuten: Wer eine Norm nur spielt, möchte nicht, dass man es ihm ansieht. Und nichts wirkt überzeugender, als die Norm bei anderen durchzusetzen.
-
-Denk noch einmal an den verrauchten Raum. Jeder der drei war Zuschauer, weil er die anderen beobachtete. Er war Vorbild, weil die anderen ihn beobachteten. Und er war, ohne es zu wollen, Teil des Drucks, der alle auf ihren Stühlen hielt.
-
-Jeder Mensch, an dem du dich orientierst, orientiert sich auch an dir. Jeder Blick, den du fürchtest, kommt von jemandem, der selbst Blicke fürchtet.
 
 So kann ein System Druck ausüben, ohne dass irgendjemand es steuert. Keine Zentrale. Kein Anführer. Nur Menschen, die gleichzeitig Wärter und Gefangene sind.
 
 Ein Gefängnis, das niemand gebaut hat. Und in dem trotzdem jeder die Gitter poliert.
 
-Die Forscher in Princeton befragten Studierende auch zu Beginn eines Semesters und noch einmal im Dezember.
+Vier Jahre nach der Frau mit den Verbänden zeigte The Twilight Zone eine Zukunft, in der dieses Gefängnis vollendet ist. Mit neunzehn wählt dort jeder Mensch aus einer kleinen Zahl von Modellen ein neues Gesicht und einen neuen Körper. Eine junge Frau will das nicht. Sie will bleiben, wie sie ist. Ihre Umgebung reagiert nicht mit Strenge, sondern mit Sorge.
 
-Bei den Frauen veränderte sich wenig. Bei den Männern schon. Ihre privaten Einstellungen hatten sich in Richtung der Norm verschoben, die sie bei den anderen vermuteten. Einer Norm, die es so gar nicht gab.
+Am Ende kommt sie aus der Verwandlung mit demselben Gesicht wie ihre Freundin. Und sie ist glücklich darüber.
+
+Was von dieser Folge bleibt, ist nicht die Verwandlung. Es ist ihr Lächeln danach.
+
+Die Wirklichkeit arbeitet langsamer. Aber vielleicht nicht anders. Anfang der Neunzigerjahre fragten Forscher Studierende einer amerikanischen Universität, wie wohl sie sich mit dem vielen Trinken auf dem Campus fühlten. Die meisten fühlten sich unwohler, als sie es den anderen zutrauten. Jeder kannte seine eigenen Zweifel. Bei den anderen sah er nur die Partys.
+
+Im Laufe des Semesters verschob sich etwas. Bei den Männern hatten sich die privaten Einstellungen der Norm angenähert, die sie bei den anderen vermuteten. Einer Norm, die es so nie gegeben hatte.
 
 Sie hatten nicht nur mitgespielt. Sie hatten begonnen, es zu glauben.
 
-Jean-Paul Sartre beschrieb einen Kellner in einem Pariser Café. Seine Bewegungen sind eine Spur zu schnell, seine Verbeugung eine Spur zu tief. Er ist kein Kellner, schrieb Sartre. Er spielt, ein Kellner zu sein.
+Jean-Paul Sartre beschrieb einen Kellner in einem Pariser Café. Seine Bewegungen sind eine Spur zu schnell, seine Verbeugung eine Spur zu tief. Er spielt, ein Kellner zu sein. Aber was, wenn er das jeden Tag tut, zwanzig Jahre lang? Ab wann spielt er nicht mehr?
 
-Aber was, wenn er das jeden Tag tut, zwanzig Jahre lang? Ab wann spielt er nicht mehr?
+Der Schriftsteller Kurt Vonnegut hat es einmal so gesagt: Wir sind, was wir vorgeben zu sein. Also sollten wir sehr vorsichtig sein mit dem, was wir vorgeben.
 
-Wir sehen uns selbst zu einem großen Teil so, wie wir glauben, dass andere uns sehen. Die Rolle bleibt also nicht draußen. Sie sickert nach innen.
+In einer späten Folge der Twilight Zone versammelt ein sterbender, reicher Mann in der Nacht des Karnevals seine Erben. Sie sollen bis Mitternacht Masken tragen, die er für sie ausgesucht hat. Verzerrte, hässliche Gesichter. Um Mitternacht stirbt er. Und als die Erben die Masken abnehmen, haben ihre eigenen Gesichter die Form der Masken angenommen.
 
-Vielleicht kennst du das. Eine Meinung, die du anfangs nur vertreten hast, um dazuzugehören. Und von der du heute nicht mehr sagen kannst, ob sie deine eigene ist.
+Die Folge legt nahe, dass die Masken nur gezeigt haben, was ohnehin in diesen Menschen war. Vielleicht ist es umgekehrt. Vielleicht ist ein Gesicht das, was übrig bleibt, wenn man eine Maske lange genug trägt.
 
 Irgendwann ist die Maske nicht mehr etwas, das du trägst. Sondern etwas, mit dem du siehst.
 
@@ -110,40 +85,96 @@ Oder?
 
 Achte einmal darauf, was in deinem Kopf passiert, wenn niemand da ist. Du erklärst dich. Du rechtfertigst dich. Du führst Gespräche mit Menschen, die nicht im Raum sind.
 
-Die Soziologie nennt das den generalisierten Anderen. Die Haltungen all der Menschen, unter denen wir aufgewachsen sind, verdichten sich zu einem inneren Beobachter, der weiterspricht, auch wenn der Raum leer ist.
+Ein amerikanischer Philosoph nannte das vor fast hundert Jahren den generalisierten Anderen. Die Blicke all der Menschen, unter denen wir aufgewachsen sind, verdichten sich zu einem inneren Beobachter, der weiterspricht, auch wenn der Raum leer ist.
 
 Das Publikum geht nicht nach Hause, wenn die Vorstellung endet. Es zieht bei dir ein.
 
-Vielleicht denkst du jetzt, du müsstest einfach aufhören, eine Rolle zu spielen. Dass irgendwo unter all diesen Erwartungen dein wahres Ich liegt und darauf wartet, gefunden zu werden.
+Bis hierhin lässt sich vieles beobachten und messen. Was jetzt kommt, ist eine Frage.
 
-Aber deine Sprache hast du von anderen Menschen. Deine Vorstellung von Schönheit. Deine moralischen Überzeugungen. Die Art, wie du lachst. Selbst viele deiner intimsten Wünsche sind in Begegnungen mit anderen entstanden.
+Vielleicht denkst du, du müsstest einfach aufhören, eine Rolle zu spielen. Die Maske abnehmen. Und darunter liegt dein wahres Ich und wartet.
 
-Du hast dein ganzes Leben damit verbracht, Teile anderer Menschen in dich aufzunehmen. Und irgendwann hast du angefangen, diese Sammlung „Ich“ zu nennen.
+Aber deine Sprache hast du von anderen Menschen. Deine Vorstellung von Schönheit. Dein Gefühl dafür, was richtig ist. Die Art, wie du lachst. Selbst viele deiner intimsten Wünsche sind in Begegnungen mit anderen entstanden.
+
+Noch bevor du sprechen konntest, hast du dich in Gesichtern gesehen, die dich anschauten. Sie haben dir gezeigt, wer du bist, lange bevor du es selbst wissen konntest.
+
+Schau dir die Feier vom Anfang noch einmal an. Erwachsene, die Kindergesichter vor ihre eigenen halten.
 
 Vielleicht gibt es hinter all diesen Masken kein ursprüngliches Gesicht, das darauf wartet, entdeckt zu werden. Vielleicht ist das Gesicht selbst aus den Masken entstanden.
 
 Wenn du all diese Einflüsse entfernen würdest, wer genau wäre dann noch übrig?
 ```
 
-## Einordnung (Fakt / Deutung / Gedankenexperiment)
+## Wissenschaftliche Quellen
 
-| Passage | Art | Quelle |
+| Stelle im Text | Einordnung | Quelle |
 |---|---|---|
-| Verrauchter Raum (allein 75 %, mit zwei passiven Eingeweihten 1 von 10, drei echte Teilnehmer 38 % der Gruppen; Erklärungen wie Klimaanlage, „Wahrheitsgas") | belegt | Latané & Darley (1968), *Group inhibition of bystander intervention in emergencies*, JPSP 10(3), 215–221 |
-| Hundert Menschen im Raum | Gedankenexperiment | – |
-| Unterschätzte negative Gefühle anderer, Zusammenhang mit Einsamkeit | belegt (Zusammenhang, Richtung offen) | Jordan, Monin, Dweck, Lovett, John & Gross (2011), *Misery has more company than people think*, PSPB 37(1), 120–135 |
-| Vorderbühne / Hinterbühne | Theorie | Erving Goffman (1959), *The Presentation of Self in Everyday Life* |
-| Pluralistische Ignoranz, Princeton (eigenes Unbehagen größer als bei anderen vermutet) | belegt | Prentice & Miller (1993), JPSP 64(2), 243–256; Begriff: Katz & Allport (1931) |
-| Princeton, Semesterverlauf: Männer verschieben private Einstellung zur vermeintlichen Norm, Frauen nicht | belegt (laut Abstract, Studie 3) | Prentice & Miller (1993) |
-| Kaiser | Literatur | H. C. Andersen (1837) |
-| Wein: drei Proben aus derselben Flasche, eine mit Essig; Konformisten bewerten den Abweichler schlechter, v. a. öffentlich | belegt | Willer, Kuwabara & Macy (2009), *The False Enforcement of Unpopular Norms*, AJS 115(2) |
-| „Wer eine Norm nur spielt …" | theoretische Erklärung der Autoren | ebd. |
-| Zuschauer / Vorbild / Druck; Gefängnis, das niemand gebaut hat | Deutung | – |
-| Kellner | Philosophie | Jean-Paul Sartre (1943), *Das Sein und das Nichts* |
-| Wir sehen uns, wie wir glauben, dass andere uns sehen | Theorie | Charles H. Cooley (1902), „looking-glass self" |
-| Generalisierter Anderer | Theorie | George H. Mead (1934), *Mind, Self, and Society* |
-| Gesicht aus Masken, Schlussfrage | philosophische Möglichkeit | – |
+| Studierende unterschätzen Traurigkeit und Einsamkeit der anderen; stärkeres Unterschätzen geht mit mehr Einsamkeit einher | Befund (korrelativ) | Jordan, A. H., Monin, B., Dweck, C. S., Lovett, B. J., John, O. P. & Gross, J. J. (2011). Misery has more company than people think. *Personality and Social Psychology Bulletin*, 37(1), 120–135. |
+| Rauch-Experiment; mit drei ahnungslosen Teilnehmern meldete nur in 38 % der Gruppen jemand den Rauch (im Beobachtungszeitraum von 6 Minuten) | Befund | Latané, B. & Darley, J. M. (1968). Group inhibition of bystander intervention in emergencies. *Journal of Personality and Social Psychology*, 10(3), 215–221. |
+| „Viele denken insgeheim dasselbe, jeder glaubt, allein zu sein“ (pluralistische Ignoranz, im Text nicht benannt) | Theorie | Katz, D. & Allport, F. H. (1931). *Students' Attitudes*. Syracuse; Miller, D. T. & McFarland, C. (1987). *JPSP*, 53(2), 298–305. |
+| Wein aus derselben Flasche; Konformisten bewerten den Abweichler schlechter, besonders öffentlich | Befund | Willer, R., Kuwabara, K. & Macy, M. W. (2009). The false enforcement of unpopular norms. *American Journal of Sociology*, 115(2), 451–490. |
+| Trinkkultur; die Männer verschieben ihre privaten Einstellungen im Semester zur vermuteten Norm, die Frauen nicht | Befund | Prentice, D. A. & Miller, D. T. (1993). Pluralistic ignorance and alcohol use on campus. *Journal of Personality and Social Psychology*, 64(2), 243–256. |
+| Kellner, der spielt, ein Kellner zu sein | Philosophie | Sartre, J.-P. (1943). *L'Être et le néant*, Teil I, Kap. 2 („La mauvaise foi“). |
+| Generalisierter Anderer, innerer Beobachter | Theorie | Mead, G. H. (1934). *Mind, Self, and Society*. University of Chicago Press. |
+| Selbstbild aus dem Blick der anderen (Hintergrund) | Theorie | Cooley, C. H. (1902). *Human Nature and the Social Order* („looking-glass self“). |
+| „Noch bevor du sprechen konntest, hast du dich in Gesichtern gesehen …“ | Theorie / Deutung | Winnicott, D. W. (1967). Mirror-role of mother and family in child development. In *Playing and Reality* (1971). |
+| „Wir sind, was wir vorgeben zu sein …“ | Zitat | Vonnegut, K. (1961/1966). *Mother Night*, Einleitung zur Ausgabe 1966: „We are what we pretend to be, so we must be careful about what we pretend to be.“ |
+| Des Kaisers neue Kleider | Literatur | Andersen, H. C. (1837). *Keiserens nye Klæder*. |
+| „Vielleicht ist das Gesicht selbst aus den Masken entstanden“, Schlussfrage | Gedankenexperiment | eigene Deutung, kein Befund (im Text markiert: „Was jetzt kommt, ist eine Frage.“) |
 
-Noch am Original zu prüfen (Volltexte waren aus der Umgebung nicht abrufbar): die
-Erklärungen der Teilnehmer im Rauch-Experiment (inkl. „Wahrheitsgas") und die genaue
-Formulierung des Semesterbefunds bei Prentice & Miller.
+Noch zu prüfen: Wortlaut des Vonnegut-Zitats am Original; Formulierung „in den meisten Gruppen niemand“ (gilt für das 6-Minuten-Fenster).
+
+## Konkrete visuelle Schlüsselstellen
+
+1. **Die Feier (Anfang):** Das vorhandene Kodachrome mit den Kindergesichtern, lange stehend. Langsame Fahrt von Gesicht zu Gesicht.
+   Bei „Und was, wenn es keiner von ihnen weiß?“ visuelle Stille.
+2. **Ensor:** „Selbstbildnis mit Masken“ als Antwort auf „der Einzige ohne Maske“. Fahrt auf sein Gesicht zwischen den Masken.
+3. **Eye of the Beholder:** Verbände, dann die Gesichter der Ärzte. Gezeigt wird nur das Prinzip der Umkehrung, als kurzer Ausschnitt oder als eigene Collage.
+4. **Rohfassung / Premiere:** Kontaktabzug oder ein Gesicht, das sich in Papierkanten öffnet.
+5. **Der Rauchraum:** die vorhandene Collage (rote Köpfe, Papier-Rauch) als eine durchgehende Einstellung.
+6. **Die Feier, zweiter Blick („Sieh dir die Feier noch einmal an“):** dasselbe Foto, jetzt mit Blicklinien zwischen den Personen. Zuschauer, Vorbild, Druck.
+7. **Gitter:** Collage, ein Mensch poliert die Stäbe von innen.
+8. **Number 12:** die Reihe der gleichen Modelle, dann das Lächeln. Die Kamera bleibt auf dem Lächeln.
+9. **Kellner:** ein Fundfoto aus einem Pariser Café. Zwei Aufnahmen desselben Typs, einmal jung, einmal alt.
+10. **The Masks:** Masken ab, Gesichter in Maskenform. Danach harter Schnitt auf die Maskenball-Gruppe (vorhandenes Foto).
+11. **Inneres Publikum:** Wohnzimmer mit Person auf dem Sofa, davor ein stilles Publikum (Collage).
+12. **Schluss:** zurück zur Feier vom Anfang, jetzt in Korallenrot auf den Kindergesichtern. Dann das „Ich“ aus Fragmenten, das zerfällt. Schwarz.
+
+## Film- und Kunstreferenzen
+
+| Werk | Wofür im Video | Daten / Rechte |
+|---|---|---|
+| The Twilight Zone, **„Eye of the Beholder“** | „Normal“ ist eine Übereinkunft der Mehrheit, kein Merkmal | Staffel 2, Folge 6, Erstausstrahlung 11.11.1960. Buch: Rod Serling, Regie: Douglas Heyes. © CBS |
+| The Twilight Zone, **„Number 12 Looks Just Like You“** | Konformität ohne Gewalt, mit Fürsorge; das Glück am Ende | Staffel 5, Folge 17, 24.01.1964. Buch: John Tomerlin & Charles Beaumont, nach Beaumonts Erzählung „The Beautiful People“ (1952). © CBS |
+| The Twilight Zone, **„The Masks“** | Maske wird Gesicht. Der Text liest die Folge bewusst gegen ihre eigene Moral. | Staffel 5, Folge 25, 20.03.1964. Buch: Rod Serling, Regie: Ida Lupino. © CBS |
+| The Twilight Zone, „Five Characters in Search of an Exit“ | Nicht im Text. Optional als Bild: Figuren, die nur ihre Rolle kennen. Titel nach Pirandello. | Staffel 3, Folge 14, 22.12.1961. Buch: Rod Serling nach Marvin Petal. © CBS |
+| James Ensor, **„Selbstbildnis mit Masken“** (1899) | einziges echtes Gesicht unter Masken | Menard Art Museum, Komaki (bitte prüfen). Ensor †1949, daher gemeinfrei |
+| James Ensor, „Die Intrige“ (1890) | Alternativ: Gesellschaft aus Masken | Königliches Museum der Schönen Künste Antwerpen. Gemeinfrei |
+| Vilhelm Pedersen, Illustrationen zu „Des Kaisers neue Kleider“ (1849) | Kaiser-Passage | gemeinfrei |
+| René Magritte, „Die Liebenden“ (1928) | nur als Inspiration für eigene Collagen | Magritte †1967, bis 2037 geschützt, nicht zeigen |
+
+**Filmausschnitte rechtlich:**
+- Twilight Zone ist urheberrechtlich geschützt (CBS/Paramount). In Deutschland ist ein kurzer Ausschnitt nur als Zitat möglich (§ 51 UrhG). Dafür braucht es eine echte inhaltliche Auseinandersetzung, die der Text jeweils leistet: Beschreibung, Deutung, Gegenlesart. Außerdem einen Quellenhinweis.
+- YouTube Content ID kann trotzdem greifen.
+- Alternative: nur Standbilder plus Beschreibung, oder eigene Collagen nach Motiven der Folgen.
+
+## Dramaturgische Änderungen
+
+- **Einstieg:** Statt einer Rekonstruktion des Experiments (über eine Minute bis zum Kern) steht in Sekunde 1 ein echtes Bild als Rätsel. Die Kernfrage „Woher wissen sie, was normal ist?“ fällt nach etwa 40 Sekunden.
+- **Die Feier als roter Faden:** Das Foto kehrt dreimal zurück, jedes Mal mit neuer Bedeutung.
+  - Rätsel: Masken wirken normal, weil alle sie tragen.
+  - System: Jeder ist Zuschauer, Vorbild und Druck zugleich.
+  - Schluss: Erwachsene halten Kindergesichter vor ihre eigenen, das Ich entsteht aus den Gesichtern der anderen.
+- **Bogen:**
+  - sichtbares Rätsel
+  - vertraute Beobachtung (der fremde Raum)
+  - Erklärung (Übereinkunft, blinder Fleck, Inneres und Äußeres)
+  - verstörende Konsequenz (Durchsetzung ungeteilter Normen, Gefängnis ohne Erbauer, Number 12)
+  - Erkenntnis (die gespielte Rolle wird geglaubt, Maske wird Gesicht, inneres Publikum)
+  - offene Frage
+- **Wissenschaft verdichtet:**
+  - Vier Studien bleiben, jede trägt genau einen neuen Gedanken: Unterschätzen, Rauch, Durchsetzen, Verinnerlichen.
+  - Prozentzahlen, Universitätsnamen und Fachbegriffe sind weitgehend gestrichen.
+  - Goffmans Vorder- und Hinterbühne ist entfallen, weil „Rohfassung und Premiere“ denselben Gedanken trägt.
+- **Fiktion als Gedankenexperiment:** Die drei Twilight-Zone-Folgen tragen je einen Schritt der Argumentation: Normal ist relativ, Konformität geschieht aus Fürsorge, die Maske wird zum Gesicht. „The Masks“ wird bewusst gegen die eigene Moral gelesen.
+- **Fakt und Frage getrennt:** Der Satz „Bis hierhin lässt sich vieles beobachten und messen. Was jetzt kommt, ist eine Frage.“ markiert den Übergang vom Befund zur Philosophie.
+- **Erhalten:** alle sieben Kerngedanken und die festen Sätze (Rohfassung und Premiere, Jeder kopiert, Gefängnis und Gitter, Maske und Sehen, Publikum zieht ein, Gesicht aus Masken, Schlussfrage). Kein Fazit, keine Selbsthilfe-Botschaft, kein Outro.
