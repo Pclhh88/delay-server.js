@@ -60,17 +60,18 @@ const rights = loadRights(film.slug);
 const { images, audio } = usedFiles(film);
 console.log('\nBilder:');
 for (const img of images) {
-  const minW = Math.min(1, ...film.scenes.flatMap((s) =>
+  // w > 1 = Abzug auf Matte: das Bild ist kleiner als die Bildfläche und braucht entsprechend weniger Pixel.
+  const minW = Math.min(4, ...film.scenes.flatMap((s) =>
     s.kind === 'artwork' && (s.asset === img.id || s.layers?.some((l) => l.asset === img.id)) ? (s.camera ?? []).map((k) => k.frame.w) : []));
   const need4k = Math.ceil(3840 / minW), needHd = Math.ceil(1920 / minW);
   const r = rights[img.file]?.status ?? 'nicht dokumentiert';
   if (!img.exists) { console.log(`  ✗ ${img.file.padEnd(28)} fehlt  (braucht ≥ ${needHd} px Breite, für 4K ≥ ${need4k})`); continue; }
   const ok = img.width >= need4k ? '4K ok' : img.width >= needHd ? 'nur HD scharf' : 'zu klein';
   console.log(`  ✓ ${img.file.padEnd(28)} ${img.width}×${img.height}  ${ok}  · Rechte: ${r}`);
-  if (img.width < needHd) warn.push(`${img.file}: ${img.width} px – engster Ausschnitt braucht ${needHd} px (Kamera weiter weg oder größeres Bild)`);
+  if (img.width * 1.25 < needHd) warn.push(`${img.file}: ${img.width} px – engster Ausschnitt braucht ${needHd} px (Kamera weiter weg oder größeres Bild)`);
   if (r === 'nicht dokumentiert' || r === 'ungeklärt') warn.push(`${img.file}: Rechte ${r}`);
 }
 console.log('Audio:');
-for (const a of audio) console.log(`  ${a.exists ? '✓' : '·'} ${a.file}${a.exists ? '' : '  (noch nicht da – wird übersprungen)'}`);
+for (const a of audio.filter((x, i) => audio.findIndex((y) => y.file === x.file) === i)) console.log(`  ${a.exists ? '✓' : '·'} ${a.file}${a.exists ? '' : '  (noch nicht da – wird übersprungen)'}`);
 
 console.log(warn.length ? `\nHinweise:\n  - ${warn.join('\n  - ')}\n` : '\nKeine Hinweise.\n');

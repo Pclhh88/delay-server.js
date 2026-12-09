@@ -76,8 +76,9 @@ export type ArtworkScene = SceneBase & {
   kind: 'artwork';
   asset: string;
   /** Passgenaue freigestellte Ebenen (gleiche Pixelmaße wie `asset`) für kontrollierte Parallaxe.
-   *  depth 0 = Bildebene, 0.1–0.3 = leicht davor. */
-  layers?: { asset: string; depth: number }[];
+   *  depth 0 = Bildebene, 0.1–0.3 = leicht davor. show = [ein, aus] in s relativ zur Szene
+   *  (weiche Blende von 0,8 s), z. B. damit sich ein Bild Teil für Teil zusammensetzt. */
+  layers?: { asset: string; depth: number; show?: [number, number?] }[];
   camera?: CameraKey[];
   marks?: Mark[];
   /** Farbe außerhalb des Bildes, falls der Ausschnitt breiter ist als das Bild. */
@@ -93,6 +94,10 @@ export type AudioTrack = {
   file: string;
   /** Beginn auf der Filmzeitachse (s). */
   start?: number;
+  /** Ausschnitt aus der Quelldatei (s): von / bis. So lassen sich in eine durchlaufende
+   *  Sprecheraufnahme bewusste Stillen einfügen. */
+  from?: number;
+  to?: number;
   /** Lautstärke-Hüllkurve: [Zeit absolut (s), Faktor 0..1]. Dazwischen linear. */
   volume?: [number, number][];
 };

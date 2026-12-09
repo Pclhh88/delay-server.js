@@ -1,3 +1,6 @@
 # Renderings werden nicht versioniert
 */output/
 # Bilder und Audio: bitte bewusst einchecken (Rechte prüfen!), daher nicht ignoriert.
+
+# Fundstücke mit ungeklärten Rechten: Repo ist öffentlich -> nicht einchecken
+*/assets/fund/

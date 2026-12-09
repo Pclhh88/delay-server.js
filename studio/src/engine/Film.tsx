@@ -59,9 +59,11 @@ const Track: React.FC<{ film: FilmT; track: AudioTrack; missing?: boolean }> = (
   const start = track.start ?? 0;
   const env = track.volume;
   return (
-    <Sequence from={toFrames(start, fps)} layout="none" name={`Audio ${track.file}`}>
+    <Sequence from={toFrames(start, fps)} layout="none" name={`Audio ${track.file}${track.from !== undefined ? ` ${track.from.toFixed(1)}–${track.to?.toFixed(1) ?? ''}` : ''}`}>
       <Html5Audio
         src={src(film, track.file)}
+        trimBefore={track.from !== undefined ? toFrames(track.from, fps) : undefined}
+        durationInFrames={track.to !== undefined ? toFrames(track.to - (track.from ?? 0), fps) : undefined}
         volume={(f) => {
           if (!env || env.length === 0) return 1;
           const t = start + f / fps;
@@ -107,6 +109,8 @@ const SceneBody: React.FC<{ scene: Scene; t: number; film: FilmT; assets: AssetI
   return <Artwork scene={scene} t={t} film={film} assets={assets} />;
 };
 
+const LAYER_FADE = 0.8;
+
 /** Platzhalter-Größe für fehlende Assets (16:9, groß genug für Kamerafahrten). */
 const PH = { width: 3840, height: 2160 };
 
@@ -119,13 +123,20 @@ const Artwork: React.FC<{ scene: ArtworkScene; t: number; film: FilmT; assets: A
   const origin = scene.camera?.[0]?.frame ?? f;
   const base = toTransform(f, W, H, VW, VH);
 
-  const plane = (key: string, assetId: string, depth: number) => {
+  const plane = (key: string, assetId: string, depth: number, show?: [number, number?]) => {
     const tr = depth ? toTransform(parallax(f, origin, depth), W, H, VW, VH) : base;
     const a = assets[assetId];
     const style: React.CSSProperties = {
       position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: '0 0',
       transform: `translate(${tr.tx}px, ${tr.ty}px) scale(${tr.s})`,
     };
+    if (show) {
+      const [a0, a1] = show;
+      let o = interpolate(t, [a0, a0 + LAYER_FADE], [0, 1], clamp);
+      if (a1 !== undefined) o = Math.min(o, interpolate(t, [a1, a1 + LAYER_FADE], [1, 0], clamp));
+      if (o <= 0) return null;
+      style.opacity = o;
+    }
     if (!a || a.missing) {
       return depth ? null : <div key={key} style={{ ...style, background: '#E9E5DB', ...GRID }} />;
     }
@@ -135,7 +146,7 @@ const Artwork: React.FC<{ scene: ArtworkScene; t: number; film: FilmT; assets: A
   return (
     <AbsoluteFill style={{ background: scene.matte ?? '#000', overflow: 'hidden' }}>
       {plane('base', scene.asset, 0)}
-      {scene.layers?.map((l, i) => plane(`l${i}`, l.asset, l.depth))}
+      {scene.layers?.filter((l) => assets[l.asset] && !assets[l.asset].missing).map((l, i) => plane(`l${i}`, l.asset, l.depth, l.show))}
       {info.missing ? <Missing id={scene.asset} brief={film.assets[scene.asset]?.brief} /> : null}
       {scene.marks ? <Marks marks={scene.marks} t={t} map={(x, y) => [base.tx + x * W * base.s, base.ty + y * H * base.s]} /> : null}
     </AbsoluteFill>
