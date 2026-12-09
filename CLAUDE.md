@@ -7,7 +7,16 @@ Wiederverwendbares Produktionssystem für YouTube Shorts im Stil von
 `references/Bundeswehr-Kennzeichen.mp4` (nicht nur ein einzelnes Video).
 Phasen: 1 Analyse → 2 Rekonstruktion → 3 Abgleich → 4 Template → 5 „Neues Video über: …".
 
-## Stand
+## Neue Linie (ab Dez. 2026): Kunst-Videoessay-Studio (16:9)
+* Master Briefing 01 (Redaktion) + 02 (Art Direction) vom Nutzer → Antwort/Konzept:
+  `docs/STUDIO_KONZEPT.md` (Remotion + TS, Kamera als Bildausschnitte, Wortanker,
+  Restraint-Check, Asset-Anforderungen an ChatGPT, Prototyp-Storyboard
+  „Everyone Is Pretending to Be Normal").
+* Noch **keine Implementierung** – erst nach Abstimmung der offenen Punkte (Abschnitt 8).
+* Die Shorts-Stilregeln (`docs/STYLE_GUIDE.md`: Punch-Zooms, Pop-ins, Buzzer) gelten
+  ausdrücklich **nicht** für das Studio.
+
+## Stand Shorts-System
 * Phasen 1–3 **komplett erledigt** (ganzes Video, 0–50,5 s), siehe
   `projects/bundeswehr-kennzeichen/README.md`. Nicht neu nachbauen.
 * Messungen/Assets: `reconstruction/build_proxies.py` (0–20 s), `build_part2.py` (20–40 s),
