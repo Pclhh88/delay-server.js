@@ -1,7 +1,7 @@
 # Bildliste nach Zeitcode (ersetzt die offenen Sequenzen in BILDER.md)
 
 Zeiten = Filmzeit mit deiner Aufnahme (8:54). Ein Bild pro Satz bzw. Gedanken.
-🔎 = Fundfoto suchen (Archiv, Kodachrome, Schwarzweiß, 1940er–70er) · 🎨 = generieren · ✓ = vorhandenes Bild passt hier.
+🔎 = Fundfoto suchen (Archiv, Kodachrome, Schwarzweiß, 1940er–70er) · 🎨 = Collage (echtes Foto + gezeichnete/freigestellte Ebenen, siehe unten) – keine reinen KI-Bilder · ✓ = vorhandenes Bild passt hier.
 Dateiname = Nummer (z. B. `07.jpg`), Ablage `assets/`. Pro Bild möglichst ≥ 1600 px Breite (Fundfotos dürfen kleiner sein).
 
 ```
@@ -111,3 +111,26 @@ SCHLUSS
 
 Zusammen: 43 × 🔎 suchen · 20 × 🎨 generieren (9 Rauchraum-Serie, Gläser, Porträtpaar 58/59, 8 Schlüsselbilder – das Ich aus Grundbild + 15 Ebenen) · 14 × ✓ vorhanden.
 smog_strasse und familie_rund fallen raus.
+
+## Nachtrag: keine reinen KI-Bilder – Collagen
+
+Alle 🎨-Stellen werden Collagen aus echten Fotos und gezeichneten oder freigestellten Ebenen. Geliefert wird das
+Basisfoto plus Ebenen als transparente PNGs (beliebige Größe). Position, Einblendung und Bewegung macht das Studio.
+
+02–08, 13 Rauchraum: Fundfotos Prüfungssaal/Klassenzimmer/Büro um 1965–70 mit jungen Männern beim Schreiben
+          (02 einer, 03 drei am Tisch, 05 einer blickt zur Seite, 08 jemand reibt sich die Augen), 04 Fundfoto
+          Lüftungsgitter, 13 leerer Raum mit Stühlen. Dazu: Rauch als Zeichnung (Tusche/Bleistift/Kupferstich),
+          3–4 PNGs von dünnen Fäden bis zu dichter Wand. 06/07 entstehen aus 03 + Rauchebenen.
+09        Fundfoto Beobachtungsraum/Einwegspiegel eines Psychologie-Labors (Archiv), optional + Rauch hinter der Scheibe
+47        echtes Foto von drei gleichen Gläsern (auch selbst fotografiert) oder Fundfoto
+58/59     Jahrbuchporträt eines jungen Mannes / Jahrbuchseite mit vielen fast gleichen Männergesichtern
+22        Fundfoto Büstenreihe (Gipsabguss-Sammlung, Museumsdepot); leerer Sockel als Collage-Ebene, falls keiner drin ist
+32/33     Fundfoto Bühnenkulisse Wohnzimmer von vorn / Kulisse von hinten (Latten, Stützen)
+41        Fundfoto Malklasse: viele Maler malen dasselbe Modell oder voneinander ab
+57        Fundfoto Gefängniszelle/Gitter + freigestellte Person, die etwas poliert (Hausarbeit, Putzen)
+70        gemeinfreier anatomischer Kupferstich eines Kopfes + gemeinfreie Stichansicht eines vollen Theatersaals,
+          hineinmontiert (darf grob/sichtbar collagiert sein)
+72        Fundfoto Wohnzimmer mit einer Person auf dem Sofa + freigestelltes Publikum (Fundfoto) davor
+79/81     „Ich“: Grundbild leerer Kopfumriss (Papier) + 10–15 freigestellte Gesichtsfragmente aus echten Porträts
+          verschiedener Epochen (Augen, Mund, Nase, Stirn, Haar …), Dada-Collage. Am besten auf gemeinsamer
+          Leinwand gleicher Größe exportiert, dann sitzen sie passgenau.
