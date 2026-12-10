@@ -137,21 +137,18 @@ const scenes: Scene[] = [
     id: 'a03-friseur', kind: 'artwork', asset: 'friseur', until: S_HALTUNG,
     note: '„… worauf sich eine Gruppe stillschweigend einigt." Seitliche Fahrt die Reihe entlang.',
     camera: keys(S_FRISEUR, [
-      [S_FRISEUR, F(0.3, 0.42, 0.62)],
-      [S_HALTUNG, F(0.67, 0.4, 0.6)],
+      [S_FRISEUR, F(0.5, 0.45, 1)],
+      [S_HALTUNG, F(0.56, 0.42, 0.9)],
     ]),
   },
   {
     id: 'a04-haltung', kind: 'artwork', asset: 'haltung', until: TZ.a, fadeToBlack: 0.6,
-    note: 'Eine Einstellung, die Kamera gleitet von Detail zu Detail: Gesichter → Hand der Lehrerin → Gläser → ganzes Bild.',
+    note: 'Eine Einstellung, fast das ganze Bild; nur leichtes Heranrücken an Gesichter und Lehrerin, dann wieder zurück.',
     camera: keys(S_HALTUNG, [
-      [S_HALTUNG, F(0.4, 0.38, 0.8)],
-      [at('Menschen schauen'), F(0.27, 0.24, 0.42)],
-      [endOf('und nennen das dann normal'), F(0.6, 0.23, 0.42)],
-      [endOf('Nicht weil irgendjemand'), F(0.72, 0.24, 0.36)],
-      [endOf('Sondern weil jeder'), F(0.42, 0.14, 0.62)],
-      [endOf('Erst dann bewegst'), F(0.45, 0.4, 1)],
-      [TZ.a, F(0.45, 0.33, 0.86)],
+      [S_HALTUNG, F(0.5, 0.42, 1)],
+      [endOf('Sondern weil jeder'), F(0.56, 0.36, 0.84)],
+      [endOf('Erst dann bewegst'), F(0.5, 0.44, 1)],
+      [TZ.a, F(0.5, 0.42, 0.96)],
     ]),
   },
   {
@@ -176,7 +173,7 @@ const scenes: Scene[] = [
     note: 'Letztes Bild der Folge als Standbild, ganz langsam auf die Gesichter.',
     camera: keys(S_STILL, [
       [S_STILL, F(0.5, 0.5, printW('tzStill', 0.86))],
-      [END, F(0.56, 0.42, 1.0)],
+      [END, F(0.52, 0.47, 1.25)],
     ]),
   },
 ];
