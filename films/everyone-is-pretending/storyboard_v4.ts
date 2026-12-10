@@ -1,11 +1,10 @@
 /**
  * „Alle tun nur so, als wären sie normal" – Skript v4, Anfang (Festsaal bis Eye of the Beholder).
  *
- * LAYOUTFASSUNG: Zu v4 gibt es noch keine Sprachaufnahme. Die Zeiten sind aus der Textlänge
- * geschätzt (Sprechtempo der alten Aufnahme), der Sprechertext läuft als Lese-Untertitel mit.
- * Sobald die neue voice.mp3 da ist, kommen gemessene Satzzeiten in SPOKEN, die Untertitel fallen weg.
+ * Zeiten aus der Sprachaufnahme audio/voice_v4.mp3 (Satzzeiten in voice_v4_saetze.json).
+ * Bewusste Stillen werden eingefügt, indem die Aufnahme an Satzgrenzen geteilt wird.
  */
-import type { Caption, CameraKey, Film, Framing, Scene } from '../../studio/src/engine/types';
+import type { CameraKey, Film, Framing, Scene } from '../../studio/src/engine/types';
 
 // ───────────── Sprechertext (aus SKRIPT.md, v4) ─────────────
 const PARAS: string[] = [
@@ -29,40 +28,54 @@ const PARAS: string[] = [
   /* 17 */ 'Nur haben diese Augen einen blinden Fleck. Die Gesichter der anderen zeigen nicht, was in ihnen vorgeht. Sie zeigen nur, was sie für angemessen halten.',
 ];
 
-// ───────────── Geschätztes Timing ─────────────
-const CPS = 16.5;      // Zeichen pro Sekunde (gemessen an der alten Aufnahme)
-const SENT_GAP = 0.3;  // Pause zwischen Sätzen
-const PARA_GAP = 0.6;  // Pause zwischen Absätzen
+// ───────────── Timing aus der Aufnahme (audio/voice_v4.mp3) ─────────────
+// voice_v4_saetze.json: [Absatz, Satz, Beginn, Ende] in der MP3 (s), gemessen 2026-12-10
+// (Whisper je Sprechabschnitt, an den Skripttext angeglichen).
+import MEASURED from './voice_v4_saetze.json';
+
+const VOICE = 'audio/voice_v4.mp3';
 const LEAD = 2.0;      // Bild steht, bevor die Stimme beginnt
 
-/** Bewusste Stillen nach Absatz i (s), zusätzlich zur Absatzpause. */
-const PAUSE: Record<number, number> = { 0: 1.0, 2: 0.4, 4: 1.8, 6: 0.6, 8: 0.8, 10: 0.6, 14: 0.8, 16: 0.4 };
+/** Bewusste Stillen nach dem Satz, der das Fragment enthält (s). Die Aufnahme wird dort geteilt. */
+const PAUSE: [string, number][] = [
+  ['Schau dir dieses Bild an', 1.0],
+  ['Und doch stimmt etwas nicht', 0.4],
+  ['Nur einer nicht', 1.5],
+  ['der Fremdkörper', 0.5],
+  ['Warum?', 0.6],
+  ['Sondern das Gesicht', 0.5],
+  ['aus den Gesichtern der anderen ab', 0.6],
+  // Nach „… darauf reagieren." läuft die Reaktion im Original weiter: Länge wird unten berechnet.
+  ['darauf reagieren', 0],
+];
 
 /** Twilight-Zone-Ausschnitte (Quellzeiten in s). */
-const TZ1_LEN = 11.3;          // Verbände werden aufgeschnitten
-const TZ2A = [0, 3.4] as const; // ihr Gesicht
+const TZ2A = [0, 3.4] as const;    // ihr Gesicht
 const TZ2B = [5.0, 20.4] as const; // Flucht, Arzt und Schwester
 
 type Sent = { text: string; para: number; t: number; end: number };
+const RAW = (MEASURED as [number, string, number, number][]).filter((m) => m[0] < PARAS.length);
 const SENTS: Sent[] = [];
 const PSTART: number[] = [];
 const PEND: number[] = [];
+const voice: { start: number; from: number; to: number }[] = [];
 {
-  let t = LEAD;
-  PARAS.forEach((p, i) => {
-    PSTART[i] = t;
-    p.split(/(?<=[.?!])\s+/).forEach((s, k) => {
-      if (k) t += SENT_GAP;
-      const d = s.length / CPS;
-      SENTS.push({ text: s, para: i, t, end: t + d });
-      t += d;
-    });
-    PEND[i] = t;
-    t += PARA_GAP + (PAUSE[i] ?? 0);
-    if (i === 15) {
-      // Nach „… darauf reagieren." läuft die Reaktion im Original weiter, die Stimme schweigt.
-      const freeze = tz().freeze;
-      t = Math.max(t, freeze + 0.8);
+  let off = LEAD;        // Filmzeit − Aufnahmezeit
+  let pieceFrom = 0;
+  RAW.forEach(([para, text, t0, t1], i) => {
+    SENTS.push({ text, para, t: t0 + off, end: t1 + off });
+    if (PSTART[para] === undefined) PSTART[para] = t0 + off;
+    PEND[para] = t1 + off;
+    const next = RAW[i + 1];
+    const p = PAUSE.find(([f]) => text.includes(f));
+    if (!next) { voice.push({ start: pieceFrom + off, from: pieceFrom, to: t1 + 0.35 }); return; }
+    if (p) {
+      let extra = p[1];
+      if (p[0] === 'darauf reagieren') extra = Math.max(1, tz().freeze + 0.8 - (next[2] + off));
+      const cut = (t1 + next[2]) / 2;
+      voice.push({ start: pieceFrom + off, from: pieceFrom, to: cut });
+      pieceFrom = cut;
+      off += extra;
     }
   });
 }
@@ -71,7 +84,7 @@ const PEND: number[] = [];
 function at(frag: string): number {
   const s = SENTS.find((x) => x.text.includes(frag));
   if (!s) throw new Error(`Textstelle nicht gefunden: ${frag}`);
-  return s.t + s.text.indexOf(frag) / CPS;
+  return s.t + ((s.end - s.t) * s.text.indexOf(frag)) / s.text.length;
 }
 /** Ende des Satzes, der `frag` enthält. */
 function endOf(frag: string): number {
@@ -178,14 +191,13 @@ const scenes: Scene[] = [
   },
 ];
 
-const captions: Caption[] = SENTS.map((s) => ({ t: s.t, until: s.end + 0.25, text: s.text }));
 
 const fund = (file: string, brief = '') => ({ file: `assets/fund/${file}`, brief });
 
 export const film: Film = {
   slug: 'everyone-is-pretending',
   id: 'v4-anfang',
-  title: 'Alle tun nur so, als wären sie normal – Anfang (v4, Layout)',
+  title: 'Alle tun nur so, als wären sie normal – Anfang (v4)',
   fps: 24,
   width: 1920,
   height: 1080,
@@ -202,6 +214,5 @@ export const film: Film = {
     tzStill: fund('tz_eye_standbild.png'),
   },
   scenes,
-  audio: [],
-  captions,
+  audio: voice.map((v) => ({ file: VOICE, ...v })),
 };
