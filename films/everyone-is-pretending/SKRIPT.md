@@ -138,9 +138,9 @@ Noch zu prüfen: Wortlaut des Vonnegut-Zitats am Original; Formulierung „in de
 
 ## Konkrete visuelle Schlüsselstellen
 
-1. **Die Feier (Anfang):** Das vorhandene Kodachrome mit den Kindergesichtern, lange stehend. Langsame Fahrt von Gesicht zu Gesicht.
-   Bei „Und was, wenn es keiner von ihnen weiß?“ visuelle Stille.
-2. **Ensor:** „Selbstbildnis mit Masken“ als Antwort auf „der Einzige ohne Maske“. Fahrt auf sein Gesicht zwischen den Masken.
+1. **Der Festsaal (Anfang):** `00_festsaal.png` (16:9), alle Männer mit derselben Maske, einer im Profil ohne Maske. Ab „Nur einer nicht.“ wird sein Kopf in drei Schüben korallenrot eingesprüht (`00_festsaal_rot1..3.png`), danach ruhige Fahrt auf ihn zu.
+2. **Ensor:** „Selbstbildnis mit Masken“ (`ensor_1899_b.jpg`) als Antwort auf „der Einzige ohne Maske“. Harter Schnitt, Gemälde zuerst ganz auf Schwarz, dann eine durchgehende Fahrt auf sein Gesicht zwischen den Masken.
+2a. **Kinopublikum 1952** (`kino_1952.png`, echtes historisches Foto, J. R. Eyerman/LIFE, Lizenz vor Veröffentlichung klären): bei „Weil Normalität nichts ist, was aus uns selbst kommt. Normal ist das, worauf sich eine Gruppe stillschweigend einigt.“, kann über „Wenn alle dieselbe Maske tragen …“ stehen bleiben. Fast unmerkliche Fahrt auf die Reihen. Keine KI-Nachbildung des Motivs.
 3. **Eye of the Beholder:** Verbände, dann die Gesichter der Ärzte. Gezeigt wird nur das Prinzip der Umkehrung, als kurzer Ausschnitt oder als eigene Collage.
 4. **Rohfassung / Premiere:** Kontaktabzug oder ein Gesicht, das sich in Papierkanten öffnet.
 5. **Der Rauchraum:** die vorhandene Collage (rote Köpfe, Papier-Rauch) als eine durchgehende Einstellung.
@@ -150,7 +150,7 @@ Noch zu prüfen: Wortlaut des Vonnegut-Zitats am Original; Formulierung „in de
 9. **Kellner:** ein Fundfoto aus einem Pariser Café. Zwei Aufnahmen desselben Typs, einmal jung, einmal alt.
 10. **The Masks:** Masken ab, Gesichter in Maskenform. Danach harter Schnitt auf die Maskenball-Gruppe (vorhandenes Foto).
 11. **Inneres Publikum:** Wohnzimmer mit Person auf dem Sofa, davor ein stilles Publikum (Collage).
-12. **Schluss:** zurück zur Feier vom Anfang, jetzt in Korallenrot auf den Kindergesichtern. Dann das „Ich“ aus Fragmenten, das zerfällt. Schwarz.
+12. **Schluss:** zurück zum Festsaal vom Anfang, der rote Mann ohne Maske. Dann das „Ich“ aus Fragmenten, das zerfällt. Schwarz.
 
 ## Film- und Kunstreferenzen
 
