@@ -1,31 +1,37 @@
-# Alle tun nur so, als wären sie normal – Skript v3 (Endfassung Sprechertext)
+# Alle tun nur so, als wären sie normal – Skript v4 (Endfassung Sprechertext)
 
 Neue Ausrichtung (Dez. 2026): Einstieg mit dem Foto der Feier, Bilder und Filmszenen als Teil der
-Argumentation, Wissenschaft als Fundament statt Hauptattraktion. Vorfassungen: `SKRIPT_v1.md`, v2 in der Git-Historie. v3: neuer Einstieg (Gedankenexperiment), Weinexperiment gestrichen, Ensor benannt, Twilight-Zone-Passagen vertrauen dem Bild, selbstbewusste Erzählerstimme.
-Etwa 1250 Wörter, bei ruhigem Tempo etwa 8:20 Minuten Sprechzeit (Messwert v1: 2,49 Wörter/s).
+Argumentation, Wissenschaft als Fundament statt Hauptattraktion. Vorfassungen: `SKRIPT_v1.md`, v2 in der Git-Historie. v3: neuer Einstieg (Gedankenexperiment), Weinexperiment gestrichen, Ensor benannt, Twilight-Zone-Passagen vertrauen dem Bild, selbstbewusste Erzählerstimme. v4: Einstieg des Nutzers mit dem Festsaal-Foto (alle tragen dieselbe Maske, einer nicht), Kreis am Schluss auf dieses Foto; das Foto mit den Kindergesichtern wandert zu „Noch bevor du sprechen konntest …“.
+Etwa 1306 Wörter, bei ruhigem Tempo etwa 8:45 Minuten Sprechzeit (Messwert v1: 2,49 Wörter/s).
 
 ## Sprechertext (für ElevenLabs)
 
 ```
 Schau dir dieses Bild an.
 
-Irgendetwas daran stimmt nicht. Aber je länger man es betrachtet, desto weniger seltsam erscheint es.
+Ein Festsaal. Abendgarderobe. Weiße Tischdecken. Alles wirkt geordnet, höflich, beinahe feierlich.
 
-Fünf Erwachsene auf einer Feier. Festlich gekleidet. Blumen, Schmuck, ein sorgfältig eingerichtetes Wohnzimmer.
+Und doch stimmt etwas nicht.
 
-Und kein einziges erwachsenes Gesicht.
+Fast alle Männer in diesem Raum tragen dasselbe Gesicht. Keine echten Gesichter, sondern Masken.
 
-Stell dir vor, du betrittst diesen Raum. Und jemand reicht dir ebenfalls ein Gesicht.
+Nur einer nicht.
 
-Würdest du fragen, warum? Oder würdest du es einfach vor dein eigenes halten?
+Und je länger man hinsieht, desto weniger wirken die Maskierten falsch. Stattdessen beginnt der Einzige ohne Maske seltsam zu wirken. Als wäre nicht die Gleichförmigkeit das Unheimliche, sondern die Abweichung davon.
 
-Die meisten von uns würden es halten. Nicht aus Überzeugung. Sondern weil in diesem Raum der Einzige ohne Maske derjenige wäre, der nicht dazugehört.
+Eigentlich müsste er der einzig Normale sein. Aber in diesem Raum ist plötzlich er der Fremdkörper.
 
-Achtzehnhundertneunundneunzig malte James Ensor sich selbst, umringt von Masken. Er ist der Einzige mit einem eigenen Gesicht. Und in diesem Gedränge ist er es, der fremd wirkt.
+Achtzehnhundertneunundneunzig malte James Ensor sich selbst, umringt von Masken. Auch er ist der Einzige mit einem eigenen Gesicht. Und auch er wirkt in diesem Gedränge wie der Fremde.
 
-Woher wissen all diese Menschen, was normal ist? Von den anderen.
+Warum?
 
-Und was, wenn es keiner von ihnen weiß?
+Weil Normalität nichts ist, was aus uns selbst kommt. Normal ist das, worauf sich eine Gruppe stillschweigend einigt.
+
+Wenn alle dieselbe Maske tragen, wird nicht die Maske verdächtig. Sondern das Gesicht.
+
+Und vielleicht beginnt genau so ein großer Teil unseres sozialen Lebens. Menschen schauen einander an, übernehmen Tonfall, Haltung, Mimik, Urteile, und nennen das dann normal.
+
+Nicht weil irgendjemand wirklich weiß, wie man sein soll. Sondern weil jeder es bei den anderen vermutet.
 
 Du kennst diesen Moment. Du betrittst einen Raum voller Fremder, und für ein paar Sekunden tust du nichts, außer zu beobachten. Wie laut man hier spricht. Wann man lacht. Wie nah man beieinandersteht. Erst dann bewegst du dich.
 
@@ -33,9 +39,9 @@ Wir lesen die Regeln aus den Gesichtern der anderen ab.
 
 Neunzehnhundertsechzig erzählte The Twilight Zone von einer Frau, die sich operieren lässt, um endlich auszusehen wie alle anderen. Was unter ihren Verbänden zum Vorschein kommt, muss man nicht erklären. Man muss nur sehen, wie die anderen darauf reagieren.
 
-Normal ist kein Merkmal eines Gesichts. Es ist eine Übereinkunft zwischen vielen.
+Schönheit, Hässlichkeit, Normalität. Nichts davon steckt im Gesicht selbst. Es steckt in den Augen derer, die hinsehen.
 
-Nur hat diese Übereinkunft einen blinden Fleck. Die Gesichter der anderen zeigen nicht, was in ihnen vorgeht. Sie zeigen nur, was sie für angemessen halten.
+Nur haben diese Augen einen blinden Fleck. Die Gesichter der anderen zeigen nicht, was in ihnen vorgeht. Sie zeigen nur, was sie für angemessen halten.
 
 Dich selbst kennst du von innen. Deine Zweifel. Die Sätze, die du dir vorher zurechtlegst. Die Gedanken um drei Uhr nachts.
 
@@ -57,7 +63,7 @@ Dabei applaudiert die Menge nicht nur aus Angst, sich zu blamieren. Jeder Applau
 
 Wer eine Rolle nur spielt, achtet besonders streng darauf, dass alle anderen sie auch spielen.
 
-Sieh dir die Feier noch einmal an. Jeder dieser Menschen ist Zuschauer, weil er die anderen beobachtet. Er ist Vorbild, weil die anderen ihn beobachten. Und er ist, ohne es zu wollen, Teil des Drucks, der alle in ihren Rollen hält.
+Sieh dir den Festsaal noch einmal an. Jeder dieser Männer ist Zuschauer, weil er die anderen beobachtet. Er ist Vorbild, weil die anderen ihn beobachten. Und er ist, ohne es zu wollen, Teil des Drucks, der alle in ihren Rollen hält.
 
 Jeder kopiert. Und jeder ist gleichzeitig die Vorlage für alle anderen.
 
@@ -103,9 +109,9 @@ Aber deine Sprache hast du von anderen Menschen. Deine Vorstellung von Schönhei
 
 Noch bevor du sprechen konntest, hast du dich in Gesichtern gesehen, die dich anschauten. Sie haben dir gezeigt, wer du bist, lange bevor du es selbst wissen konntest.
 
-Schau dir die Feier vom Anfang noch einmal an. Das Bild hat sich nicht verändert. Erwachsene, die Kindergesichter vor ihre eigenen halten.
+Schau dir den Festsaal vom Anfang noch einmal an. Das Bild hat sich nicht verändert.
 
-Am Anfang sah es aus, als würden sie ihr Gesicht verstecken. Jetzt sieht es aus, als würden sie zeigen, woraus es gemacht ist.
+Am Anfang schien der Mann ohne Maske der Einzige zu sein, der wirklich er selbst ist. Jetzt bist du dir nicht mehr so sicher, ob er wirklich keine trägt.
 
 Vielleicht gibt es hinter all diesen Masken kein ursprüngliches Gesicht, das darauf wartet, entdeckt zu werden. Vielleicht ist das Gesicht selbst aus den Masken entstanden.
 
