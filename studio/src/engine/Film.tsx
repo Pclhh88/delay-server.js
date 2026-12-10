@@ -5,13 +5,13 @@ import '@fontsource/inter-tight/500.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import React, { useEffect, useState } from 'react';
 import {
-  AbsoluteFill, Html5Audio, Img, Sequence, continueRender, delayRender, interpolate,
+  AbsoluteFill, Html5Audio, Img, OffthreadVideo, Sequence, continueRender, delayRender, interpolate,
   staticFile, useCurrentFrame, useVideoConfig,
 } from 'remotion';
 import { framingAt, parallax, toTransform } from './camera';
 import { CURVES, FONTS, TEXT_FADE } from './design';
 import { placeScenes, toFrames, type PlacedScene } from './timeline';
-import type { ArtworkScene, AssetInfo, AudioTrack, Film as FilmT, Mark, Scene, TextBlock } from './types';
+import type { ArtworkScene, AssetInfo, AudioTrack, Caption, Film as FilmT, Mark, Scene, TextBlock, VideoScene } from './types';
 
 export type FilmProps = { film: FilmT; assets: AssetInfo; only?: string };
 
@@ -48,6 +48,7 @@ export const Film: React.FC<FilmProps> = ({ film, assets, only }) => {
           </Sequence>
         ))}
         {film.audio.map((a, i) => <Track key={i} film={film} track={a} missing={assets[`audio:${a.file}`]?.missing} />)}
+        {film.captions ? <Captions captions={film.captions} /> : null}
       </Sequence>
     </AbsoluteFill>
   );
@@ -92,7 +93,7 @@ const SceneView: React.FC<{ p: PlacedScene; film: FilmT; assets: AssetInfo }> = 
   const grain = s.grain === false ? 0 : s.grain ?? film.grain ?? 0;
   return (
     <AbsoluteFill style={{ opacity }}>
-      <SceneBody scene={s} t={t} film={film} assets={assets} />
+      <SceneBody scene={s} t={t} film={film} assets={assets} offset={p.start - p.renderStart} />
       {s.text?.map((b, i) => <Text key={i} block={b} t={t} />)}
       {film.vignette ? <Vignette amount={film.vignette} /> : null}
       {grain > 0 ? <Grain amount={grain} frame={frame} /> : null}
@@ -103,10 +104,50 @@ const SceneView: React.FC<{ p: PlacedScene; film: FilmT; assets: AssetInfo }> = 
 
 const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 
-const SceneBody: React.FC<{ scene: Scene; t: number; film: FilmT; assets: AssetInfo }> = ({ scene, t, film, assets }) => {
+const SceneBody: React.FC<{ scene: Scene; t: number; film: FilmT; assets: AssetInfo; offset: number }> = ({ scene, t, film, assets, offset }) => {
   if (scene.kind === 'black') return <AbsoluteFill style={{ background: '#000' }} />;
+  if (scene.kind === 'video') return <Clip scene={scene} t={t} film={film} offset={offset} />;
   if (scene.kind === 'type') return <AbsoluteFill style={{ background: scene.background }} />;
   return <Artwork scene={scene} t={t} film={film} assets={assets} />;
+};
+
+/** Filmausschnitt: zentriert auf Schwarz, optional beschnitten und langsam herangeholt. */
+const Clip: React.FC<{ scene: VideoScene; t: number; film: FilmT; offset: number }> = ({ scene, t, film, offset }) => {
+  const { fps, height: VH } = useVideoConfig();
+  const [cx, cy, cw, ch] = scene.crop ?? [0, 0, scene.source[0], scene.source[1]];
+  const k = ((scene.height ?? 0.86) * VH) / ch;
+  const env = scene.volume;
+  const z = 1 + (scene.grow ?? 0) * Math.max(0, t);
+  return (
+    <AbsoluteFill style={{ background: '#000', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ width: cw * k, height: ch * k, overflow: 'hidden', position: 'relative', transform: `scale(${z})` }}>
+        <OffthreadVideo
+          src={src(film, scene.file)}
+          trimBefore={Math.max(0, Math.round(((scene.from ?? 0) - offset) * fps))}
+          volume={(f) => {
+            if (!env || env.length === 0) return 0;
+            return interpolate(f / fps - offset, env.map((e) => e[0]), env.map((e) => e[1]), clamp);
+          }}
+          style={{ position: 'absolute', left: -cx * k, top: -cy * k, width: scene.source[0] * k, height: scene.source[1] * k, maxWidth: 'none' }}
+        />
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+/** Lese-Untertitel für die Layoutfassung (ersetzen die noch fehlende Stimme). */
+const Captions: React.FC<{ captions: Caption[] }> = ({ captions }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const c = captions.find((x) => t >= x.t && t < x.until);
+  if (!c) return null;
+  const o = Math.min(interpolate(t, [c.t, c.t + 0.15], [0, 1], clamp), interpolate(t, [c.until - 0.15, c.until], [1, 0], clamp));
+  return (
+    <div style={{ position: 'absolute', left: 240, right: 240, bottom: 64, textAlign: 'center', opacity: o,
+      fontFamily: `"${FONTS.sans.family}"`, fontSize: 34, lineHeight: 1.3, color: '#F2EEE6',
+      textShadow: '0 0 8px rgba(0,0,0,.9), 0 2px 3px rgba(0,0,0,.9)' }}>{c.text}</div>
+  );
 };
 
 const LAYER_FADE = 0.8;

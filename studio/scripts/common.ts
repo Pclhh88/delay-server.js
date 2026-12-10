@@ -41,6 +41,7 @@ export function usedFiles(film: Film) {
     if (exists) { const d = imageSize(readFileSync(abs)); width = d.width ?? 0; height = d.height ?? 0; }
     return { id, file, exists, width, height };
   });
-  const audio = film.audio.map((a) => ({ file: a.file, exists: existsSync(path.join(dir, a.file)) }));
+  const media = [...film.audio.map((a) => a.file), ...film.scenes.flatMap((s) => (s.kind === 'video' ? [s.file] : []))];
+  const audio = [...new Set(media)].map((file) => ({ file, exists: existsSync(path.join(dir, file)) }));
   return { images, audio };
 }

@@ -4,9 +4,10 @@ import { Film, type FilmProps } from './engine/Film';
 import { filmDuration, placeScenes, toFrames } from './engine/timeline';
 import type { AssetInfo, Film as FilmT } from './engine/types';
 import { film as everyone } from '../../films/everyone-is-pretending/storyboard';
+import { film as everyoneV4 } from '../../films/everyone-is-pretending/storyboard_v4';
 
 /** Alle Filme. Ein neuer Film = neuer Ordner in films/ + ein Eintrag hier. */
-const FILMS: FilmT[] = [everyone];
+const FILMS: FilmT[] = [everyoneV4, everyone];
 
 /** Prüft beim Öffnen/Rendern, welche Assets vorhanden sind, und liest ihre Pixelmaße. */
 async function probe(film: FilmT): Promise<AssetInfo> {
@@ -40,9 +41,9 @@ const metadata: CalculateMetadataFunction<FilmProps> = async ({ props }) => {
 export const Root: React.FC = () => (
   <>
     {FILMS.map((film) => (
-      <Folder key={film.slug} name={film.slug}>
+      <Folder key={film.id ?? film.slug} name={film.id ?? film.slug}>
         <Composition
-          id={film.slug}
+          id={film.id ?? film.slug}
           component={Film}
           defaultProps={{ film, assets: {} } as FilmProps}
           calculateMetadata={metadata}
@@ -52,7 +53,7 @@ export const Root: React.FC = () => (
           {film.scenes.map((s) => (
             <Composition
               key={s.id}
-              id={`${film.slug}--${s.id}`}
+              id={`${film.id ?? film.slug}--${s.id}`}
               component={Film}
               defaultProps={{ film, assets: {}, only: s.id } as FilmProps}
               calculateMetadata={metadata}

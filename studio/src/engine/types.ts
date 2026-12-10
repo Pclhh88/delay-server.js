@@ -105,7 +105,29 @@ export type Overlay = {
 export type TypeScene = SceneBase & { kind: 'type'; background: string };
 export type BlackScene = SceneBase & { kind: 'black' };
 
-export type Scene = ArtworkScene | TypeScene | BlackScene;
+/** Filmausschnitt (z. B. Zitat aus einer Fernsehfolge), als Bild im Bild auf Schwarz. */
+export type VideoScene = SceneBase & {
+  kind: 'video';
+  /** Datei relativ zum Filmordner. */
+  file: string;
+  /** Pixelmaße der Quelle. */
+  source: [number, number];
+  /** Startpunkt in der Quelle (s). */
+  from?: number;
+  /** Sichtbarer Ausschnitt der Quelle in Pixeln [x, y, w, h], z. B. um schwarze Ränder abzuschneiden. */
+  crop?: [number, number, number, number];
+  /** Höhe des Ausschnitts als Anteil der Bildhöhe. Standard 0,86. */
+  height?: number;
+  /** Langsames Heranholen: relative Vergrößerung pro Sekunde (z. B. 0.003). */
+  grow?: number;
+  /** Lautstärke-Hüllkurve des Originaltons [t relativ zur Szene (s), 0..1]. Standard: stumm. */
+  volume?: [number, number][];
+};
+
+export type Scene = ArtworkScene | TypeScene | BlackScene | VideoScene;
+
+/** Lese-Untertitel für Layoutfassungen ohne Sprachaufnahme (absolute Zeiten). */
+export type Caption = { t: number; until: number; text: string };
 
 export type AudioTrack = {
   file: string;
@@ -127,6 +149,10 @@ export type AssetSpec = {
 
 export type Film = {
   slug: string;
+  /** Kompositions-ID, falls mehrere Fassungen denselben Filmordner nutzen. Standard: slug. */
+  id?: string;
+  /** Lese-Untertitel (nur für Layoutfassungen ohne Stimme). */
+  captions?: Caption[];
   title: string;
   fps: number;
   width: number;
