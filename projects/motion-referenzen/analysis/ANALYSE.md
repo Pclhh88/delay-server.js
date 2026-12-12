@@ -214,6 +214,8 @@ nichts sitzt pixelgenau gerade. Schräglage wird beim Ankommen meist *nicht* kor
 → deutlicher **Puls**: jede 2.–3. Sekunde ein Energieschlag (Übergang), dazwischen Ruhe.
 Borbones pulsiert schneller und unregelmäßiger, mit Spitzen bis 30 (Schiff/Geld-Sequenz 51 s).
 
+Nachmessung (`tools/beat_sync.py`, Schnitt ± 2 Frames an einem Audio-Onset): **Borbones 67 %** gegenüber 36 % bei Zufallszeitpunkten – klar auf die Musik geschnitten. **Gossip 33 %** gegenüber 42 % – die wenigen harten Schnitte liegen *nicht* auf Onsets; dort tragen die Übergänge im Bild den Rhythmus. Bewegungseinsätze liegen in beiden 1–3 Frames vor dem Ton (siehe `ANALYSE_TEIL2.md`, Abschnitt C).
+
 Schnitte/Übergänge liegen auf **Musik-Akzenten** (beide mit Score; Übergänge auf
 Takt-Einsen bzw. Snare). Kapitelkarten („DINERO / MUJERES / FAMILIA", 35–37,5 s) als
 Stakkato im Halbsekundentakt = rhythmische Zäsur.

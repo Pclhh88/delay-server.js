@@ -21,6 +21,8 @@ Phasen: 1 Analyse → 2 Rekonstruktion → 3 Abgleich → 4 Template → 5 „Ne
 * Motion-Design-Referenzen „Gossip“ + „Los Borbones“ (Release `referenz-1` in
   `Pclhh88/shorts-factory`) analysiert: `projects/motion-referenzen/analysis/ANALYSE.md`
   (Papier-Collage, auf Zweiern, Übergangskatalog, Remotion-Abbildung). Noch nichts umgesetzt.
+  Teil 2 „Podenco Reel“ + „The Drummer“: `ANALYSE_TEIL2.md` (gleiches Studio wie Gossip + Vox-Arbeiten;
+  Abgleich aller vier = feste Stilregeln, Abschnitt C).
 * Code: `shortsfactory/` (Renderer, Audio, Analyse-Tools). Doku: `docs/ARCHITECTURE.md`,
   Stilregeln: `docs/STYLE_GUIDE.md`.
 * 17 Bild-Assets + Stimme sind Referenz-Platzhalter (aus dem Original geschnitten),
