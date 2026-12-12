@@ -18,6 +18,9 @@ Phasen: 1 Analyse → 2 Rekonstruktion → 3 Abgleich → 4 Template → 5 „Ne
 * Referenz 2 `references/Burj-Khalifa.mp4` ausgewertet (nicht nachgebaut):
   `projects/burj-khalifa/analysis/` (Sprechertext, Untertitel). Vergleich beider Videos =
   feste Stilregeln: Abschnitt „Abgleich mit Referenz 2" in `docs/STYLE_GUIDE.md`.
+* Motion-Design-Referenzen „Gossip“ + „Los Borbones“ (Release `referenz-1` in
+  `Pclhh88/shorts-factory`) analysiert: `projects/motion-referenzen/analysis/ANALYSE.md`
+  (Papier-Collage, auf Zweiern, Übergangskatalog, Remotion-Abbildung). Noch nichts umgesetzt.
 * Code: `shortsfactory/` (Renderer, Audio, Analyse-Tools). Doku: `docs/ARCHITECTURE.md`,
   Stilregeln: `docs/STYLE_GUIDE.md`.
 * 17 Bild-Assets + Stimme sind Referenz-Platzhalter (aus dem Original geschnitten),
