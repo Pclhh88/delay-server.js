@@ -27,7 +27,11 @@ Phasen: 1 Analyse → 2 Rekonstruktion → 3 Abgleich → 4 Template → 5 „Ne
   Skriptfassung `projects/diamanten/skript/SKRIPT_final.md` (Erzählung ohne Namen/Jahreszahlen, Szenenregie
   direkt nach „Los Borbones": Gestaltungsbibel, Farbcodes, Übergangsbudget); Belege + Bildrechte in
   `FAKTEN_UND_QUELLEN.md`; `SKRIPT_v1.md`/`SKRIPT_v2.md` = Vorfassungen. Noch keine Animation/Assets.
-  Nächster Schritt laut Skript: Remotion-Testszene 2.1–2.3 (Mine → Zaun → Stille).
+  Testszene 2.1–2.3 (Mine → Land → Zaun → Stille, 39 s) gebaut: `projects/diamanten/remotion/`
+  (Assets: `tools/build_assets.py` aus Rohbildern `~/diamanten_raw`; Quellen `public/img/QUELLEN.md`;
+  Stimme/Musik = Platzhalter via `tools/tts_placeholder.py` + `tools/build_audio.py`). Rendern:
+  `npx remotion render src/index.ts Testszene out/testszene.mp4 --browser-executable=/opt/pw-browsers/chromium_headless_shell`
+  (volles Chromium und Google-Fonts-CDN gehen im Render-Browser nicht → Fonts lokal). Wartet auf Abnahme.
 * Code: `shortsfactory/` (Renderer, Audio, Analyse-Tools). Doku: `docs/ARCHITECTURE.md`,
   Stilregeln: `docs/STYLE_GUIDE.md`.
 * 17 Bild-Assets + Stimme sind Referenz-Platzhalter (aus dem Original geschnitten),

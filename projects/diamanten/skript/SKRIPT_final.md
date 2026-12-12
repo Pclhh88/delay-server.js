@@ -7,7 +7,7 @@ Vorfassungen: `SKRIPT_v1.md`, `SKRIPT_v2.md` (Doku-Fassung mit Namen und Jahresz
 **Was diese Fassung anders macht**
 * **Erzählung statt Dokumentation.** Kaum Namen, kaum Jahreszahlen. Wer nicht nötig ist, bleibt namenlos:
   „ein Chemiker", „ein junger Engländer", „eine junge Texterin", „ein Journalist". Zeit wird erzählt,
-  nicht datiert („nach dem Krieg", „eine Generation später"). Die Namen stehen in der Faktendatei.
+  nicht datiert („nach dem Krieg", „eine Generation später"). Die Namen stehen in der Faktendatei. **Einzige Ausnahme: „De Beers"** – einmal gesprochen (2.5), danach trägt Blau den Namen.
 * **Der Stein ist die Hauptfigur.** Ein einzelner Diamant wandert durch den ganzen Film von Hand zu Hand:
   Flussufer → Mine → Kästchen in London → Schaufenster → Hand einer Braut → Schublade → neben seinen Zwilling
   aus der Maschine. Das hält die Geschichte zusammen und ist zugleich das zentrale Bildmotiv
@@ -258,6 +258,7 @@ Wenn etwas nicht mehr selten ist, fällt sein Preis.
 **SPRECHER:**
 Ein junger Engländer begreift, was das bedeutet.
 Er kauft eine Mine nach der anderen, bis ihm fast alle gehören.
+Seine Firma heißt De Beers.
 Später wird man ein ganzes Land nach ihm benennen.
 
 > **Fläche** Royalblau. **Bild** Ein historisches Porträt des Mannes als Halbton-Büste, aber **ohne Gesicht**:
@@ -267,6 +268,10 @@ Später wird man ein ganzes Land nach ihm benennen.
 > der anderen, im Takt; er schiebt sie mit einer Cut-out-Hand zu einem Stapel zusammen.
 > Bei „ein ganzes Land": Eine Landkarte (um 1900, gemeinfrei) entfaltet sich hinter ihm wie ein Mantel;
 > ein Gebiet wird von einem blauen Papierstück überklebt. 1 s, dann klappt die Karte wieder zu.
+>
+> Bei „De Beers": Der Firmenname wird als einziger Name im ganzen Film **gezeigt** – auf einen schmalen
+> blauen Papierstreifen getippt (Schreibmaschine, Klick pro Buchstabe), der dann wie ein Etikett quer über
+> den Stapel Minen-Fotos geklebt wird. Ab hier ist Blau = De Beers; der Name muss nie wieder fallen.
 
 ### 2.6
 **SPRECHER:**
