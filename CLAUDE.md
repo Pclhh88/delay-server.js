@@ -24,8 +24,10 @@ Phasen: 1 Analyse → 2 Rekonstruktion → 3 Abgleich → 4 Template → 5 „Ne
   Teil 2 „Podenco Reel“ + „The Drummer“: `ANALYSE_TEIL2.md` (gleiches Studio wie Gossip + Vox-Arbeiten;
   Abgleich aller vier = feste Stilregeln, Abschnitt C).
 * Erstes Kanalvideo „Wie Diamanten wertvoll gemacht wurden“ (16:9, 8–9 min, Deutsch, „du“): finale
-  Skriptfassung `projects/diamanten/skript/SKRIPT_final.md` (Fakt/Deutung-Check, Bildrechte, Machbarkeit);
-  `SKRIPT_v1.md` = Vorfassung. Noch keine Animation/Assets.
+  Skriptfassung `projects/diamanten/skript/SKRIPT_final.md` (Erzählung ohne Namen/Jahreszahlen, Szenenregie
+  direkt nach „Los Borbones": Gestaltungsbibel, Farbcodes, Übergangsbudget); Belege + Bildrechte in
+  `FAKTEN_UND_QUELLEN.md`; `SKRIPT_v1.md`/`SKRIPT_v2.md` = Vorfassungen. Noch keine Animation/Assets.
+  Nächster Schritt laut Skript: Remotion-Testszene 2.1–2.3 (Mine → Zaun → Stille).
 * Code: `shortsfactory/` (Renderer, Audio, Analyse-Tools). Doku: `docs/ARCHITECTURE.md`,
   Stilregeln: `docs/STYLE_GUIDE.md`.
 * 17 Bild-Assets + Stimme sind Referenz-Platzhalter (aus dem Original geschnitten),
