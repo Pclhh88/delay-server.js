@@ -1,8 +1,7 @@
 # Stilanalyse: Release „referenz-1" (Pclhh88/shorts-factory, Tag `Referenz`)
 
 Drei Videos, alle vom Animationsstudio **Podenco** (Abspann bzw. Logo im Video).
-Sie gehören **nicht** zum bisherigen Shorts-Stil (Bundeswehr-Kennzeichen / Burj Khalifa:
-9:16, Sprecher, Bilder + Untertitel). Es ist ein eigener Stil: **Cut-out-Collage-Animation**.
+Stil: **Cut-out-Collage-Animation**. Dies ist der Zielstil des Projekts.
 
 | Datei | Inhalt | Format | Dauer | Ton |
 |---|---|---|---|---|

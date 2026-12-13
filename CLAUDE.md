@@ -2,36 +2,25 @@
 
 Sprache mit dem Nutzer: Deutsch.
 
-## Ziel
-Wiederverwendbares Produktionssystem für YouTube Shorts im Stil von
-`references/Bundeswehr-Kennzeichen.mp4` (nicht nur ein einzelnes Video).
-Phasen: 1 Analyse → 2 Rekonstruktion → 3 Abgleich → 4 Template → 5 „Neues Video über: …".
+## Ziel (neu, ersetzt alles Frühere)
+Videos im **Cut-out-Collage-Animationsstil** der Referenzen aus dem Release „referenz-1"
+(Repo Pclhh88/shorts-factory, Tag `Referenz`, drei Podenco-Videos) – zu eigenen Themen.
+Stilanalyse: `projects/collage-referenzen/analysis/STILANALYSE.md`.
+Videos laden: `gh api -H "Accept: application/octet-stream" repos/Pclhh88/shorts-factory/releases/assets/<id> > datei.mp4`
+(IDs: `gh api repos/Pclhh88/shorts-factory/releases`). Nicht ins Git legen.
 
-## Stand
-* Phasen 1–3 **komplett erledigt** (ganzes Video, 0–50,5 s), siehe
-  `projects/bundeswehr-kennzeichen/README.md`. Nicht neu nachbauen.
-* Messungen/Assets: `reconstruction/build_proxies.py` (0–20 s), `build_part2.py` (20–40 s),
-  `build_part3.py` (40–50,5 s); Timeline: `build_timeline.py` + `timeline_part2.py` +
-  `timeline_part3.py` → `timeline.json`.
-* Sprechertext + Tonfall/Bauplan für neue Skripte:
-  `projects/bundeswehr-kennzeichen/analysis/SPRECHERTEXT.md`.
-* Referenz 2 `references/Burj-Khalifa.mp4` ausgewertet (nicht nachgebaut):
-  `projects/burj-khalifa/analysis/` (Sprechertext, Untertitel). Vergleich beider Videos =
-  feste Stilregeln: Abschnitt „Abgleich mit Referenz 2" in `docs/STYLE_GUIDE.md`.
-* Release „referenz-1" in Pclhh88/shorts-factory (3 Podenco-Collage-Animationen, 16:9 bzw. 1:1,
-  nur Musik) ausgewertet: `projects/collage-referenzen/analysis/STILANALYSE.md`. Eigener Stil,
-  nicht der bisherige Shorts-Stil. Videos per `gh api …/releases/assets/<id>` laden.
-* Code: `shortsfactory/` (Renderer, Audio, Analyse-Tools). Doku: `docs/ARCHITECTURE.md`,
-  Stilregeln: `docs/STYLE_GUIDE.md`.
-* 17 Bild-Assets + Stimme sind Referenz-Platzhalter (aus dem Original geschnitten),
-  nicht veröffentlichen – siehe `projects/bundeswehr-kennzeichen/assets/manifest.json`.
+## Altes Projekt – nicht beachten
+Bundeswehr-Kennzeichen / Burj Khalifa (`projects/bundeswehr-kennzeichen`, `projects/burj-khalifa`,
+`references/`, `docs/STYLE_GUIDE.md`) gehören zum früheren Stil und spielen für das neue Ziel
+keine Rolle. Höchstens der Code in `shortsfactory/render` (Keyframe-Renderer) kann als
+technische Basis wiederverwendet werden.
 
 ## Offene Entscheidungen (beim Nutzer nachfragen)
-* Nächster Schritt: Template herauslösen (Phase 4) und Themen-Workflow (Phase 5).
-* Stimme für neue Themen: eigene Aufnahme des Nutzers oder TTS-Dienst (hier keiner eingerichtet).
-* Bildquellen: freie Fotos / eigene Grafiken; bekannte Memes (Drake, Minecraft) rechtlich heikel.
+* Format (9:16 / 16:9 / 1:1) und Länge.
+* Nur Musik (wie die Referenzen) oder mit Sprecher.
+* Testvideo (~10 s) zu einem Thema, um den Look zu prüfen.
 
-## Nicht im Git (bei Bedarf neu erzeugen)
-* Referenzframes: `ffmpeg -i references/Bundeswehr-Kennzeichen.mp4 -map 0:v:0 projects/bundeswehr-kennzeichen/analysis/frames/f%04d.png`
-* Analyse-Modelle (ASR, Stimmtrennung): `tools/setup_models.sh` (+ `pip install sherpa-onnx opencv-python-headless`)
-* Netz: HuggingFace und Wikimedia waren in der Umgebung gesperrt; GitHub, PyPI und npm gehen.
+## Hinweise
+* Bildquellen: gemeinfreie Fotos (Met Museum, Library of Congress, Internet Archive sind
+  erreichbar); Musik lizenzfrei. Nichts aus den Referenzvideos übernehmen.
+* Netz: HuggingFace und Wikimedia-Hauptseiten waren gesperrt; GitHub, PyPI und npm gehen.
