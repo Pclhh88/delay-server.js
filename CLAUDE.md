@@ -18,6 +18,9 @@ Phasen: 1 Analyse → 2 Rekonstruktion → 3 Abgleich → 4 Template → 5 „Ne
 * Referenz 2 `references/Burj-Khalifa.mp4` ausgewertet (nicht nachgebaut):
   `projects/burj-khalifa/analysis/` (Sprechertext, Untertitel). Vergleich beider Videos =
   feste Stilregeln: Abschnitt „Abgleich mit Referenz 2" in `docs/STYLE_GUIDE.md`.
+* Release „referenz-1" in Pclhh88/shorts-factory (3 Podenco-Collage-Animationen, 16:9 bzw. 1:1,
+  nur Musik) ausgewertet: `projects/collage-referenzen/analysis/STILANALYSE.md`. Eigener Stil,
+  nicht der bisherige Shorts-Stil. Videos per `gh api …/releases/assets/<id>` laden.
 * Code: `shortsfactory/` (Renderer, Audio, Analyse-Tools). Doku: `docs/ARCHITECTURE.md`,
   Stilregeln: `docs/STYLE_GUIDE.md`.
 * 17 Bild-Assets + Stimme sind Referenz-Platzhalter (aus dem Original geschnitten),
