@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Img, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Freeze, Img, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {
 	C, F, Diamond, DrawPath, Grain, Label, Paper, Pin, Profile, RoughStone, Sparkle,
 	clamp, easeIn, easeInOut, easeOut, lerp, p, rand, useTwos,
@@ -10,7 +10,27 @@ import {
    1920×1080, 25 fps, Animation auf Zweiern. Frames sind global.
    ------------------------------------------------------------------ */
 
-export const TOTAL = 980;
+const SCENE_END = 980;
+/* ---- Musik-Synchronisation ----
+ * Die Szenen sind in „Szenen-Frames“ (0–980) gebaut. MUSIK_OFFSET schneidet die Stille vor dem ersten
+ * Schlag weg; WARP legt Szenen-Frames auf Musik-Sekunden (Zeiten aus der Analyse des Scherzos).
+ * Bis zum Kapitel-Endbild springt die Karte nur auf den Schlägen (Stufen), danach läuft die Zeit stückweise linear. */
+const MUSIK_OFFSET = 22; // Frames (0,88 s)
+const HITS: [number, number][] = [[1.06, 0], [1.35, 6], [2.18, 15], [2.55, 24], [3.15, 36]];
+const WARP: [number, number][] = [
+	[3.15, 36], [4.3, 54], [5.85, 96], [7.0, 128], [10.0, 190], [15.0, 300], [20.0, 398], [20.6, 414],
+	[27.0, 548], [36.05, 746], [38.25, 800], [42.0, 918], [43.2, 950], [43.6, 980],
+];
+export const TOTAL = Math.round(43.6 * 25) - MUSIK_OFFSET;
+const sceneFrame = (videoFrame: number) => {
+	const m = (videoFrame + MUSIK_OFFSET) / 25; // Musik-Sekunden
+	if (m < HITS[HITS.length - 1][0]) {
+		let s = 0;
+		for (const [ht, sf] of HITS) if (m >= ht) s = sf;
+		return s;
+	}
+	return Math.min(SCENE_END - 1, Math.round(interpolate(m, WARP.map((w) => w[0]), WARP.map((w) => w[1]), {extrapolateRight: 'clamp'})));
+};
 const W = 1920;
 const H = 1080;
 
@@ -596,7 +616,7 @@ const Stille: React.FC = () => {
 };
 
 /* ============================ Gesamt ============================ */
-export const Testszene: React.FC = () => {
+const Szenen: React.FC = () => {
 	return (
 		<AbsoluteFill style={{background: C.schwarz}}>
 			<Sequence from={54} durationInFrames={190 - 54}>
@@ -617,8 +637,24 @@ export const Testszene: React.FC = () => {
 			<Sequence from={800}>
 				<StilleGlobal />
 			</Sequence>
+		</AbsoluteFill>
+	);
+};
+
+export const Testszene: React.FC = () => {
+	const frame = useCurrentFrame();
+	const sf = sceneFrame(Math.floor(frame / 2) * 2); // auf Zweiern
+	return (
+		<AbsoluteFill style={{background: C.schwarz}}>
+			<Freeze frame={sf}>
+				<Szenen />
+			</Freeze>
 			<Grain opacity={0.08} />
-			<Audio src={staticFile('audio/mix.wav')} />
+			<Audio
+				src={staticFile('audio/musik.mp3')}
+				startFrom={MUSIK_OFFSET}
+				volume={(f) => interpolate(f, [TOTAL - 8, TOTAL - 1], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}
+			/>
 		</AbsoluteFill>
 	);
 };
